@@ -1,5 +1,7 @@
 ---
+layout: default
 permalink: /panoramica/
+title: Panorámica
 ---
 
 <style>
@@ -10,27 +12,27 @@ permalink: /panoramica/
 
   /* El estilo para tu frase CENTRADA en una sola línea */
   .frase-inicio-centrada {
-    color: rgb(249, 248, 224) !important;   /* Tu color exacto R:249 G:248 B:224 */
-    font-weight: bold !important;      /* Bien en negrita */
-    font-size: 1.35rem !important;     /* En la PC se queda grande y potente como estaba */
-    text-align: center !important;     /* Centrada */
-    background: transparent !important; /* Fondo transparente */
-    padding-top: 20px !important;      /* Despegada del menú de arriba */
-    padding-bottom: 40px !important;   /* Aire generoso antes de los cuentos */
+    color: rgb(249, 248, 224) !important;
+    font-weight: bold !important;
+    font-size: 1.35rem !important;
+    text-align: center !important;
+    background: transparent !important;
+    padding-top: 20px !important;
+    padding-bottom: 40px !important;
     width: 100% !important;
   }
 
-  /* INTERRUPTOR PARA EL CELULAR: Solo si la pantalla es chica, le baja el tamaño a la frase */
-  @media (max-w: 639px) {
+  /* Celular */
+  @media (max-width: 639px) {
     .frase-inicio-centrada {
-      font-size: 1.10rem !important;   /* Tamaño más estilizado y cómodo para la pantalla del teléfono */
-      padding-bottom: 25px !important; /* Un poquito menos de aire abajo en el celular */
+      font-size: 1.10rem !important;
+      padding-bottom: 25px !important;
     }
   }
 
   /* Estilo para la leyenda "Leer más..." en verde azulado */
   .link-leer-mas {
-    color: #0d9488 !important;       /* Verde azulado / Teal */
+    color: #0d9488 !important;
     font-weight: bold !important;
     margin-left: 4px;
     display: inline-block;
@@ -39,14 +41,21 @@ permalink: /panoramica/
   /* Subrayado al pasar el cursor sobre la tarjeta */
   .break-inside-avoid-column:hover .link-leer-mas {
     text-decoration: underline !important;
-    color: #0f766e !important;       /* Tono un poco más intenso al pasar el mouse */
+    color: #0f766e !important;
+  }
+
+  /* Resalta Panorámica en el menú del layout default para igualar el criterio de Libros */
+  header nav a[href="/panoramica/"],
+  #mobile-menu a[href="/panoramica/"] {
+    text-decoration: underline;
+    color: rgb(236, 241, 215);
   }
 </style>
 
 <!-- Fondo fijo a pantalla completa (sin repetición) con el cuadro 9 -->
 <div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('/assets/img/cuadro-9.jpg'); background-repeat: no-repeat; background-size: cover; background-position: top; background-attachment: fixed; z-index: -9999; pointer-events: none;"></div>
 
-<!-- Contenedor de la frase suelta a lo ancho (Sin comillas en las puntas) -->
+<!-- Contenedor de la frase suelta a lo ancho -->
 <div class="w-full px-6">
   <div class="frase-inicio-centrada">
     Dios venía haciendo todo bien, la cagó cuando inventó la luz.
@@ -64,8 +73,8 @@ permalink: /panoramica/
             {{ post.title }}
           </h2>
           <div class="sm:text-sm">
-            {% assign excerpt_text = post.excerpt | strip_html | strip_newlines | strip %} 
-            {% assign truncated = excerpt_text | truncatewords: 30, '' %} 
+            {% assign excerpt_text = post.excerpt | strip_html | strip_newlines | strip %}
+            {% assign truncated = excerpt_text | truncatewords: 30, '' %}
             {{ truncated }} <span class="link-leer-mas">Leer más...</span>
           </div>
         </div>
