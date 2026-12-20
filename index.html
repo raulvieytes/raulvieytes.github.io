@@ -41,13 +41,17 @@
 
         <!-- Bloque de estilos para fijar la imagen de fondo cuadro-25.jpg -->
         <style>
-            body {
-                background-image: url('/assets/img/cuadro-25.jpg') !important;
-                background-repeat: no-repeat !important;
-                background-size: cover !important;
-                background-position: top !important;
-                background-attachment: fixed !important;
-            }
+            html {
+    min-height: 100%;
+}
+body {
+    min-height: 100dvh;
+    background-image: url('/assets/img/cuadro-25.jpg') !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-attachment: scroll !important;
+}
             .flex-1.bg-white {
                 background-color: rgb(131, 48, 133) !important;
                 color: #ffffff !important;
