@@ -52,6 +52,10 @@ layout: default
   }
   /* Celular: la foto y la tarjeta van de borde a borde, y el texto pasa con la página */
   @media (width < 48rem) {
+    :root { /* pegadas al menú y al pie */
+      --aire-menu: 0rem;
+      --aire-pie: 0rem;
+    }
     .acerca {
       margin-inline: calc(-1 * var(--margen));
     }

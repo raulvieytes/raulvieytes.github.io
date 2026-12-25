@@ -119,7 +119,7 @@ Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content, footer) and
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
 The gaps between navbar, content and footer are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
-of their own. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+of their own. The one exception is Acerca de mí on phones, which sets both to 0 so photo and card touch navbar and footer. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
