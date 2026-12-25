@@ -69,8 +69,12 @@ layout: default
   }
   /* Desde tablet: foto y tarjeta quietas, del mismo alto en escritorio; el texto pasa adentro de la tarjeta */
   @media (width >= 48rem) {
+    :root { /* menos aire que en las otras páginas, para que foto y texto sean más grandes */
+      --aire-menu: 1.5rem;
+      --aire-pie: 1.5rem;
+    }
     .acerca {
-      --alto: clamp(24rem, 100dvh - 16.8rem, 41.6875rem); /* el tope es el alto de la foto entera */
+      --alto: clamp(24rem, 100dvh - 13.8rem, 48rem); /* la pantalla menos el menú, el pie y el aire */
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
       gap: 2rem;
@@ -105,7 +109,7 @@ layout: default
   }
   @media (width >= 64rem) {
     .acerca {
-      grid-template-columns: min(31.25rem, var(--alto) * 0.75) minmax(0, 1fr);
+      grid-template-columns: min(36rem, var(--alto) * 0.75) minmax(0, 1fr);
     }
     .acerca-texto {
       padding: 2.5rem 2.5rem 0;
