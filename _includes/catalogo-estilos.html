@@ -30,4 +30,10 @@
   .flex-1.bg-white a {
     color: var(--color-amarillo) !important;
   }
+
+    /* El último libro no tiene otro abajo: sin este espacio, el pie quedaba lejos */
+    .max-w-4xl.space-y-16 > :last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
 </style>
