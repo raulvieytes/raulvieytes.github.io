@@ -69,15 +69,20 @@ layout: default
     }
     .acerca-texto {
       height: var(--alto);
-      padding: 2rem;
+      padding: 2rem 2rem 0;
       overflow-y: auto;
       scrollbar-color: var(--color-violeta) transparent;
       scrollbar-width: thin;
-      /* Sombra abajo mientras quede texto por leer: la tapa blanca se mueve con el texto */
-      background:
-        linear-gradient(transparent, white 70%) bottom / 100% 5rem no-repeat local,
-        linear-gradient(transparent, rgb(36 26 43 / 0.16)) bottom / 100% 1.75rem no-repeat scroll,
-        white;
+    }
+    /* El texto se desvanece abajo mientras quede por leer; al final, esta franja es el margen de la tarjeta */
+    .acerca-texto::after {
+      content: "";
+      display: block;
+      position: sticky;
+      bottom: 0;
+      height: 4.5rem;
+      background: linear-gradient(rgb(255 255 255 / 0), white 85%);
+      pointer-events: none;
     }
     .acerca-texto:focus-visible {
       outline: 3px solid var(--color-violeta);
@@ -89,7 +94,7 @@ layout: default
       grid-template-columns: min(31.25rem, var(--alto) * 0.75) minmax(0, 1fr);
     }
     .acerca-texto {
-      padding: 2.5rem;
+      padding: 2.5rem 2.5rem 0;
     }
   }
 </style>
