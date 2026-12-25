@@ -16,14 +16,22 @@
             type="module"
         ></script>
 
-        <!-- Bloque de estilos para fijar la imagen de fondo cuadro-25.jpg -->
+        <!-- Bloque de estilos para fijar la imagen de fondo -->
         <style>
-            body {
-                background-image: url('/assets/img/cuadro-25.jpg') !important;
-                background-repeat: no-repeat !important;
-                background-size: cover !important;
-                background-position: top !important;
-                background-attachment: fixed !important;
+            /* Fondo fijo a la pantalla: no usar background-attachment: fixed (falla en iPhone)
+               ni ponerlo en body (se estira a todo el largo de la página y se ve borroso). */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                height: 100lvh;
+                z-index: -1;
+                background: #7fa3c6 url('/assets/img/fondo-escritorio.webp') center top / cover no-repeat;
+            }
+            @media (max-aspect-ratio: 3/4) {
+                body::before {
+                    background-image: url('/assets/img/fondo-celular.webp');
+                }
             }
             .flex-1.bg-white {
                 background-color: rgb(131, 48, 133) !important;
