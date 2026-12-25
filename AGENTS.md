@@ -13,7 +13,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 ```
 
 - `script/check.rb` must end with `0 error(s)`. It finds broken links, images and anchors (also wrong case),
-  stories that are skipped or lack a title or image, and differences between the two book lists.
+  stories that are skipped or lack a title or image, incomplete books, and pictures without measures.
   Its `WARN` lines are known problems. If the build fails, the reason is above the `from …` lines.
 - `jekyll build` without `--strict_front_matter` hides YAML errors: exit code 0, and the story is published
   with no title and today's date. CI builds with it, so a YAML error stops the deploy and the old site stays up.
@@ -26,7 +26,9 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 
 | To change | Edit |
 | --- | --- |
-| Book list: blurbs, covers, order, links | `index.html` (`/`) **and** `libros.html` (`/libros`) |
+| Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
+| Previous / catalogue / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
+| Pictures: reserved space, waiting colour, light copies | `_includes/imagen.html`; see "Pictures" |
 | One book's page and its chapter list | `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
 | Chapter PDFs | `assets/pdf/<book>/` |
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
@@ -36,22 +38,25 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the three main ones. Pages use the classes `font-special-elite`, `font-literata` |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
-**`index.html` and `libros.html` are two hand-written copies of the book list**, with the same books in the same order.
-`index.html` is the current one; `libros.html` has older text for some books and one older cover. Put every change in both.
-Do not copy text from `libros.html` to `index.html`. Their background and card styles are shared: `_includes/catalogo-estilos.html`.
-
-**`_data/books.yaml` is not used by any page**: editing it changes nothing on the site.
+**`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
+previous/next. `libros.html` only redirects the old address `/libros` to `/`; its older versions of some blurbs are in the git history.
 Everything else goes through `_layouts/root.html` → `default.html` → `post.html` or `about.html`.
 
 ## Recipes
 
 ### Change a blurb or replace a cover
-1. `grep -n "Book title" index.html libros.html` and edit the block in both files. The old text may differ
-   between them. The book's own page has a separate, longer text: leave it unless asked.
+1. Edit the book in `_data/books.yaml` (single quotes; write `'` inside as `''`). The book's own page has a separate, longer
+   text: leave it unless asked.
 2. Never overwrite a `cuadro…` image: they are paintings shared by stories, covers and backgrounds. Add a new
    file and change the references. To see who uses one: `grep -rn --exclude-dir=.git --exclude-dir=_site "name.jpg" .`
-3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`. Cover `<img>` tags carry `width` and `height` (the
-   file's own pixel size) and, from the third book on, `loading="lazy"`: update the numbers with the file.
+3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`, and then do "Pictures" below.
+
+### Pictures
+Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), pulses in the
+picture's average colour while loading, and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
+After adding or changing a picture, story image or cover, run (Node needed only here):
+`npm install --no-save --no-package-lock sharp && node script/imagenes.mjs`. It keeps existing copies: if you replace a file under the
+same name, delete its copies first. Without it the page still works with the original file, and the check warns.
 
 ### Add a story
 1. Create `_posts/YYYY-MM-DD-slug.md`, lower case, no accents, not a future date:
@@ -72,15 +77,14 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
 1. PDFs in `assets/pdf/<slug>/`, cover (portrait) in `assets/img/`.
 2. Copy `anotaciones.html` to `<slug>.html`. Change `permalink: /<slug>/`, `title`, the `secciones` list
    (`titulo` + `pdf`), the PDF folder in the link, the `<h1>` and the text.
-3. In `index.html` **and** `libros.html`, copy the Lafinur block, from its `<!-- Fila limpia del libro` comment to
-   the next one (keep that comment: the check uses it). Change title, blurb, `href`, `src` and `alt`. Same position
-   in both; if you were not told where, put it before Antágono, the first of the two unfinished books.
+3. Add the book to `_data/books.yaml`, with `url` equal to the permalink. If you were not told where, put it before Antágono, the
+   first of the two unfinished books. Keep `{% include libro-nav.html %}` in the page, and do "Pictures" for the cover.
 
 ### Rename a menu item
 `_data/navigation.yaml`, and the `title:` of the page itself. The current page is marked by comparing `page.url` with `url:`
 in `_includes/navigation.html`, so keep both equal. `linktree.html` has its own labels.
 
-### Change the backgrounds of `/`, `/libros` and `/panoramica/`
+### Change the backgrounds of `/` and `/panoramica/`
 Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho-hd` (3840 px wide) and `alto-hd`
 (1860 px wide, the middle 60% of the width, for screens of 3:4 or narrower), in AVIF with a WebP fallback. They are not plain crops:
 the painted part (rows 0 to 2480) was cleaned with Real-ESRGAN (halved first, then x4, which removes the blur of the original), and 600 rows of texture taken from the painting's own top strip were
@@ -119,7 +123,7 @@ Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content, footer) and
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
 The gaps between navbar, content and footer are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
-of their own. The one exception is Acerca de mí on phones, which sets both to 0 so photo and card touch navbar and footer. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+of their own. The one exception is Acerca de mí: 0 on phones, so photo and card touch navbar and footer, and 1.5rem from tablet up (its `--alto` depends on it). If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
@@ -139,8 +143,7 @@ the letters, which these fonts draw off-centre.
 `about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.
 
 ## Traps
-- **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. `/libros/` works locally and is a
-  404 live: link to `/libros`. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
+- **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
 - Any new file in the root is published unless it starts with `_` or `.`, or is in `exclude:` in `_config.yml`. That list
   replaces Jekyll's defaults, so keep `Gemfile`, `Gemfile.lock`, `node_modules` and `vendor` in it.
 - Git keeps every version of an image or PDF for ever. Shrink images over 1600 px first (macOS):
@@ -160,7 +163,7 @@ jump while loading.
   a suspected typo instead of fixing it, and ask for a missing blurb instead of writing one.
 
 ## Before you push
-Run the check, then look at each page you touched in a browser at phone and desktop width, and at both `/` and `/libros`.
+Run the check, then look at each page you touched in a browser at phone and desktop width, and follow the previous/next links if you touched a book.
 Merge pull requests into `main` with a squash merge.
 
 ## Assets

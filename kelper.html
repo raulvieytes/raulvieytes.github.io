@@ -48,7 +48,7 @@ capitulos:
 
   <!-- La caja se queda quieta y la imagen se agranda hasta lamer los bordes -->
 <div class="bg-white p-0 rounded-sm shadow-md text-center overflow-hidden">
-    <img src="/assets/img/kelper_contratapa.jpg" alt="Kelper" class="w-full h-auto block">
+    {% include imagen.html src="/assets/img/kelper_contratapa.jpg" alt="Kelper" clase="w-full h-auto block" sizes="(min-width: 48rem) 48rem, 100vw" %}
 </div>
 
         <!-- Tu Comentario Personal -->
@@ -73,12 +73,7 @@ capitulos:
             </div>
         </div>
 
-        <!-- Botón para volver al catálogo general -->
-        <div class="text-center">
-            <a href="/libros" class="inline-block bg-white/90 backdrop-blur-xs px-4 py-2 rounded-sm shadow-xs font-special-elite text-sm text-gray-700 hover:text-amber-900 hover:underline">
-                ← Volver al catálogo de libros
-            </a>
-        </div>
+        {% include libro-nav.html %}
 
     </div>
 </div>

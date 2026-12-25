@@ -68,7 +68,7 @@ cuentos:
         </div>
         
        <div class="relative my-6 overflow-hidden rounded-sm">
-    <img src="/assets/img/cuadro-24.jpg" alt="Historias exquisitas" class="w-full object-cover block" />
+    {% include imagen.html src="/assets/img/cuadro-24.jpg" alt="Historias exquisitas" clase="w-full object-cover block" sizes="(min-width: 48rem) 48rem, 100vw" %}
     <div class="absolute inset-x-0 top-0 h-1/2 flex flex-col items-center justify-center px-6 text-center text-white pointer-events-none" style="font-family: Georgia, 'Times New Roman', serif; font-style: normal;">
         <p class="text-3xl sm:text-5xl font-normal uppercase tracking-[0.16em] leading-tight">
             HISTORIAS<br />EXQUISITAS
@@ -121,11 +121,6 @@ cuentos:
         </div>
     </div>
 
-    <!-- Botón para volver al catálogo general -->
-    <div class="text-center pt-4">
-        <a href="/libros" class="inline-block bg-white/90 backdrop-blur-xs px-4 py-2 rounded-sm shadow-xs font-special-elite text-sm text-gray-700 hover:text-amber-900 hover:underline">
-            ← Volver al catálogo de libros
-        </a>
-    </div>
+    {% include libro-nav.html %}
 
 </article>

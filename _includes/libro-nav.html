@@ -1,0 +1,16 @@
+<!-- Libro anterior, catálogo y libro siguiente, según el orden de _data/books.yaml -->
+{% assign anterior = nil %}{% assign siguiente = nil %}{% assign aca = false %}
+{% for libro in site.data.books %}
+  {% if libro.url == page.url %}
+    {% assign aca = true %}
+  {% elsif libro.url and aca == false %}
+    {% assign anterior = libro %}
+  {% elsif libro.url and siguiente == nil %}
+    {% assign siguiente = libro %}
+  {% endif %}
+{% endfor %}
+<nav class="libro-nav" aria-label="Otros libros">
+  {% if anterior %}<a href="{{ anterior.url }}" rel="prev"><small>← Libro anterior</small>{{ anterior.titulo }}</a>{% endif %}
+  <a href="/" class="libro-nav-catalogo">Volver al catálogo de libros</a>
+  {% if siguiente %}<a href="{{ siguiente.url }}" rel="next"><small>Libro siguiente →</small>{{ siguiente.titulo }}</a>{% endif %}
+</nav>

@@ -17,7 +17,7 @@ title: "Hotel Mastoraba"
 
        <!-- Portada del libro mucho más grande, sin cajas ni bordes blancos -->
         <div class="text-center">
-            <img src="/assets/img/mastoraba_tapa.jpg" alt="Hotel Mastoraba" class="w-full max-w-3xl mx-auto h-auto object-cover rounded-sm shadow-2xl" />
+            {% include imagen.html src="/assets/img/mastoraba_tapa.jpg" alt="Hotel Mastoraba" clase="w-full max-w-3xl mx-auto h-auto object-cover rounded-sm shadow-2xl" sizes="(min-width: 48rem) 48rem, 100vw" %}
         </div>
 
         <!-- Parte 1 -->
@@ -109,12 +109,7 @@ title: "Hotel Mastoraba"
             </div>
         </div>
 
-        <!-- Botón para volver al catálogo general -->
-        <div class="text-center">
-            <a href="/libros" class="inline-block bg-white px-4 py-2 rounded-sm shadow-xs border border-gray-200 font-special-elite text-sm text-gray-700 hover:text-orange-600 hover:underline">
-                ← Volver al catálogo de libros
-            </a>
-        </div>
+        {% include libro-nav.html %}
 
     </div>
 </div>

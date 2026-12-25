@@ -1,39 +1,46 @@
-- title: "Kelper"
-  excerpt: "El libro premiado y publicado por excelencia. Aquí va la bajada o reseña principal que explica la trama de la obra, el impacto de su publicación, las menciones o premios recibidos y los detalles de su edición literaria. Un texto que invita al lector a adentrarse en su universo."
-  image: "/assets/img/kelper_tapita.jpg"
-  url: "/libros/kelper/"
+# Todos los libros, en el orden en que se ven en el inicio. De acá salen la lista de / y los enlaces
+# "anterior" y "siguiente" de cada libro. Un libro sin "url" se muestra como "Próximamente" y sin enlace.
 
-- title: "¿A quién le importa si Belgrano era homosexual?"
-  excerpt: "Aquí va cualquier fruta para rellenar el espacio de la bajada de este título tan provocador. Podemos explayarnos sobre la temática histórica, la ironía del planteo, o los hilos narrativos que recorren esta propuesta literaria singular."
-  image: "/assets/img/manuel_belgrano.jpg"
-  url: "/libros/belgrano/"
+- titulo: 'Kelper'
+  url: /libros/kelper/
+  tapa: '/assets/img/kelper_tapita.jpg'
+  recorte: desde-abajo # conserva la franja roja de abajo
+  resena: '“El” libro de Vieytes, por el cual se hizo conocido -si acaso lo fuese en absoluto. Quien lo escribió no idolatra el fetiche de la autoría y los derechos de autor, lo presenta aquí para leerlo y/o copiarlo, en todo o en parte, sin pagar nada ni pedirle permiso a nadie (<i>Nota bene</i>: se les ruega a todos los editores del mundo que disculpen la herejía).'
 
-- title: "Lafinur"
-  excerpt: "Bajada de relleno para Lafinur."
-  image: "/assets/img/lafinur_retrato.jpg"
-  url: "/libros/lafinur/"
+- titulo: 'Hotel Mastoraba'
+  url: /hotel-mastoraba/
+  tapa: '/assets/img/mastoraba_tapa.jpg'
+  resena: 'Novela de aventuras escrita en 1999, en un par de semanas, durante el subidón anímico inmediato al Premio Clarín y la firma del contrato por diez años con el Grupo Santillana (Alfaguara, Aguilar, Taurus). Rechazada por la editorial, fue abandonada y apareció hace poco en un floppy (!) que debió ser abierto en una PC del siglo veinte. Ahora recuperada se presenta al público lector, sin mayores retoques póstumos.'
 
-- title: "Historias exquisitas + 2 relatos de relleno"
-  excerpt: "Texto de muestra para acompañar este compendio de relatos. La combinación exacta entre las historias principales y los textos satélites que completan el cuerpo del volumen, manteniendo el tono y el ritmo característicos del autor."
-  image: "https://raw.githubusercontent.com/raulvieytes/raulvieytes.github.io/refs/heads/main/assets/img/cuadro-24.jpg"
-  url: "#"
+- titulo: '¿A quién le importa si Belgrano era homosexual?'
+  url: /libros/belgrano/
+  tapa: '/assets/img/manuel_belgrano.jpg'
+  resena: 'Este ensayo no tiene como objetivo demostrar la homosexualidad de Manuel Belgrano -que a quién le importa- sino exponer la inconsistencia de los discursos construidos sobre el tema, que expresan en forma alarmante los prejuicios homófobos de académicos, escritores y periodistas argentinos, mientras que no dicen nada real acerca del personaje histórico.'
 
-- title: "Anotaciones fechadas"
-  excerpt: "Líneas de muestra para la bajada de Anotaciones fechadas. Un registro fragmentario, cronológico o de apuntes cotidianos que configuran una bitácora de observaciones literarias sobre el mundo urbano y sus derivas."
-  image: "https://raw.githubusercontent.com/raulvieytes/raulvieytes.github.io/refs/heads/main/assets/img/cuadro 15.jpg"
-  url: "#"
+- titulo: 'Lafinur'
+  url: /lafinur/
+  tapa: '/assets/img/lafinur_retrato.jpg'
+  resena: '¿Cómo se fabrica un prócer? Esta investigación revela cómo la biografía oficial de Juan Crisóstomo Lafinur está rellena de sucesos inventados y su biógrafo -Juan W. Gez- falseó audazmente buena parte de los datos. Como daño colateral, el investigador no descarta la presunción de que entre Lafinur y Belgrano podría haber existido cierta relación amorosa, en la forma como sería pensable para su tiempo.'
 
-- title: "Los fríticos de Krankfurt"
-  excerpt: "Más fruta para rellenar el espacio inferior de este título lúdico y sonoro. Una aproximación a los personajes, las situaciones o las digresiones estilísticas que le dan cuerpo y sustancia a esta pieza del catálogo."
-  image: "https://raw.githubusercontent.com/raulvieytes/raulvieytes.github.io/refs/heads/main/assets/img/cuadro-24.jpg"
-  url: "#"
+- titulo: 'Historias exquisitas + 2 relatos de relleno'
+  url: /historias/
+  tapa: '/assets/img/cuadro-24.jpg'
+  resena: 'El primer libro de cuentos de Giulietta Capuleto (n. 2051 - f. 2147). En su viaje a esa época Vieytes lo tradujo y lo presenta como súper anticipo para sus impensables lectores (algunos quizá llegarán a presenciar la publicación original, en 2070). ADVERTENCIA: los dos "relatos de relleno" son de Vieytes, infame oportunista que aprovechó para colar un par de textos suyos al final de este clásico universal.'
 
-- title: "Antágono"
-  excerpt: "Bajada ficticia para Antágono. La contraposición de fuerzas, el diseño de las tensiones narrativas y el desarrollo de un estilo que dialoga constantemente con las estructuras tradicionales de la literatura de ficción."
-  image: "https://raw.githubusercontent.com/raulvieytes/raulvieytes.github.io/refs/heads/main/assets/img/cuadro 15.jpg"
-  url: "#"
+- titulo: 'Anotaciones fechadas'
+  url: /anotaciones/
+  tapa: '/assets/img/cuadro 15.jpg'
+  resena: 'Estas anotaciones comenzadas en 2015 darán a quien dudosamente las lea oportunidad de observar la degradación de una psiquis a lo largo de más de diez años, desde cierta normalidad hasta los detritos mentales que el autor produce actualmente. ¡Imprescindible para lectores crueles de todo género!'
 
-- title: "Pobreza de las naciones"
-  excerpt: "Texto de cierre para rellenar la última bajada del catálogo provisional. Una reflexión o entramado ficcional que juega con los conceptos del título para redondear el panorama de publicaciones presentadas en la plataforma."
-  image: "https://raw.githubusercontent.com/raulvieytes/raulvieytes.github.io/refs/heads/main/assets/img/cuadro-24.jpg"
-  url: "#"
+- titulo: 'Los fríticos de Krankfurt'
+  url: /fritikos/
+  tapa: '/assets/img/swapo-volker.jpg'
+  resena: 'Primer capítulo de <i>Die Krankfurter Fritikern</i> (“Los fríticos de Krankfurt”), del pensador namibio Swapo Völker (foto), titulado <i>Die einzigen Privilegierten sind wir Schwarzen</i> (“Los únicos privilegiados somos los negros”). Ensayo cínico honda y sentidamente paródico. Traducción directa del alemán realizada por Raúl Vieytes, amigo personal del autor.'
+
+- titulo: 'Antágono'
+  tapa: '/assets/img/cuadro 15.jpg'
+  resena: 'Bajada ficticia para Antágono. La contraposición de fuerzas, el diseño de las tensiones narrativas y el desarrollo de un estilo que dialoga constantemente con las estructuras tradicionales de la literatura de ficción.'
+
+- titulo: 'Pobreza de las naciones'
+  tapa: '/assets/img/cuadro-24.jpg'
+  resena: 'Texto de cierre para rellenar la última bajada del catálogo provisional. Una reflexión o entramado ficcional que juega con los conceptos del título para redondear el panorama de publicaciones presentadas en la plataforma.'
