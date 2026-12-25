@@ -13,7 +13,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 ```
 
 - `script/check.rb` must end with `0 error(s)`. It finds broken links, images and anchors (also wrong case),
-  stories that are skipped or lack a title or image, and differences between the two book lists and menus.
+  stories that are skipped or lack a title or image, and differences between the two book lists.
   Its `WARN` lines are known problems. If the build fails, the reason is above the `from …` lines.
 - `jekyll build` without `--strict_front_matter` hides YAML errors: exit code 0, and the story is published
   with no title and today's date. CI builds with it, so a YAML error stops the deploy and the old site stays up.
@@ -31,13 +31,14 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Chapter PDFs | `assets/pdf/<book>/` |
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
+| Navbar, phone menu, footer | `_includes/header.html`, `navigation.html`, `footer.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
+| Colours | `@theme static` in `_tailwind.css`; see "Colours" |
 | Fonts | `_tailwind.css` defines them; pages use them as classes (`font-special-elite`, `font-literata`) |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
-**`index.html` and `libros.html` are complete hand-written HTML pages.** They have no front matter, so
-layouts, includes, `_data/` and Liquid do not reach them: header, menu and footer are copied inside.
-They repeat the same books in the same order. `index.html` is the current one; `libros.html` has older text
-for 7 of 9 books and one older cover. Put every change in both. Do not copy text from `libros.html` to `index.html`.
+**`index.html` and `libros.html` are two hand-written copies of the book list**, with the same books in the same order.
+`index.html` is the current one; `libros.html` has older text for 7 of 9 books and one older cover. Put every change in both.
+Do not copy text from `libros.html` to `index.html`. Their background and card styles are shared: `_includes/catalogo-estilos.html`.
 
 **`_data/books.yaml` is not used by any page**: editing it changes nothing on the site.
 Everything else goes through `_layouts/root.html` → `default.html` → `post.html` or `about.html`.
@@ -76,13 +77,14 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
    in both; if you were not told where, put it before Antágono, the first of the two unfinished books.
 
 ### Rename a menu item
-`_data/navigation.yaml`, the desktop and mobile menus inside both `index.html` and `libros.html` (four places), and
-the `title:` of the page itself. If the URL changes, also the `a[href="/panoramica/"]` rules in `panoramica.html`.
-`linktree.html` has its own labels.
+`_data/navigation.yaml`, and the `title:` of the page itself. The current page is marked by comparing `page.url` with `url:`
+in `_includes/navigation.html`, so keep both equal. `linktree.html` has its own labels.
 
 ### Change the background of `/` and `/libros`
-It is the `body::before` rule in the `<style>` of **both** files, with two crops of one painting: `fondo-escritorio.webp`
-(2880x2320) and `fondo-celular.webp` (1860x2480, for screens of 3:4 or narrower). `sips` cannot write WebP; JPEG is fine:
+It is the `body::before` rule in `_includes/catalogo-estilos.html`, with two crops of `cuadro-25.jpg`: `fondo-escritorio`
+(2880x2320) and `fondo-celular` (1860x2480, for screens of 3:4 or narrower). Each is an AVIF with a WebP fallback. The AVIF
+is encoded with 4:4:4 colour on purpose: WebP and ordinary JPEG halve the colour detail and smear the purple lettering.
+With `sharp` or `avifenc`, use 4:4:4 and quality around 60. `sips` cannot do either; as a lesser option it makes JPEG:
 ```bash
 sips -g pixelWidth -g pixelHeight assets/img/cuadro-7.jpg     # 3024x3024: pick the largest crop of each shape
 sips -c 2436 3024 --cropOffset 0 0 assets/img/cuadro-7.jpg --out /tmp/a.jpg    # -c height width
@@ -92,11 +94,36 @@ sips -z 2480 1860 -s formatOptions 35 /tmp/b.jpg --out assets/img/fondo-celular-
 ```
 Keep each under about 750 KB, use new file names, delete the old files, and set the fallback colour `#7fa3c6` to the
 painting's main colour. Then look at the header, the menu and the phrases, which sit directly on the painting: a light
-or busy one makes them unreadable. Keep the fixed `::before`: `background-attachment: fixed` fails on iPhone.
+or busy one makes them unreadable. If you end up with one format only, remove the `image-set` lines. Keep the fixed `::before`: `background-attachment: fixed` fails on iPhone.
 The backgrounds of `/panoramica/` and other pages are separate; see below.
 
-### Change other colours or backgrounds
-No shared variables: inline `<style>` blocks, mostly `!important`. Find a value with `grep -rn --include='*.html' "eae3c9" .`
+### Colours
+Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-violeta`, `text-tinta`) or, inside a page's
+`<style>`, as `var(--color-violeta)`. They name the colours the site already had, plus `tinta`, `noche` and `barra` for the menu.
+
+| Name | Value | Used for | Text that reads well on it |
+| --- | --- | --- | --- |
+| `tinta` | `#241a2b` | menu and footer text | `papel`, `crema` |
+| `noche` | `#3d1440` | current page in the menu | `papel`, `amarillo` |
+| `violeta` | `#833085` | book cards; current page in the phone menu | white, `papel`, `amarillo` |
+| `amarillo` | `#facc15` | links on `violeta` | `tinta`, `noche` |
+| `crema` | `#f9f8e0` | phrases on a painting | `tinta`, `violeta` |
+| `papel` | `#fbf6df` | page of Kelper, Belgrano, Lafinur | `tinta`, `violeta` |
+| `arena` | `#eae3c9` | page of the stories and Acerca de mí | `tinta`, `violeta` |
+| `barra` | `#efe8d0` | navbar after scrolling, open phone menu | `tinta`, `violeta` |
+
+- Reuse one of these before adding a colour. Never put `amarillo` or `crema` on a light background, nor grey text on a painting.
+- **The author chose the colours of the content; do not "improve" them**, even where contrast is low: the white and yellow
+  phrases on `/`, the colour-changing words (`.texto-colores`), and each book page's own palette (teal in Fríticos and
+  Mastoraba, light blue in Belgrano, the rainbow in Lafinur). Those stay as literal values in their page.
+
+### Navbar
+Sticky, on every page except `/linktree`. Transparent at the top; `header.html` adds `.con-fondo` after 8 px of scroll and
+`barra` fades in. Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
+`header` or `nav` a background in a page's `<style>`: it breaks the transparency. The small `translateY` values centre
+the letters, which these fonts draw off-centre.
+
+### Other backgrounds
 `/panoramica/` has its painting in `.fondo-panoramica` in `panoramica.html`: the painted part of `cuadro-9.jpg` (rows 0 to
 2480; below them the file is plain light blue), in two crops, each as AVIF with a WebP fallback.
 

@@ -11,4 +11,111 @@
     --font-sans: var(--font-literata); /* la clase font-sans también usa Literata */
 }
 
-/* ... any other imports or css classes */
+/* Colores del sitio. En clases: bg-violeta, text-tinta. En <style>: var(--color-violeta).
+   static: se publican todos, porque las páginas los usan desde sus propios <style>. */
+@theme static {
+    --color-tinta: #241a2b; /* menú y pie */
+    --color-noche: #3d1440; /* página actual en el menú */
+    --color-violeta: #833085; /* tarjetas de libros, página actual en el menú del celular */
+    --color-amarillo: #facc15; /* enlaces sobre violeta */
+    --color-crema: #f9f8e0; /* frases sobre un cuadro */
+    --color-papel: #fbf6df; /* fondo de Kelper, Belgrano y Lafinur */
+    --color-arena: #eae3c9; /* fondo de los cuentos y Acerca de mí */
+    --color-barra: #efe8d0; /* menú al bajar */
+}
+
+/* Barra de navegación: fija arriba, transparente al principio y color arena al bajar */
+html {
+    overflow-x: clip; /* el fondo de la barra mide 100vw, que incluye la barra de desplazamiento */
+}
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    color: var(--color-tinta);
+}
+.barra::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-barra) 85%, transparent);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.barra.con-fondo::before {
+    opacity: 1;
+}
+.barra:has([aria-expanded="true"])::before {
+    opacity: 1;
+    background: color-mix(in srgb, var(--color-barra) 95%, transparent);
+}
+.barra img {
+    width: auto;
+    height: 34px;
+}
+.barra h1 {
+    margin-top: -0.1rem;
+    font-size: 1.75rem;
+    line-height: 1.111;
+    transform: translateY(-2.5px); /* centra las letras: la fuente deja más aire abajo */
+}
+.barra nav ul {
+    display: flex;
+    gap: 1.75rem;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    transform: translateY(3px); /* ídem, para Special Elite */
+}
+.barra a[aria-current] {
+    color: var(--color-noche);
+    text-decoration: underline 3px;
+    text-underline-offset: 6px;
+}
+.barra button {
+    margin-right: -0.6rem;
+    padding: 0.6rem;
+}
+
+/* Menú del celular: sigue a la barra hacia abajo, de borde a borde */
+#mobile-menu {
+    position: absolute;
+    top: 100%;
+    right: calc(50% - 50vw);
+    left: calc(50% - 50vw);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    background: color-mix(in srgb, var(--color-barra) 95%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 18px -12px rgb(0 0 0 / 0.33);
+}
+#mobile-menu li {
+    border-top: 1px solid color-mix(in srgb, var(--color-tinta) 15%, transparent);
+}
+#mobile-menu a {
+    display: block;
+    /* El costado alinea los enlaces con el sello, también con el celular acostado */
+    padding: 1.375rem max(1.5rem, calc(50vw - 320px + 1.5rem)) 1.025rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+#mobile-menu a[aria-current] {
+    color: var(--color-violeta);
+}
+
+@media (width >= 48rem) {
+    .barra {
+        padding-block: 1.4rem;
+    }
+    .barra img {
+        height: 40px;
+    }
+    .barra h1 {
+        font-size: 2.1rem;
+    }
+}

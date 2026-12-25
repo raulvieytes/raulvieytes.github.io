@@ -1,12 +1,10 @@
-<!doctype html>
-<html lang="es-ES">
-    <style>
-            header h1 {
-    color: #ffffff !important;
-  }
-
+---
+layout: default
+---
+{% include catalogo-estilos.html %}
+<style>
   .frase-inicio-centrada {
-    color: rgb(249, 248, 224) !important;
+    color: var(--color-crema) !important;
     font-weight: bold !important;
     font-size: 1.35rem !important;
     text-align: center !important;
@@ -21,197 +19,9 @@
       font-size: 1.10rem !important;
       padding-bottom: 25px !important;
     }
-            }
-        </style>
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Raúl Vieytes</title>
-        <link rel="icon" href="/favicon.ico" />
+  }
+</style>
 
-        <link
-            rel="stylesheet"
-            href="/assets/css/styles.css"
-        />
-
-        <!-- Bloque de estilos para fijar la imagen de fondo -->
-        <style>
-            /* Fondo fijo a la pantalla: no usar background-attachment: fixed (falla en iPhone)
-               ni ponerlo en body (se estira a todo el largo de la página y se ve borroso). */
-            body::before {
-                content: "";
-                position: fixed;
-                inset: 0;
-                height: 100lvh;
-                z-index: -1;
-                background: #7fa3c6 url('/assets/img/fondo-escritorio.webp') center top / cover no-repeat;
-            }
-            @media (max-aspect-ratio: 3/4) {
-                body::before {
-                    background-image: url('/assets/img/fondo-celular.webp');
-                }
-            }
-            .flex-1.bg-white {
-                background-color: rgb(131, 48, 133) !important;
-                color: #ffffff !important;
-            }
-            .flex-1.bg-white h2,
-            .flex-1.bg-white h2 a,
-            .flex-1.bg-white > div:not(:last-child) {
-                color: #ffffff !important;
-            }
-            .flex-1.bg-white a {
-                color: #facc15 !important;
-            }
-        </style>
-    </head>
-
-    <body class="container mx-auto min-h-dvh flex flex-col font-literata">
-        <header
-    class="flex items-baseline justify-between border-b px-6 py-7 sm:border-none sm:px-0"
->
-    <a href="/" class="flex items-center gap-3">
-    <img src="/assets/img/sello-rv-chico.png" alt="Sello Raúl Vieytes" class="h-10 w-auto" />
-    <h1 class="font-yuji-boku -mt-1 text-4xl">Raúl Vieytes</h1>
-</a>
-    <nav class="hidden md:block">
-        <!-- Agregada la clase font-bold al menú de PC -->
-        <ul class="font-special-elite font-bold flex flex-col md:flex-row gap-6 text-lg">
-
-    <li>
-        <a
-            href="/libros"
-            target="_self"
-            class="underline"
-            style="color: rgb(236, 241, 215);"
-        >
-            Libros
-        </a>
-    </li>
-
-    <li>
-        <a
-            href="/acerca-de-mi"
-            target="_self"
-            class="hover:underline"
-        >
-            Acerca de mí
-        </a>
-    </li>
-
-    <li>
-        <a
-            href="/panoramica/"
-            target="_self"
-            class="hover:underline"
-        >
-            Panorámica
-        </a>
-    </li>
-
-    <li>
-        <a
-            href="https://www.instagram.com/raul.vieytes/"
-            target="_blank"
-            class="hover:underline"
-        >
-            Instagram
-        </a>
-    </li>
-
-</ul>
-</nav>
-    <!-- Mobile menu button -->
-    <button
-        type="button"
-        aria-label="Menú"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-        onclick="const m = document.getElementById('mobile-menu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', !m.hidden)"
-        class="md:hidden"
-    >
-        <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            data-slot="icon"
-            aria-hidden="true"
-            class="size-6 in-aria-expanded:hidden"
-        >
-            <path
-                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                
-            />
-        </svg>
-        <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            data-slot="icon"
-            aria-hidden="true"
-            class="size-6 not-in-aria-expanded:hidden"
-        >
-            <path
-                d="M6 18 18 6M6 6l12 12"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                
-            />
-        </svg>
-    </button>
-</header>
-<div id="mobile-menu" hidden class="block border-b p-6 md:hidden">
-    <!-- Agregada la clase font-bold también al menú móvil -->
-    <ul class="font-special-elite font-bold flex flex-col md:flex-row gap-6 text-lg">
-
-    <li>
-        <a
-            href="/libros"
-            target="_self"
-            class="underline"
-            style="color: rgb(236, 241, 215);"
-        >
-            Libros
-        </a>
-    </li>
-
-    <li>
-        <a
-            href="/acerca-de-mi"
-            target="_self"
-            class="hover:underline"
-        >
-            Acerca de mí
-        </a>
-    </li>
-
-    <li>
-        <a
-            href="/panoramica/"
-            target="_self"
-            class="hover:underline"
-        >
-            Panorámica
-        </a>
-    </li>
-
-    <li>
-        <a
-            href="https://www.instagram.com/raul.vieytes/"
-            target="_blank"
-            class="hover:underline"
-        >
-            Instagram
-        </a>
-    </li>
-
-</ul>
-
-</div>
 <div class="w-full px-6">
   <div class="frase-inicio-centrada">
     Cuando no tengo que compararme con nadie soy el mejor en todo.
@@ -509,13 +319,3 @@
     
 
 </div>
- <footer
-    class="font-special-elite flex flex-col justify-center pt-2 pb-8 sm:gap-2 text-center text-gray-600 sm:flex-row sm:pt-8"
->
-    <p>&copy; 2026 Raúl Vieytes.</p>
-    <p>Todos los derechos liberados.</p>
-</footer>
-
-
-    </body>
-</html>
