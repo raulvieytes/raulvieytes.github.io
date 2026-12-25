@@ -34,24 +34,23 @@
             href="/assets/css/styles.css"
         />
 
-        <script
-            src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1"
-            type="module"
-        ></script>
-
-        <!-- Bloque de estilos para fijar la imagen de fondo cuadro-25.jpg -->
+        <!-- Bloque de estilos para fijar la imagen de fondo -->
         <style>
-            html {
-    min-height: 100%;
-}
-body {
-    min-height: 100dvh;
-    background-image: url('/assets/img/cuadro-25.jpg') !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    background-position: center top !important;
-    background-attachment: scroll !important;
-}
+            /* Fondo fijo a la pantalla: no usar background-attachment: fixed (falla en iPhone)
+               ni ponerlo en body (se estira a todo el largo de la página y se ve borroso). */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                height: 100lvh;
+                z-index: -1;
+                background: #7fa3c6 url('/assets/img/fondo-escritorio.webp') center top / cover no-repeat;
+            }
+            @media (max-aspect-ratio: 3/4) {
+                body::before {
+                    background-image: url('/assets/img/fondo-celular.webp');
+                }
+            }
             .flex-1.bg-white {
                 background-color: rgb(131, 48, 133) !important;
                 color: #ffffff !important;
@@ -125,8 +124,10 @@ body {
     <!-- Mobile menu button -->
     <button
         type="button"
-        command="--toggle"
-        commandfor="mobile-menu"
+        aria-label="Menú"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        onclick="const m = document.getElementById('mobile-menu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', !m.hidden)"
         class="md:hidden"
     >
         <svg
@@ -163,7 +164,7 @@ body {
         </svg>
     </button>
 </header>
-<el-disclosure id="mobile-menu" hidden class="block border-b p-6 md:hidden">
+<div id="mobile-menu" hidden class="block border-b p-6 md:hidden">
     <!-- Agregada la clase font-bold también al menú móvil -->
     <ul class="font-inconsolata font-bold flex flex-col md:flex-row gap-6 text-lg">
 
@@ -210,7 +211,7 @@ body {
 
 </ul>
 
-</el-disclosure>
+</div>
 <div class="w-full px-6">
   <div class="frase-inicio-centrada">
     Cuando no tengo que compararme con nadie soy el mejor en todo.

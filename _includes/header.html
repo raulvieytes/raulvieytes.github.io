@@ -13,8 +13,10 @@
     <!-- Mobile menu button -->
     <button
         type="button"
-        command="--toggle"
-        commandfor="mobile-menu"
+        aria-label="Menú"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        onclick="const m = document.getElementById('mobile-menu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', !m.hidden)"
         class="md:hidden"
     >
         <svg
@@ -49,6 +51,6 @@
         </svg>
     </button>
 </header>
-<el-disclosure id="mobile-menu" hidden class="block border-b p-6 md:hidden">
+<div id="mobile-menu" hidden class="block border-b p-6 md:hidden">
     {% include navigation.html %}
-</el-disclosure>
+</div>
