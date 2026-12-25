@@ -21,38 +21,25 @@
     }
   }
 
-  /* Cada libro: tarjeta y tapa del mismo alto en escritorio; en el celular, del mismo ancho */
+  /* Cada libro. En el celular, una sola tarjeta como las de Panorámica: la tapa arriba y el texto abajo */
   .libros {
     padding-top: 1rem;
   }
   .libro {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
   }
   .libro + .libro {
-    margin-top: 3.5rem;
+    margin-top: 1.5rem;
   }
   .libro-texto {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    padding: 2rem 1.75rem;
-    border-radius: 4px;
-    background: var(--color-violeta);
-    color: white;
-  }
-  .libro-texto > :last-child {
-    margin-top: auto; /* el enlace, siempre al pie de la tarjeta */
-  }
-  .libro-texto .ficha-enlace {
-    color: var(--color-amarillo);
+    padding: 1.5rem;
   }
   .libro-tapa {
     order: -1;
-    padding: 8px;
-    background: white;
-    box-shadow: 0 4px 14px rgb(36 26 43 / 0.3);
   }
   .libro-tapa img {
     width: 100%;
@@ -62,18 +49,57 @@
   .libro-tapa .desde-abajo {
     object-position: bottom; /* Kelper: conserva la franja roja de abajo */
   }
+  @media (width < 40rem) {
+    .libro {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--color-papel);
+      box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
+    }
+    .libro .ficha-titulo {
+      color: var(--color-violeta);
+      font-size: 1.5rem;
+    }
+    .libro .ficha-enlace {
+      color: var(--color-ocre);
+    }
+    .libro .ficha-enlace:not([href='#'])::after { /* se puede tocar toda la tarjeta */
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+  /* Desde tableta: tarjeta violeta y tapa al lado, del mismo alto en escritorio */
   @media (width >= 40rem) {
     .libro {
       flex-direction: row;
+      gap: 1.5rem;
+    }
+    .libro + .libro {
+      margin-top: 3.5rem;
     }
     .libro-texto {
       flex: 1;
+      padding: 2rem 1.75rem;
+      border-radius: 4px;
+      background: var(--color-violeta);
+      color: white;
+    }
+    .libro-texto > :last-child {
+      margin-top: auto; /* el enlace, siempre al pie de la tarjeta */
+    }
+    .libro-texto .ficha-enlace {
+      color: var(--color-amarillo);
     }
     .libro-tapa {
       flex: none;
       order: 0;
       align-self: flex-start;
       width: 11.375rem;
+      padding: 8px;
+      background: white;
+      box-shadow: 0 4px 14px rgb(36 26 43 / 0.3);
     }
   }
   @media (width >= 64rem) {
