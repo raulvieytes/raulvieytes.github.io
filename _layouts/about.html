@@ -117,7 +117,7 @@ layout: default
 </style>
 
 <div class="acerca">
-  <img class="acerca-foto" src="/assets/img/foto-raul.jpeg" width="1104" height="1472" alt="Raúl Vieytes" />
+  {% include imagen.html src="/assets/img/foto-raul.jpeg" alt="Raúl Vieytes" clase="acerca-foto" sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 46vw, 100vw" %}
   <!-- tabindex: para bajar el texto también con el teclado -->
   <div class="acerca-texto" tabindex="0" role="region" aria-label="Acerca de mí">
     {{ content }}

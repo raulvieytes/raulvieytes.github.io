@@ -15,6 +15,12 @@
             rel="stylesheet"
             href="{{ '/assets/css/styles.css' | relative_url }}"
         />
+
+        <!-- Apaga la espera de cada foto cuando termina de cargar (o falla) -->
+        <script>
+            for (const fin of ["load", "error"])
+                document.addEventListener(fin, (e) => e.target.classList?.contains("carga") && e.target.classList.add("cargada"), true);
+        </script>
     </head>
 
     <body class="columna min-h-dvh flex flex-col font-literata">

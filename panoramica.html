@@ -133,7 +133,8 @@ title: Panorámica
     {% assign resumen = post.excerpt | strip_html | normalize_whitespace | truncatewords: 30, '' %}
     <a href="{{ post.url }}" class="cuento">
       <div class="cuento-cuadro">
-        <img src="{{ post.image }}" alt="{{ post.title }}"{% if forloop.index > 4 %} loading="lazy"{% endif %} />
+        {% if forloop.index > 4 %}{% assign lazy = true %}{% else %}{% assign lazy = false %}{% endif %}
+        {% include imagen.html src=post.image alt=post.title lazy=lazy sizes="(min-width: 72rem) 22rem, (min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw" %}
       </div>
       <div class="cuento-texto">
         <h2 class="ficha-titulo">{{ post.title }}</h2>
