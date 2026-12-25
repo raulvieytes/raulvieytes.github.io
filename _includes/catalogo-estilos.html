@@ -1,0 +1,33 @@
+<!-- Fondo y tarjetas de / y /libros -->
+<style>
+  /* Fondo fijo a la pantalla: no usar background-attachment: fixed (falla en iPhone)
+     ni ponerlo en body (se estira a todo el largo de la página y se ve borroso).
+     Primero WebP para navegadores viejos, después AVIF, que conserva mejor el color. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    height: 100lvh;
+    z-index: -1;
+    background: #7fa3c6 url('/assets/img/fondo-escritorio.webp') center top / cover no-repeat;
+    background-image: image-set(url('/assets/img/fondo-escritorio.avif') type('image/avif'), url('/assets/img/fondo-escritorio.webp') type('image/webp'));
+  }
+  @media (max-aspect-ratio: 3/4) {
+    body::before {
+      background-image: url('/assets/img/fondo-celular.webp');
+      background-image: image-set(url('/assets/img/fondo-celular.avif') type('image/avif'), url('/assets/img/fondo-celular.webp') type('image/webp'));
+    }
+  }
+  .flex-1.bg-white {
+    background-color: var(--color-violeta) !important;
+    color: #ffffff !important;
+  }
+  .flex-1.bg-white h2,
+  .flex-1.bg-white h2 a,
+  .flex-1.bg-white > div:not(:last-child) {
+    color: #ffffff !important;
+  }
+  .flex-1.bg-white a {
+    color: var(--color-amarillo) !important;
+  }
+</style>

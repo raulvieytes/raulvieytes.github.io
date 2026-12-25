@@ -1,13 +1,12 @@
 <header
-    class="flex items-baseline justify-between border-b px-6 py-7 sm:border-none sm:px-0"
+    class="barra"
 >
     <a href="/" class="flex items-center gap-3">
         <img
             src="/assets/img/sello-rv-chico.png"
             alt="Sello Raúl Vieytes"
-            style="height: 36px; width: auto;"
         />
-        <h1 class="font-yuji-boku -mt-1 text-4xl">Raúl Vieytes</h1>
+        <h1 class="font-yuji-boku">Raúl Vieytes</h1>
     </a>
     <nav class="hidden md:block">{% include navigation.html %}</nav>
     <!-- Mobile menu button -->
@@ -23,7 +22,7 @@
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.5"
+            stroke-width="2.25"
             data-slot="icon"
             aria-hidden="true"
             class="size-6 in-aria-expanded:hidden"
@@ -38,7 +37,7 @@
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.5"
+            stroke-width="2.25"
             data-slot="icon"
             aria-hidden="true"
             class="size-6 not-in-aria-expanded:hidden"
@@ -50,7 +49,16 @@
             />
         </svg>
     </button>
+    <div id="mobile-menu" hidden class="md:hidden">
+        {% include navigation.html %}
+    </div>
 </header>
-<div id="mobile-menu" hidden class="block border-b p-6 md:hidden">
-    {% include navigation.html %}
-</div>
+<script>
+    // La barra es transparente arriba de todo y toma color al bajar (estilos en _tailwind.css)
+    (() => {
+        const barra = document.querySelector('.barra');
+        const pintar = () => barra.classList.toggle('con-fondo', scrollY > 8);
+        addEventListener('scroll', pintar, { passive: true });
+        pintar();
+    })();
+</script>

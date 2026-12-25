@@ -12,7 +12,7 @@ title: Panorámica
 
   /* El estilo para tu frase CENTRADA en una sola línea */
   .frase-inicio-centrada {
-    color: rgb(249, 248, 224) !important;
+    color: var(--color-crema) !important;
     font-weight: bold !important;
     font-size: 1.35rem !important;
     text-align: center !important;
@@ -44,12 +44,6 @@ title: Panorámica
     color: #0f766e !important;
   }
 
-  /* Resalta Panorámica en el menú del layout default para igualar el criterio de Libros */
-  header nav a[href="/panoramica/"],
-  #mobile-menu a[href="/panoramica/"] {
-    text-decoration: underline;
-    color: rgb(236, 241, 215);
-  }
   /* Fondo fijo: solo la parte pintada del cuadro 9 (abajo el archivo original es celeste liso).
      Primero WebP para navegadores viejos, después AVIF, que conserva mejor el color. */
   .fondo-panoramica {

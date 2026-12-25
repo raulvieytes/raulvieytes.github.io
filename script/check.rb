@@ -79,15 +79,10 @@ Dir.mktmpdir do |out|
     errors << "#{post}: not published (future date?)" unless files["/#{y}/#{m}/#{d}/#{slug}.html"]
   end
 
-  # index.html and libros.html are hand-made copies: same books, same menu as navigation.yaml
+  # index.html and libros.html are hand-made copies: same books, same order
   strip = ->(s) { CGI.unescapeHTML(s.gsub(/<[^>]+>/, "")).split.join(" ") }
-  menu = YAML.load_file("_data/navigation.yaml").map { |n| n["title"] }
   books = %w[index.html libros.html].map do |f|
     text = File.read(f)
-    { "desktop" => %r{<nav\b.*?</nav>}m, "mobile" => %r{\sid="mobile-menu".*?</ul>}m }.each do |label, block|
-      items = text[block].to_s.scan(%r{<a\b[^>]*>(.*?)</a>}m).map { |a| strip.(a[0]) }
-      errors << "#{f}: #{label} menu #{items} differs from navigation.yaml #{menu}" unless items == menu
-    end
     list = text.split("<!-- Fila limpia del libro").drop(1).map do |b|
       "#{strip.(b[%r{<h2\b.*?</h2>}m].to_s)} (#{b[/<a\b[^>]*href="([^"]*)"/m, 1]})"
     end
