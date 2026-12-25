@@ -27,40 +27,7 @@ secciones:
     pdf: "anotaciones-2025.pdf"
 ---
 
-<article class="p-6 sm:p-0 space-y-8 sm:space-y-6 sm:max-w-3xl mx-auto">
-    
-    <div class="tarjeta-blanca-post">
-        <div class="pt-2 sm:pb-2 text-center">
-            <h1 class="text-2xl md:text-4xl font-special-elite font-bold text-gray-900">Anotaciones fechadas</h1>
-        </div>
-        
-        <div class="space-y-4 cuerpo-del-cuento text-justify text-lg md:text-xl italic">
-            <p>Estas anotaciones fechadas, comenzadas en 2015, darán a quien dudosamente lo lea oportunidad de observar el deterioro de una psiquis a lo largo de más de diez años, desde cierta aparente normalidad literaria hasta los gurullos mentales que el autor produce actualmente. ¡Imprescindible para lectores crueles de todo género!</p>
-        </div>
-    </div>
-
-    <!-- Índice por Años -->
-    <div class="bg-white p-6 sm:p-8 rounded-sm shadow-md space-y-4">
-        <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
-            {% for item in page.secciones %}
-            <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                <a href="/assets/pdf/anotaciones/{{ item.pdf }}" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium text-sm md:text-base">
-                    {{ item.titulo }}
-                </a>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-
-    <!-- Botón para volver al catálogo general -->
-    <div class="text-center pt-4">
-        <a href="/libros" class="inline-block bg-white/90 backdrop-blur-xs px-4 py-2 rounded-sm shadow-xs font-special-elite text-sm text-gray-700 hover:text-amber-900 hover:underline">
-            ← Volver al catálogo de libros
-        </a>
-    </div>
-
-</article>
-
+<!-- Los estilos van antes del contenido: al final, el texto se reacomoda a la vista -->
 <style>
   body {
     background-color: var(--color-arena) !important;
@@ -95,3 +62,37 @@ secciones:
     }
   }
 </style>
+
+<article class="p-6 sm:p-0 space-y-8 sm:space-y-6 sm:max-w-3xl mx-auto">
+    
+    <div class="tarjeta-blanca-post">
+        <div class="pt-2 sm:pb-2 text-center">
+            <h1 class="text-2xl md:text-4xl font-special-elite font-bold text-gray-900">Anotaciones fechadas</h1>
+        </div>
+        
+        <div class="space-y-4 cuerpo-del-cuento text-justify text-lg md:text-xl italic">
+            <p>Estas anotaciones fechadas, comenzadas en 2015, darán a quien dudosamente lo lea oportunidad de observar el deterioro de una psiquis a lo largo de más de diez años, desde cierta aparente normalidad literaria hasta los gurullos mentales que el autor produce actualmente. ¡Imprescindible para lectores crueles de todo género!</p>
+        </div>
+    </div>
+
+    <!-- Índice por Años -->
+    <div class="bg-white p-6 sm:p-8 rounded-sm shadow-md space-y-4">
+        <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
+            {% for item in page.secciones %}
+            <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
+                <a href="/assets/pdf/anotaciones/{{ item.pdf }}" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium text-sm md:text-base">
+                    {{ item.titulo }}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Botón para volver al catálogo general -->
+    <div class="text-center pt-4">
+        <a href="/libros" class="inline-block bg-white/90 backdrop-blur-xs px-4 py-2 rounded-sm shadow-xs font-special-elite text-sm text-gray-700 hover:text-amber-900 hover:underline">
+            ← Volver al catálogo de libros
+        </a>
+    </div>
+
+</article>

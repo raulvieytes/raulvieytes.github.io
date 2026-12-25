@@ -33,7 +33,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
 | Navbar, phone menu, footer | `_includes/header.html`, `navigation.html`, `footer.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
 | Colours | `@theme static` in `_tailwind.css`; see "Colours" |
-| Fonts | `_tailwind.css` defines them; pages use them as classes (`font-special-elite`, `font-literata`) |
+| Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the three main ones. Pages use the classes `font-special-elite`, `font-literata` |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
 **`index.html` and `libros.html` are two hand-written copies of the book list**, with the same books in the same order.
@@ -141,6 +141,9 @@ the letters, which these fonts draw off-centre.
 ## Reading pages
 Story text (`.cuerpo-del-cuento`) is justified and hyphenated, 18 px on phones, where the white card fills the width. The rules
 are repeated in `_layouts/post.html`, `historias.html` and `anotaciones.html`. Chapter PDFs open in the same tab.
+
+Keep a page's `<style>` before its content, and fonts on the site itself (not Google Fonts): either one moved makes the text
+jump while loading.
 
 ## Text
 - Everything a visitor reads is in rioplatense Spanish (voseo: "podés", "tenés").
