@@ -186,6 +186,9 @@ html {
     z-index: 0;
     padding-block: 1.9rem; /* en escritorio queda del mismo alto que la barra */
 }
+.pie p {
+    transform: translateY(2.25px); /* centra las letras: Special Elite deja más aire abajo */
+}
 .barra::before,
 .pie::before {
     content: "";
