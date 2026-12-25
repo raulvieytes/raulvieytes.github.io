@@ -73,7 +73,7 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
 2. Copy `anotaciones.html` to `<slug>.html`. Change `permalink: /<slug>/`, `title`, the `secciones` list
    (`titulo` + `pdf`), the PDF folder in the link, the `<h1>` and the text.
 3. In `index.html` **and** `libros.html`, copy the Lafinur block, from its `<!-- Fila limpia del libro` comment to
-   the next one (keep that comment: the check uses it). Change title, blurb, `href`, `src` and `alt`. Same position
+   the next one (keep that comment: the check uses it). Change title, blurb, `href`, `src` and `alt`, and drop `larga` if the blurb is short. Same position
    in both; if you were not told where, put it before Antágono, the first of the two unfinished books.
 
 ### Rename a menu item
@@ -117,6 +117,16 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
   phrases on `/`, the colour-changing words (`.texto-colores`), and each book page's own palette (teal in Fríticos and
   Mastoraba, light blue in Belgrano, the rainbow in Lafinur). Those stay as literal values in their page.
 
+### Widths
+Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content, footer) and `--lectura` (48rem: cards with long text, class
+`lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
+padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
+
+### Cards of Libros and Panorámica
+Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
+both pages stay alike. Covers are all shown at 2:3. A blurb over about 480 characters needs `larga` next to `libro`: it goes in
+two columns, so the card stays as tall as the cover. Panorámica cards have no border; on hover they take the violet of Libros.
+
 ### Navbar
 Sticky, on every page except `/linktree`. Transparent at the top; `header.html` adds `.con-fondo` after 8 px of scroll and
 `barra` fades in. Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
@@ -125,7 +135,8 @@ the letters, which these fonts draw off-centre.
 
 ### Other backgrounds
 `/panoramica/` has its painting in `.fondo-panoramica` in `panoramica.html`: the painted part of `cuadro-9.jpg` (rows 0 to
-2480; below them the file is plain light blue), in two crops, each as AVIF with a WebP fallback.
+2480; below them the file is plain light blue), in two crops, each as AVIF with a WebP fallback. A `papel` veil in CSS
+(`::after`) lightens it; the image files keep their full colour. The phrase sits on `violeta` because `crema` is unreadable on it.
 
 ### Change the contact email
 `about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.

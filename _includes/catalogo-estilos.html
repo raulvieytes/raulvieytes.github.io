@@ -18,22 +18,81 @@
       background-image: image-set(url('/assets/img/fondo-celular.avif') type('image/avif'), url('/assets/img/fondo-celular.webp') type('image/webp'));
     }
   }
-  .flex-1.bg-white {
-    background-color: var(--color-violeta) !important;
-    color: #ffffff !important;
-  }
-  .flex-1.bg-white h2,
-  .flex-1.bg-white h2 a,
-  .flex-1.bg-white > div:not(:last-child) {
-    color: #ffffff !important;
-  }
-  .flex-1.bg-white a {
-    color: var(--color-amarillo) !important;
-  }
 
-    /* El último libro no tiene otro abajo: sin este espacio, el pie quedaba lejos */
-    .max-w-4xl.space-y-16 > :last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
+  /* Cada libro: tarjeta y tapa del mismo alto en escritorio; en el celular, del mismo ancho */
+  .libros {
+    padding-block: 1rem 2rem;
+  }
+  .libro {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .libro + .libro {
+    margin-top: 3.5rem;
+  }
+  .libro-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 4px;
+    background: var(--color-violeta);
+    color: white;
+  }
+  .libro-texto .ficha-enlace {
+    color: var(--color-amarillo);
+  }
+  .libro-tapa {
+    order: -1;
+    padding: 8px;
+    background: white;
+    box-shadow: 0 4px 14px rgb(36 26 43 / 0.3);
+  }
+  .libro-tapa img {
+    width: 100%;
+    aspect-ratio: 2 / 3; /* todas iguales; recorta apenas las que no miden eso */
+    object-fit: cover;
+  }
+  .libro-tapa .desde-abajo {
+    object-position: bottom; /* Kelper: conserva la franja roja de abajo */
+  }
+  @media (width >= 40rem) {
+    .libro {
+      flex-direction: row;
     }
+    .libro-texto {
+      flex: 1;
+    }
+    .libro-tapa {
+      flex: none;
+      order: 0;
+      align-self: flex-start;
+      width: 14rem;
+    }
+  }
+  @media (width >= 68.75rem) {
+    .libro {
+      gap: 2rem;
+    }
+    .libro + .libro {
+      margin-top: 3rem;
+    }
+    .libro-tapa {
+      width: 18.5rem;
+    }
+    .libro-texto {
+      gap: 0.75rem;
+      padding: 1.75rem 2rem;
+    }
+    .libro:not(.larga) .ficha-texto {
+      max-width: 38rem;
+    }
+    /* Reseñas largas en dos columnas, para que no pasen el alto de la tapa */
+    .larga .ficha-texto {
+      columns: 2;
+      column-gap: 2rem;
+    }
+  }
 </style>

@@ -103,6 +103,53 @@
     --color-barra: #efe8d0; /* menú al bajar */
 }
 
+/* Anchos del sitio: uno para todo (menú, contenido y pie) y uno para leer. Ver AGENTS.md */
+:root {
+    --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
+    --margen: 1.5rem; /* margen a cada costado */
+    --lectura: 48rem; /* tarjetas de texto largo: unas 70 letras por renglón */
+}
+.columna {
+    width: 100%;
+    max-width: var(--ancho);
+    margin-inline: auto;
+}
+.contenido {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-inline: var(--margen);
+}
+.lectura {
+    width: 100%;
+    max-width: var(--lectura);
+    margin-inline: auto;
+}
+/* Fondo de borde a borde, con el contenido en la misma columna */
+.a-sangre {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+}
+
+/* Letra de las tarjetas de Libros y de Panorámica: la misma en las dos */
+.ficha-titulo {
+    font-family: var(--font-special-elite);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+.ficha-texto {
+    line-height: 1.625;
+    text-align: justify;
+    hyphens: auto;
+}
+.ficha-enlace {
+    font-family: var(--font-special-elite);
+    font-weight: 700;
+}
+
 /* Barra de navegación: fija arriba, transparente al principio y color arena al bajar */
 html {
     overflow-x: clip; /* el fondo de la barra mide 100vw, que incluye la barra de desplazamiento */
@@ -114,8 +161,9 @@ html {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 1.5rem;
+    padding: 1rem var(--margen);
     color: var(--color-tinta);
+    white-space: nowrap;
 }
 .barra::before {
     content: "";
@@ -146,7 +194,7 @@ html {
 }
 .barra nav ul {
     display: flex;
-    gap: 1.75rem;
+    gap: clamp(1.25rem, 6vw - 1.75rem, 1.75rem); /* en tablet, más junto: así entra en un renglón */
     font-size: 1.15rem;
     line-height: 1.2;
     transform: translateY(3px); /* ídem, para Special Elite */
@@ -178,8 +226,7 @@ html {
 }
 #mobile-menu a {
     display: block;
-    /* El costado alinea los enlaces con el sello, también con el celular acostado */
-    padding: 1.375rem max(1.5rem, calc(50vw - 320px + 1.5rem)) 1.025rem;
+    padding: 1.375rem var(--margen) 1.025rem;
     font-size: 1.1rem;
     line-height: 1.3;
 }

@@ -2,73 +2,65 @@
 layout: default
 ---
 
-<!-- Los estilos van antes del contenido: al final, el texto se reacomoda a la vista -->
 <style>
-  /* 1. Color de fondo para toda la pantalla */
   body {
-    background-color: var(--color-arena) !important; /* Tono crema/arena suave */
-    background-image: none !important;    /* Quita texturas pesadas */
+    background-color: var(--color-arena);
+    color: var(--color-tinta);
   }
-
-  /* 2. La caja blanca que contiene el cuento/texto */
-  .tarjeta-blanca-post,
-  .tarjeta-blanca-texto {
-    background-color: white !important;
-    color: #1a1a1a !important;
-    padding: 40px !important;
-    border-radius: 8px !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
-    margin-top: 20px !important;
+  .acerca {
+    font-size: 1.125rem;
   }
-
-  /* 3. Formato literario automático para los párrafos de los cuentos */
-  .cuerpo-del-cuento p {
-    text-indent: 2.5em !important;
-    line-height: 1.7 !important;
-    margin-bottom: 0.5em !important;
+  .acerca p {
+    margin-bottom: 0.5em;
+    line-height: 1.7;
+    text-indent: 2.5em;
   }
-
-  /* 4. Sangría e interlineado para la biografía/perfil */
-  .tarjeta-blanca-texto p {
-    text-indent: 2.5em !important; /* Sangría en la primera línea */
-    line-height: 1.7 !important;
-    margin-bottom: 0.5em !important; /* Mismo interlineado continuo */
-  }
-
-  /* 5. Centrado sin sangría para el bloque de contacto (Mail e Instagram) */
-  .tarjeta-blanca-texto .datos-contacto {
-    text-align: center !important;
-    text-indent: 0 !important;
-    margin-top: 1.5em !important;
-    line-height: 1.8 !important;
-  }
-
-  /* 6. Estilo azul para los enlaces dentro del perfil (Mail, Instagram, etc.) */
-  .tarjeta-blanca-texto a {
-    color: #1d4ed8 !important;         /* Azul claro/profundo */
-    text-decoration: none !important;  /* Sin subrayado por defecto */
+  .acerca a {
+    color: #1d4ed8;
     font-weight: 500;
   }
-
-  /* Efecto al pasar el cursor (hover) */
-  .tarjeta-blanca-texto a:hover {
-    text-decoration: underline !important; /* Aparece el subrayado */
+  .acerca a:hover {
+    text-decoration: underline;
+  }
+  .datos-contacto {
+    margin-block: 1.5em;
+    line-height: 1.8;
+  }
+  /* Celular: la foto va de borde a borde, arriba del texto */
+  .acerca-foto {
+    width: 100vw;
+    max-width: none;
+    margin: 0 calc(50% - 50vw) 2rem;
+  }
+  /* Desde tablet: la foto acompaña mientras el texto pasa al costado */
+  @media (width >= 48rem) {
+    .acerca {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 2rem;
+      padding-top: 1.5rem;
+    }
+    .acerca-foto {
+      position: sticky;
+      top: 6.5rem;
+      width: min(100%, (100dvh - 8.5rem) * 0.75); /* entra entera en pantallas bajas */
+      margin: 0;
+    }
+    .acerca-texto {
+      margin-top: -0.45rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .acerca {
+      grid-template-columns: 31.25rem 1fr;
+      gap: 3.5rem;
+    }
   }
 </style>
 
-<!-- Tu contenedor original que divide la pantalla en dos -->
-<div class="p-6 flex-1 items-center grid grid-cols-1 md:grid-cols-2 align-middle gap-6 sm:gap-8">
-    
-  <!-- Tu foto de perfil -->
-    <img
-        alt="me"
-        class="max-h-[70vh] ml-auto object-contain"
-        src="/assets/img/foto-raul.jpeg"
-    />
-    
-    <!-- La tarjeta blanca para tu biografía -->
-    <div class="tarjeta-blanca-texto">
-        {{ content }}
-    </div>
-    
+<div class="acerca">
+  <img class="acerca-foto" src="/assets/img/foto-raul.jpeg" width="1104" height="1472" alt="Raúl Vieytes" />
+  <div class="acerca-texto">
+    {{ content }}
+  </div>
 </div>

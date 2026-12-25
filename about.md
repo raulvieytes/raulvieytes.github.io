@@ -18,7 +18,5 @@ Para encargos, presentaciones o consultas, podés escribirme a:
   Instagram: <a href="https://instagram.com/raul.vieytes" target="_blank">@raul.vieytes</a>
 </div>
 
-<br>
-
 Estaré encantado de recibir tu mensaje y conversar sobre proyectos, lecturas, cine, filosofía, historia, series, música, teatro, exposiciones, fútbol, tecnología, psicología, antropología, lingüística pragmática, paleontología, ¿en serio llegaste a leer hasta acá?
 
