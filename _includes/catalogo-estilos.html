@@ -1,39 +1,113 @@
 <!-- Fondo y tarjetas de / y /libros -->
 <style>
-  /* Fondo fijo a la pantalla: no usar background-attachment: fixed (falla en iPhone)
-     ni ponerlo en body (se estira a todo el largo de la página y se ve borroso).
-     Primero WebP para navegadores viejos, después AVIF, que conserva mejor el color. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    height: 100lvh;
-    z-index: -1;
-    background: #7fa3c6 url('/assets/img/fondo-escritorio.webp') center top / cover no-repeat;
-    background-image: image-set(url('/assets/img/fondo-escritorio.avif') type('image/avif'), url('/assets/img/fondo-escritorio.webp') type('image/webp'));
+  /* Fondo: cuadro 25. Tamaño y posición, en .fondo-cuadro (_tailwind.css) */
+  :root {
+    --simbolos: 15.75rem; /* donde termina la línea amarilla de Inicio */
+  }
+  @media (width >= 48rem) {
+    :root {
+      --simbolos: 15.25rem;
+    }
+  }
+  .fondo-cuadro {
+    background-color: #7fa3c6;
+    background-image: url('/assets/img/fondo-libros-ancho-hd.webp');
+    background-image: image-set(url('/assets/img/fondo-libros-ancho-hd.avif') type('image/avif'), url('/assets/img/fondo-libros-ancho-hd.webp') type('image/webp'));
   }
   @media (max-aspect-ratio: 3/4) {
-    body::before {
-      background-image: url('/assets/img/fondo-celular.webp');
-      background-image: image-set(url('/assets/img/fondo-celular.avif') type('image/avif'), url('/assets/img/fondo-celular.webp') type('image/webp'));
+    .fondo-cuadro {
+      background-image: url('/assets/img/fondo-libros-alto-hd.webp');
+      background-image: image-set(url('/assets/img/fondo-libros-alto-hd.avif') type('image/avif'), url('/assets/img/fondo-libros-alto-hd.webp') type('image/webp'));
     }
-  }
-  .flex-1.bg-white {
-    background-color: var(--color-violeta) !important;
-    color: #ffffff !important;
-  }
-  .flex-1.bg-white h2,
-  .flex-1.bg-white h2 a,
-  .flex-1.bg-white > div:not(:last-child) {
-    color: #ffffff !important;
-  }
-  .flex-1.bg-white a {
-    color: var(--color-amarillo) !important;
   }
 
-    /* El último libro no tiene otro abajo: sin este espacio, el pie quedaba lejos */
-    .max-w-4xl.space-y-16 > :last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
+  /* Cada libro. En el celular, una sola tarjeta violeta, armada como las de Panorámica: la tapa arriba y el texto abajo */
+  .libros {
+    padding-top: 1rem;
+  }
+  .libro {
+    display: flex;
+    flex-direction: column;
+  }
+  .libro + .libro {
+    margin-top: 1.5rem;
+  }
+  .libro-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--color-violeta);
+    color: white;
+  }
+  .libro-texto .ficha-enlace {
+    color: var(--color-amarillo);
+  }
+  .libro-tapa {
+    order: -1;
+  }
+  .libro-tapa img {
+    width: 100%;
+    aspect-ratio: 2 / 3; /* todas iguales; recorta apenas las que no miden eso */
+    object-fit: cover;
+  }
+  .libro-tapa .desde-abajo {
+    object-position: bottom; /* Kelper: conserva la franja roja de abajo */
+  }
+  @media (width < 40rem) {
+    .libro {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--color-violeta);
+      box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
     }
+    .libro .ficha-titulo {
+      font-size: 1.8rem;
+    }
+    .libro .ficha-enlace:not([href='#'])::after { /* se puede tocar toda la tarjeta */
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+  /* Desde tableta: tarjeta violeta y tapa al lado, del mismo alto en escritorio */
+  @media (width >= 40rem) {
+    .libro {
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+    .libro + .libro {
+      margin-top: 3.5rem;
+    }
+    .libro-texto {
+      flex: 1;
+      padding: 2rem 1.75rem;
+      border-radius: 4px;
+    }
+    .libro-texto > :last-child {
+      margin-top: auto; /* el enlace, siempre al pie de la tarjeta */
+    }
+    .libro-tapa {
+      flex: none;
+      order: 0;
+      align-self: flex-start;
+      width: 11.375rem;
+      padding: 8px;
+      background: white;
+      box-shadow: 0 4px 14px rgb(36 26 43 / 0.3);
+    }
+  }
+  @media (width >= 64rem) {
+    .libro {
+      gap: 2rem;
+    }
+    .libro + .libro {
+      margin-top: 3rem;
+    }
+    .libro-texto {
+      padding: 2.5rem;
+    }
+  }
 </style>
+<div class="fondo-cuadro"></div>

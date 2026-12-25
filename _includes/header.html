@@ -53,12 +53,3 @@
         {% include navigation.html %}
     </div>
 </header>
-<script>
-    // La barra es transparente arriba de todo y toma color al bajar (estilos en _tailwind.css)
-    (() => {
-        const barra = document.querySelector('.barra');
-        const pintar = () => barra.classList.toggle('con-fondo', scrollY > 8);
-        addEventListener('scroll', pintar, { passive: true });
-        pintar();
-    })();
-</script>

@@ -5,90 +5,140 @@ title: Panorámica
 ---
 
 <style>
-  /* Aplica el tono crema con 80% de opacidad */
-  .break-inside-avoid-column {
-    background-color: rgba(242, 242, 227, 0.80) !important;
+  /* Fondo: cuadro 9. Tamaño y posición, en .fondo-cuadro (_tailwind.css) */
+  :root {
+    --simbolos: 11.75rem; /* donde termina la frase */
   }
-
-  /* El estilo para tu frase CENTRADA en una sola línea */
-  .frase-inicio-centrada {
-    color: var(--color-crema) !important;
-    font-weight: bold !important;
-    font-size: 1.35rem !important;
-    text-align: center !important;
-    background: transparent !important;
-    padding-top: 20px !important;
-    padding-bottom: 40px !important;
-    width: 100% !important;
-  }
-
-  /* Celular */
-  @media (max-width: 639px) {
-    .frase-inicio-centrada {
-      font-size: 1.10rem !important;
-      padding-bottom: 25px !important;
+  @media (width >= 48rem) {
+    :root {
+      --simbolos: 11.5rem;
     }
   }
-
-  /* Estilo para la leyenda "Leer más..." en verde azulado */
-  .link-leer-mas {
-    color: #0d9488 !important;
-    font-weight: bold !important;
-    margin-left: 4px;
-    display: inline-block;
-  }
-
-  /* Subrayado al pasar el cursor sobre la tarjeta */
-  .break-inside-avoid-column:hover .link-leer-mas {
-    text-decoration: underline !important;
-    color: #0f766e !important;
-  }
-
-  /* Fondo fijo: solo la parte pintada del cuadro 9 (abajo el archivo original es celeste liso).
-     Primero WebP para navegadores viejos, después AVIF, que conserva mejor el color. */
-  .fondo-panoramica {
-    position: fixed;
-    inset: 0;
-    height: 100lvh;
-    z-index: -1;
-    pointer-events: none;
-    background: url('/assets/img/fondo-panoramica-escritorio.webp') center top / cover no-repeat;
-    background-image: image-set(url('/assets/img/fondo-panoramica-escritorio.avif') type('image/avif'), url('/assets/img/fondo-panoramica-escritorio.webp') type('image/webp'));
+  .fondo-cuadro {
+    background-color: #1690b5;
+    background-image: url('/assets/img/fondo-pano-ancho-hd.webp');
+    background-image: image-set(url('/assets/img/fondo-pano-ancho-hd.avif') type('image/avif'), url('/assets/img/fondo-pano-ancho-hd.webp') type('image/webp'));
   }
   @media (max-aspect-ratio: 3/4) {
-    .fondo-panoramica {
-      background-image: url('/assets/img/fondo-panoramica-celular.webp');
-      background-image: image-set(url('/assets/img/fondo-panoramica-celular.avif') type('image/avif'), url('/assets/img/fondo-panoramica-celular.webp') type('image/webp'));
+    .fondo-cuadro {
+      background-image: url('/assets/img/fondo-pano-alto-hd.webp');
+      background-image: image-set(url('/assets/img/fondo-pano-alto-hd.avif') type('image/avif'), url('/assets/img/fondo-pano-alto-hd.webp') type('image/webp'));
+    }
+  }
+  .frase-panoramica {
+    padding-bottom: 2.5rem;
+    color: var(--color-crema);
+    font-size: 1.35rem;
+    font-weight: bold;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Columnas de tarjetas: el cuadro entero arriba y el texto abajo */
+  .cuentos {
+    margin-bottom: -1.5rem; /* descuenta el margen de la última tarjeta */
+    columns: 1;
+    column-gap: 1.5rem;
+  }
+  .cuento {
+    display: block;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    break-inside: avoid;
+    border-radius: 4px;
+    background: var(--color-papel);
+    box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .cuento-cuadro {
+    overflow: hidden;
+  }
+  .cuento-cuadro img {
+    width: 100%;
+    transition: scale 0.5s;
+  }
+  .cuento-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+  .cuento .ficha-titulo {
+    color: var(--color-violeta);
+    font-size: 1.5rem;
+    transition: color 0.25s;
+  }
+  .cuento .ficha-enlace {
+    color: var(--color-ocre);
+    transition: color 0.25s;
+  }
+
+  /* Al pasar el cursor o llegar con el teclado, la tarjeta toma los colores de las de Libros */
+  .cuento:is(:hover, :focus-visible) {
+    background: var(--color-violeta);
+    color: white;
+    .ficha-titulo {
+      color: white;
+    }
+    .ficha-enlace {
+      color: var(--color-amarillo);
+    }
+    img {
+      scale: 1.04;
+    }
+  }
+  .cuento:focus-visible {
+    outline: 3px solid var(--color-noche);
+    outline-offset: 3px;
+  }
+
+  @media (width < 40rem) {
+    .frase-panoramica {
+      padding-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    .cuento .ficha-titulo {
+      font-size: 1.8rem; /* igual que en Libros */
+    }
+  }
+  @media (width >= 40rem) {
+    .cuentos {
+      margin-bottom: 0; /* en columnas, el navegador ya descuenta ese margen */
+      columns: 2;
+    }
+  }
+  @media (width >= 64rem) {
+    .cuentos {
+      columns: 3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cuento-cuadro img {
+      transition: none;
+      scale: none !important;
     }
   }
 </style>
 
-<!-- Fondo fijo a pantalla completa (sin repetición) con el cuadro 9 -->
-<div class="fondo-panoramica"></div>
+<div class="fondo-cuadro"></div>
 
-<!-- Contenedor de la frase suelta a lo ancho -->
-<div class="w-full px-6">
-  <div class="frase-inicio-centrada">
-    Dios venía haciendo todo bien, la cagó cuando inventó la luz.
-  </div>
+<div class="frase-panoramica">
+  Dios venía haciendo todo bien, la cagó cuando inventó la luz.
 </div>
 
-<!-- El mosaico con todos tus posts/cuentos -->
-<div class="columns-1 gap-5 px-6 pt-6 sm:columns-3 sm:px-0 sm:pt-0 lg:columns-4">
+<!-- Todos los cuentos, del más nuevo al más viejo -->
+<div class="cuentos bajo-simbolos">
   {% for post in site.posts %}
-    <a href="{{ post.url }}">
-      <div class="mb-5 break-inside-avoid-column overflow-hidden rounded-md border hover:border-orange-600">
-        <img src="{{ post.image }}" alt="{{ post.title }}" class="w-full" />
-        <div class="mt-1 space-y-2 px-5 py-4">
-          <h2 class="font-special-elite text-xl leading-none font-bold">
-            {{ post.title }}
-          </h2>
-          <div class="sm:text-sm">
-            {% assign excerpt_text = post.excerpt | strip_html | normalize_whitespace %}
-            {% assign truncated = excerpt_text | truncatewords: 30, '' %}
-            {{ truncated }} <span class="link-leer-mas">Leer más...</span>
-          </div>
-        </div>
+    {% assign resumen = post.excerpt | strip_html | normalize_whitespace | truncatewords: 30, '' %}
+    <a href="{{ post.url }}" class="cuento">
+      <div class="cuento-cuadro">
+        <img src="{{ post.image }}" alt="{{ post.title }}"{% if forloop.index > 4 %} loading="lazy"{% endif %} />
+      </div>
+      <div class="cuento-texto">
+        <h2 class="ficha-titulo">{{ post.title }}</h2>
+        <div class="ficha-texto">{{ resumen }}</div>
+        <div class="ficha-enlace">Leer más...</div>
       </div>
     </a>
   {% endfor %}
