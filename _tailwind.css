@@ -191,7 +191,7 @@ html {
     position: absolute;
     inset: 0 calc(50% - 50vw);
     z-index: -1;
-    background: color-mix(in srgb, var(--color-barra) 50%, transparent);
+    background: color-mix(in srgb, var(--color-barra) 30%, transparent);
     backdrop-filter: blur(10px);
 }
 .barra:has([aria-expanded="true"])::before {
