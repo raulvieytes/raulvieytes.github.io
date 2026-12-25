@@ -129,7 +129,7 @@ that on 2026-12-25 and are in the git history. Panorámica cards have no
 border; on hover they take the violet of Libros.
 
 ### Navbar
-Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
+Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`, shared with the footer, `.pie`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
 `header` or `nav` a background in a page's `<style>`: it covers that one. The small `translateY` values centre
 the letters, which these fonts draw off-centre.
 

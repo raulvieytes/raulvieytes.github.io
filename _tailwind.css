@@ -180,7 +180,13 @@ html {
     color: var(--color-tinta);
     white-space: nowrap;
 }
-.barra::before {
+/* El pie lleva el mismo fondo que la barra */
+.pie {
+    position: relative;
+    z-index: 0;
+}
+.barra::before,
+.pie::before {
     content: "";
     position: absolute;
     inset: 0 calc(50% - 50vw);
