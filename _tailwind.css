@@ -184,6 +184,7 @@ html {
 .pie {
     position: relative;
     z-index: 0;
+    padding-block: 1.9rem; /* en escritorio queda del mismo alto que la barra */
 }
 .barra::before,
 .pie::before {
