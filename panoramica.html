@@ -5,38 +5,32 @@ title: Panorámica
 ---
 
 <style>
-  /* Fondo fijo: solo la parte pintada del cuadro 9 (abajo el archivo original es celeste liso).
-     Primero WebP para navegadores viejos, después AVIF, que conserva mejor el color. */
-  .fondo-panoramica {
-    position: fixed;
-    inset: 0;
-    height: 100lvh;
-    z-index: -1;
-    pointer-events: none;
-    background: url('/assets/img/fondo-panoramica-escritorio.webp') center top / cover no-repeat;
-    background-image: image-set(url('/assets/img/fondo-panoramica-escritorio.avif') type('image/avif'), url('/assets/img/fondo-panoramica-escritorio.webp') type('image/webp'));
+  /* Fondo: cuadro 9. Tamaño y posición, en .fondo-cuadro (_tailwind.css) */
+  :root {
+    --simbolos: 11rem; /* donde termina la frase */
   }
-  @media (max-aspect-ratio: 3/4) {
-    .fondo-panoramica {
-      background-image: url('/assets/img/fondo-panoramica-celular.webp');
-      background-image: image-set(url('/assets/img/fondo-panoramica-celular.avif') type('image/avif'), url('/assets/img/fondo-panoramica-celular.webp') type('image/webp'));
+  @media (width >= 48rem) {
+    :root {
+      --simbolos: 9.75rem;
     }
   }
-  /* Velo claro: aclara el cuadro para que se lean el menú y las tarjetas, sin tocar la imagen */
-  .fondo-panoramica::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--color-papel) 60%, transparent);
+  .fondo-cuadro {
+    background-color: #1690b5;
+    background-image: url('/assets/img/fondo-pano-ancho.webp');
+    background-image: image-set(url('/assets/img/fondo-pano-ancho.avif') type('image/avif'), url('/assets/img/fondo-pano-ancho.webp') type('image/webp'));
   }
-
+  @media (max-aspect-ratio: 3/4) {
+    .fondo-cuadro {
+      background-image: url('/assets/img/fondo-pano-alto.webp');
+      background-image: image-set(url('/assets/img/fondo-pano-alto.avif') type('image/avif'), url('/assets/img/fondo-pano-alto.webp') type('image/webp'));
+    }
+  }
   .frase-panoramica {
     padding: 1.25rem 0 2.5rem;
     color: var(--color-crema);
     font-size: 1.35rem;
     font-weight: bold;
     text-align: center;
-    text-shadow: 0 0 3px var(--color-noche), 0 0 10px var(--color-noche); /* para que se lea sobre el cuadro aclarado */
     text-wrap: balance;
   }
 
@@ -74,12 +68,9 @@ title: Panorámica
     font-size: 1.5rem;
     transition: color 0.25s;
   }
-  /* Amarillo sobre crema no se lee: por eso la etiqueta violeta, que al pasar el cursor se funde con la tarjeta */
   .cuento .ficha-enlace {
-    padding: 0.4rem 0.75rem 0.2rem;
-    border-radius: 4px;
-    background: var(--color-violeta);
-    color: var(--color-amarillo);
+    color: var(--color-ocre);
+    transition: color 0.25s;
   }
 
   /* Al pasar el cursor o llegar con el teclado, la tarjeta toma los colores de las de Libros */
@@ -88,6 +79,9 @@ title: Panorámica
     color: white;
     .ficha-titulo {
       color: white;
+    }
+    .ficha-enlace {
+      color: var(--color-amarillo);
     }
     img {
       scale: 1.04;
@@ -122,14 +116,14 @@ title: Panorámica
   }
 </style>
 
-<div class="fondo-panoramica"></div>
+<div class="fondo-cuadro"></div>
 
 <div class="frase-panoramica">
   Dios venía haciendo todo bien, la cagó cuando inventó la luz.
 </div>
 
 <!-- Todos los cuentos, del más nuevo al más viejo -->
-<div class="cuentos">
+<div class="cuentos bajo-simbolos">
   {% for post in site.posts %}
     {% assign resumen = post.excerpt | strip_html | normalize_whitespace | truncatewords: 30, '' %}
     <a href="{{ post.url }}" class="cuento">

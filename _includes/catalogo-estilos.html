@@ -1,21 +1,23 @@
 <!-- Fondo y tarjetas de / y /libros -->
 <style>
-  /* Fondo fijo a la pantalla: no usar background-attachment: fixed (falla en iPhone)
-     ni ponerlo en body (se estira a todo el largo de la página y se ve borroso).
-     Primero WebP para navegadores viejos, después AVIF, que conserva mejor el color. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    height: 100lvh;
-    z-index: -1;
-    background: #7fa3c6 url('/assets/img/fondo-escritorio.webp') center top / cover no-repeat;
-    background-image: image-set(url('/assets/img/fondo-escritorio.avif') type('image/avif'), url('/assets/img/fondo-escritorio.webp') type('image/webp'));
+  /* Fondo: cuadro 25. Tamaño y posición, en .fondo-cuadro (_tailwind.css) */
+  :root {
+    --simbolos: 15rem; /* donde termina la línea amarilla de Inicio */
+  }
+  @media (width >= 48rem) {
+    :root {
+      --simbolos: 13.5rem;
+    }
+  }
+  .fondo-cuadro {
+    background-color: #7fa3c6;
+    background-image: url('/assets/img/fondo-libros-ancho.webp');
+    background-image: image-set(url('/assets/img/fondo-libros-ancho.avif') type('image/avif'), url('/assets/img/fondo-libros-ancho.webp') type('image/webp'));
   }
   @media (max-aspect-ratio: 3/4) {
-    body::before {
-      background-image: url('/assets/img/fondo-celular.webp');
-      background-image: image-set(url('/assets/img/fondo-celular.avif') type('image/avif'), url('/assets/img/fondo-celular.webp') type('image/webp'));
+    .fondo-cuadro {
+      background-image: url('/assets/img/fondo-libros-alto.webp');
+      background-image: image-set(url('/assets/img/fondo-libros-alto.avif') type('image/avif'), url('/assets/img/fondo-libros-alto.webp') type('image/webp'));
     }
   }
 
@@ -35,10 +37,13 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
+    padding: 2rem 1.5rem;
     border-radius: 4px;
     background: var(--color-violeta);
     color: white;
+  }
+  .libro-texto .ficha-titulo {
+    margin-bottom: -0.5rem; /* más cerca de la reseña que el enlace */
   }
   .libro-texto .ficha-enlace {
     color: var(--color-amarillo);
@@ -68,7 +73,7 @@
       flex: none;
       order: 0;
       align-self: flex-start;
-      width: 14rem;
+      width: 11.375rem;
     }
   }
   @media (width >= 64rem) {
@@ -78,11 +83,10 @@
     .libro + .libro {
       margin-top: 3rem;
     }
-    .libro-tapa {
-      width: 16rem; /* con menos, la reseña más larga pasa el alto de la tapa */
-    }
     .libro-texto {
       gap: 0.75rem;
+      padding: 2.5rem 2rem;
     }
   }
 </style>
+<div class="fondo-cuadro"></div>

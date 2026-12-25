@@ -97,6 +97,7 @@
     --color-noche: #3d1440; /* página actual en el menú */
     --color-violeta: #833085; /* tarjetas de libros, página actual en el menú del celular */
     --color-amarillo: #facc15; /* enlaces sobre violeta */
+    --color-ocre: #9a6700; /* enlaces sobre crema */
     --color-crema: #f9f8e0; /* frases sobre un cuadro */
     --color-papel: #fbf6df; /* fondo de Kelper, Belgrano y Lafinur */
     --color-arena: #eae3c9; /* fondo de los cuentos y Acerca de mí */
@@ -244,4 +245,32 @@ html {
     .barra h1 {
         font-size: 2.1rem;
     }
+}
+
+/* Cuadro de fondo de /, /libros y /panoramica/. Los símbolos pintados quedan siempre a la altura --simbolos
+   (cada página la fija justo debajo de su frase) y el cuadro cubre toda la pantalla.
+   Las cifras salen de la imagen: 3079 x 3080, símbolos entre las filas 892 y 1076.
+   Fijo con position: fixed; background-attachment: fixed falla en iPhone. */
+:root {
+  --recorte: 1; /* parte del ancho del cuadro que tiene el archivo */
+  --cuadro: max(100vw / var(--recorte), (100lvh - var(--simbolos, 0px)) * 1.408, var(--simbolos, 0px) * 3.452);
+  --simbolos-alto: calc(var(--cuadro) * 0.06);
+}
+@media (max-aspect-ratio: 3/4) {
+  :root {
+    --recorte: 0.604;
+  }
+}
+.fondo-cuadro {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: calc(var(--cuadro) * var(--recorte)) auto;
+  background-position: center calc(var(--simbolos, 0px) - var(--cuadro) * 0.2897);
+}
+.bajo-simbolos {
+  margin-top: calc(var(--simbolos-alto) + 0.75rem); /* deja ver los símbolos entre la frase y las tarjetas */
 }

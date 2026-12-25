@@ -37,7 +37,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
 **`index.html` and `libros.html` are two hand-written copies of the book list**, with the same books in the same order.
-`index.html` is the current one; `libros.html` has older text for 7 of 9 books and one older cover. Put every change in both.
+`index.html` is the current one; `libros.html` has older text for some books and one older cover. Put every change in both.
 Do not copy text from `libros.html` to `index.html`. Their background and card styles are shared: `_includes/catalogo-estilos.html`.
 
 **`_data/books.yaml` is not used by any page**: editing it changes nothing on the site.
@@ -80,22 +80,18 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
 `_data/navigation.yaml`, and the `title:` of the page itself. The current page is marked by comparing `page.url` with `url:`
 in `_includes/navigation.html`, so keep both equal. `linktree.html` has its own labels.
 
-### Change the background of `/` and `/libros`
-It is the `body::before` rule in `_includes/catalogo-estilos.html`, with two crops of `cuadro-25.jpg`: `fondo-escritorio`
-(2880x2320) and `fondo-celular` (1860x2480, for screens of 3:4 or narrower). Each is an AVIF with a WebP fallback. The AVIF
-is encoded with 4:4:4 colour on purpose: WebP and ordinary JPEG halve the colour detail and smear the purple lettering.
-With `sharp` or `avifenc`, use 4:4:4 and quality around 60. `sips` cannot do either; as a lesser option it makes JPEG:
-```bash
-sips -g pixelWidth -g pixelHeight assets/img/cuadro-7.jpg     # 3024x3024: pick the largest crop of each shape
-sips -c 2436 3024 --cropOffset 0 0 assets/img/cuadro-7.jpg --out /tmp/a.jpg    # -c height width
-sips -z 2320 2880 -s formatOptions 35 /tmp/a.jpg --out assets/img/fondo-escritorio-2.jpg
-sips -c 3024 2268 assets/img/cuadro-7.jpg --out /tmp/b.jpg
-sips -z 2480 1860 -s formatOptions 35 /tmp/b.jpg --out assets/img/fondo-celular-2.jpg
-```
-Keep each under about 750 KB, use new file names, delete the old files, and set the fallback colour `#7fa3c6` to the
-painting's main colour. Then look at the header, the menu and the phrases, which sit directly on the painting: a light
-or busy one makes them unreadable. If you end up with one format only, remove the `image-set` lines. Keep the fixed `::before`: `background-attachment: fixed` fails on iPhone.
-The backgrounds of `/panoramica/` and other pages are separate; see below.
+### Change the backgrounds of `/`, `/libros` and `/panoramica/`
+Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho` (2880 px wide) and `alto`
+(1560 px wide, the middle 60% of the width, for screens of 3:4 or narrower), in AVIF with a WebP fallback. They are not plain crops:
+the painted part (rows 0 to 2480) was cleaned with Real-ESRGAN, and 600 rows of texture taken from the painting's own top strip were
+added above, so that the painted symbols fall **below** the phrase instead of behind it. The original `cuadro-*` files are untouched.
+
+- `.fondo-cuadro` in `_tailwind.css` places the image; its numbers (892, 1076, 3079 x 3080) are the position of the symbols in it.
+- Each page sets `--simbolos`, the height where the symbols start. If a phrase, its size or the navbar changes, adjust it.
+- `.bajo-simbolos` leaves the gap for the symbols above the first card.
+- For a new image: AVIF with 4:4:4 colour, quality around 60 (WebP and ordinary JPEG smear the purple lettering), under about
+  750 KB, new file names, old files deleted, and `background-color` set to its main colour. `sips` cannot make AVIF 4:4:4; use
+  `sharp` or `avifenc`. Then look at the header, the menu and the phrases, which sit directly on the painting.
 
 ### Colours
 Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-violeta`, `text-tinta`) or, inside a page's
@@ -107,6 +103,7 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
 | `noche` | `#3d1440` | current page in the menu | `papel`, `amarillo` |
 | `violeta` | `#833085` | book cards; current page in the phone menu | white, `papel`, `amarillo` |
 | `amarillo` | `#facc15` | links on `violeta` | `tinta`, `noche` |
+| `ocre` | `#9a6700` | links on the cream cards of Panorámica | `papel` |
 | `crema` | `#f9f8e0` | phrases on a painting | `tinta`, `violeta` |
 | `papel` | `#fbf6df` | page of Kelper, Belgrano, Lafinur | `tinta`, `violeta` |
 | `arena` | `#eae3c9` | page of the stories and Acerca de mí | `tinta`, `violeta` |
@@ -124,20 +121,16 @@ padding to its outer block. For a background from edge to edge, put `a-sangre` o
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
-both pages stay alike. Covers are all shown at 2:3. On desktop card and cover have the same height; the
-longest blurb (Historias, 920 characters) sets the cover's 16rem, so a longer one would stick out. Panorámica cards have no
-border; on hover they take the violet of Libros. Their yellow link keeps a violet label, because yellow on `papel` is unreadable.
+both pages stay alike. Covers are all shown at 2:3. On desktop card and cover have the same height
+as long as the blurb stays under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias were shortened for
+that on 2026-12-25 and are in the git history. Panorámica cards have no
+border; on hover they take the violet of Libros.
 
 ### Navbar
 Sticky, on every page except `/linktree`. Transparent at the top; `header.html` adds `.con-fondo` after 8 px of scroll and
 `barra` fades in. Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
 `header` or `nav` a background in a page's `<style>`: it breaks the transparency. The small `translateY` values centre
 the letters, which these fonts draw off-centre.
-
-### Other backgrounds
-`/panoramica/` has its painting in `.fondo-panoramica` in `panoramica.html`: the painted part of `cuadro-9.jpg` (rows 0 to
-2480; below them the file is plain light blue), in two crops, each as AVIF with a WebP fallback. A `papel` veil in CSS
-(`::after`) lightens it; the image files keep their full colour. The phrase needs its dark `text-shadow`: plain `crema` is unreadable there.
 
 ### Change the contact email
 `about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.
