@@ -109,12 +109,13 @@
     --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
     --margen: 1.5rem; /* margen a cada costado */
     --aire-menu: 2rem; /* entre el menú y el contenido; más en escritorio */
-    --aire-pie: 3rem; /* entre el contenido y el pie, igual en todas las páginas */
+    --aire-pie: 0.5rem; /* entre el contenido y el pie, igual en todas las páginas; más en escritorio */
     --lectura: 48rem; /* tarjetas de texto largo: unas 70 letras por renglón */
 }
 @media (width >= 48rem) {
     :root {
         --aire-menu: 3rem;
+        --aire-pie: 3rem;
     }
 }
 .columna {
