@@ -11,8 +11,6 @@ Encoding.default_external = Encoding::UTF_8
 ROOT = File.expand_path("..", __dir__)
 # Absolute URLs that point back to this repo or site: checked as local paths
 OWN = %r{\Ahttps?://(?:raw\.githubusercontent\.com/raulvieytes/raulvieytes\.github\.io/(?:refs/heads/)?main|raulvieytes\.github\.io)(?=/|\z)}
-# Broken today: reported as WARN. Delete the line when it is fixed.
-KNOWN = %r{\A/assets/pdf/fritikos/Fritikos_\d\.pdf\z}
 errors = []
 warnings = []
 
@@ -32,6 +30,9 @@ Dir.mktmpdir do |out|
               .transform_values { |f| File.read(f).gsub(/<!--.*?-->/m, "") }
   ids = html.transform_values { |h| h.scan(/\s(?:id|name)\s*=\s*["']([^"']+)["']/).flatten }
 
+  # A Tailwind error leaves an empty stylesheet and exit code 0
+  errors << "styles.css is empty: Tailwind failed" unless File.size?("#{out}/assets/css/styles.css")
+
   check = lambda do |page, raw, anchors|
     ref = raw.strip.sub(OWN, "")
     ref = "/" if ref.empty? && !raw.strip.empty?
@@ -46,7 +47,7 @@ Dir.mktmpdir do |out|
     tries = path.end_with?("/") ? ["#{path}index.html"] : [path, "#{path}.html", "#{path}/index.html"]
     found = tries.find { |t| files[t] }
     if found.nil?
-      (path.match?(KNOWN) ? warnings : errors) << "#{page}: not found #{ref}"
+      errors << "#{page}: not found #{ref}"
     elsif anchors && !anchor.to_s.empty? && anchor != "top" && ids[found]
       name = norm.(URI::DEFAULT_PARSER.unescape(anchor))
       errors << "#{page}: no id \"#{name}\" in #{found}" unless ids[found].include?(name)

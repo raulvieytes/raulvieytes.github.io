@@ -16,7 +16,9 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
   stories that are skipped or lack a title or image, and differences between the two book lists and menus.
   Its `WARN` lines are known problems. If the build fails, the reason is above the `from …` lines.
 - `jekyll build` without `--strict_front_matter` hides YAML errors: exit code 0, and the story is published
-  with no title and today's date. CI builds without it, so only the check protects you.
+  with no title and today's date. CI builds with it, so a YAML error stops the deploy and the old site stays up.
+- Two workflows: `jekyll.yml` deploys, and stops only on a YAML error or an empty stylesheet; `control.yml` runs the
+  check on pull requests and on `main`, and shows red without stopping the deploy.
 - **macOS:** `bundle install` adds `arm64-darwin` lines to `Gemfile.lock`; leave them out of an unrelated commit.
   If it stops with "Your bundle only supports platforms…", run `bundle lock --add-platform arm64-darwin`.
 
@@ -30,7 +32,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
 | Fonts | `_tailwind.css` defines them; pages use them as classes (`font-special-elite`, `font-literata`) |
-| Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` |
+| Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
 **`index.html` and `libros.html` are complete hand-written HTML pages.** They have no front matter, so
 layouts, includes, `_data/` and Liquid do not reach them: header, menu and footer are copied inside.
@@ -47,8 +49,8 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
    between them. The book's own page has a separate, longer text: leave it unless asked.
 2. Never overwrite a `cuadro…` image: they are paintings shared by stories, covers and backgrounds. Add a new
    file and change the references. To see who uses one: `grep -rn --exclude-dir=.git --exclude-dir=_site "name.jpg" .`
-3. Use `/assets/img/…` paths. Some `<img>` still point to `raw.githubusercontent.com/…/main/…`; those show the
-   version already on `main`, so a local change is invisible in them.
+3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`. Cover `<img>` tags carry `width` and `height` (the
+   file's own pixel size) and, from the third book on, `loading="lazy"`: update the numbers with the file.
 
 ### Add a story
 1. Create `_posts/YYYY-MM-DD-slug.md`, lower case, no accents, not a future date:
@@ -95,7 +97,8 @@ The backgrounds of `/panoramica/` and other pages are separate; see below.
 
 ### Change other colours or backgrounds
 No shared variables: inline `<style>` blocks, mostly `!important`. Find a value with `grep -rn --include='*.html' "eae3c9" .`
-`/panoramica/` has its painting in a `<div style="position: fixed…">` in `panoramica.html`.
+`/panoramica/` has its painting in `.fondo-panoramica` in `panoramica.html`: the painted part of `cuadro-9.jpg` (rows 0 to
+2480; below them the file is plain light blue), in two crops, each as AVIF with a WebP fallback.
 
 ### Change the contact email
 `about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.
@@ -107,6 +110,10 @@ No shared variables: inline `<style>` blocks, mostly `!important`. Find a value 
   replaces Jekyll's defaults, so keep `Gemfile`, `Gemfile.lock`, `node_modules` and `vendor` in it.
 - Git keeps every version of an image or PDF for ever. Shrink images over 1600 px first (macOS):
   `sips -Z 1600 -s formatOptions 75 in.jpg --out assets/img/nombre.jpg`. No spaces or capitals in new names.
+
+## Reading pages
+Story text (`.cuerpo-del-cuento`) is justified and hyphenated, 18 px on phones, where the white card fills the width. The rules
+are repeated in `_layouts/post.html`, `historias.html` and `anotaciones.html`. Chapter PDFs open in the same tab.
 
 ## Text
 - Everything a visitor reads is in rioplatense Spanish (voseo: "podés", "tenés").

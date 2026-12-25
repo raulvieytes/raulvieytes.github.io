@@ -71,7 +71,7 @@ capitulos:
             <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
                 {% for nombre in page.capitulos %}
                 <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                    <a href="/assets/pdf/kelper/capitulo-{{ forloop.index }}.pdf" target="_blank" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
+                    <a href="/assets/pdf/kelper/capitulo-{{ forloop.index }}.pdf" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
                         Capítulo {{ forloop.index }}: {{ nombre }}
                     </a>
                 </div>

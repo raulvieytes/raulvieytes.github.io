@@ -137,7 +137,7 @@ secciones:
             <div class="grid grid-cols-1 gap-y-2 font-sans text-center">
                 {% for item in page.secciones %}
                 <div class="py-2 border-b border-white/20 border-dashed hover:bg-white/20 px-2 rounded-sm transition-colors">
-                    <a href="/assets/pdf/lafinur/{{ item.pdf }}" target="_blank" class="block max-w-xl mx-auto hover:underline text-lg md:text-xl font-semibold calado-lafinur {% if item.titulo == 'Introducción' %}italic{% endif %}">
+                    <a href="/assets/pdf/lafinur/{{ item.pdf }}" class="block max-w-xl mx-auto hover:underline text-lg md:text-xl font-semibold calado-lafinur {% if item.titulo == 'Introducción' %}italic{% endif %}">
                         {{ item.titulo }}
                     </a>
                 </div>

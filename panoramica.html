@@ -50,10 +50,27 @@ title: Panorámica
     text-decoration: underline;
     color: rgb(236, 241, 215);
   }
+  /* Fondo fijo: solo la parte pintada del cuadro 9 (abajo el archivo original es celeste liso).
+     Primero WebP para navegadores viejos, después AVIF, que conserva mejor el color. */
+  .fondo-panoramica {
+    position: fixed;
+    inset: 0;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/assets/img/fondo-panoramica-escritorio.webp') center top / cover no-repeat;
+    background-image: image-set(url('/assets/img/fondo-panoramica-escritorio.avif') type('image/avif'), url('/assets/img/fondo-panoramica-escritorio.webp') type('image/webp'));
+  }
+  @media (max-aspect-ratio: 3/4) {
+    .fondo-panoramica {
+      background-image: url('/assets/img/fondo-panoramica-celular.webp');
+      background-image: image-set(url('/assets/img/fondo-panoramica-celular.avif') type('image/avif'), url('/assets/img/fondo-panoramica-celular.webp') type('image/webp'));
+    }
+  }
 </style>
 
 <!-- Fondo fijo a pantalla completa (sin repetición) con el cuadro 9 -->
-<div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('/assets/img/cuadro-9.jpg'); background-repeat: no-repeat; background-size: cover; background-position: top; background-attachment: fixed; z-index: -9999; pointer-events: none;"></div>
+<div class="fondo-panoramica"></div>
 
 <!-- Contenedor de la frase suelta a lo ancho -->
 <div class="w-full px-6">
@@ -73,7 +90,7 @@ title: Panorámica
             {{ post.title }}
           </h2>
           <div class="sm:text-sm">
-            {% assign excerpt_text = post.excerpt | strip_html | strip_newlines | strip %}
+            {% assign excerpt_text = post.excerpt | strip_html | normalize_whitespace %}
             {% assign truncated = excerpt_text | truncatewords: 30, '' %}
             {{ truncated }} <span class="link-leer-mas">Leer más...</span>
           </div>
