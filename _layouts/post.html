@@ -1,78 +1,29 @@
 ---
 layout: default
 ---
-
-<!-- Los estilos van antes del contenido: al final, el texto se reacomoda a la vista -->
+<!-- Página de un cuento: comparte los estilos .obra (_tailwind.css) con las páginas de los libros -->
 <style>
-  /* 1. Color de fondo para toda la pantalla */
-  body {
-    background-color: var(--color-arena) !important;
-    background-image: none !important;
-  }
-
-  /* 2. La caja blanca del texto */
-  .tarjeta-blanca-post {
-    background-color: white !important;
-    color: #1a1a1a !important;
-    padding: 40px !important;
-    border-radius: 8px !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
-    margin-top: 20px !important;
-  }
-
-  /* 3. Mismo interlineado continuo para todo el texto */
-  .cuerpo-del-cuento p {
-    text-indent: 2.5em !important;
-    line-height: 1.7 !important;
-    margin-bottom: 0 !important; /* <--- Sin espacio extra entre párrafos */
-  }
-
-  /* Lectura en el celular: la tarjeta ocupa todo el ancho y las palabras se cortan con guion */
-  .cuerpo-del-cuento {
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-  @media (max-width: 639px) {
-    .tarjeta-blanca-post {
-      margin-inline: -1.5rem !important;
-      padding: 24px 20px !important;
-      border-radius: 0 !important;
-    }
+  :root {
+    --fondo: var(--color-arena);
+    --acento: #78350f;
+    --banda: #78350f;
+    --banda-texto: white;
   }
 </style>
-
-<article class="lectura space-y-8 sm:space-y-6">
-    
-    <div class="tarjeta-blanca-post">
-        
-        <div class="pt-2 sm:pb-2 text-center">
-            <h1 class="text-2xl md:text-4xl font-special-elite font-bold text-gray-900">{{ page.title }}</h1>
-        </div>
-        
-        {% include imagen.html src=page.image alt=page.title clase="w-full rounded-sm my-6" sizes="(min-width: 48rem) 48rem, 100vw" %}
-        
-        <div class="space-y-4 cuerpo-del-cuento text-justify text-lg md:text-xl">
-            {{ content }}
-        </div>
-        
-    </div>
-    
-    {% if page.previous or page.next %}
-    <nav class="font-special-elite flex justify-between font-bold text-lg pt-4">
-        {% if page.previous %}
-        <a href="{{ page.previous.url }}" class="flex items-center w-1/2 text-amber-900 hover:underline">
-            <span><</span>
-            <span class="leading-none px-4">{{ page.previous.title }}</span>
-        </a>
-        {% endif %} {% if page.next %}
-        <a
-            href="{{ page.next.url }}"
-            class="ml-auto flex items-center justify-end w-1/2 text-amber-900 hover:underline"
-        >
-            <span class="leading-none text-right px-4">{{ page.next.title }}</span>
-            <span>></span>
-        </a>
-        {% endif %}
-    </nav>
-    {% endif %}
+<article class="obra obra-cuento">
+  <div class="obra-lado">
+    <section class="obra-ficha">
+      <h1 class="obra-banda">{{ page.title }}</h1>
+      {% include imagen.html src=page.image alt=page.title clase="obra-cuadro" sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 30rem, 100vw" %}
+    </section>
+  </div>
+  <!-- tabindex: para bajar el texto también con el teclado -->
+  <div class="obra-cuerpo obra-texto" tabindex="0" role="region" aria-label="{{ page.title | escape }}">
+    {{ content }}
+  </div>
+  <nav class="libro-nav" aria-label="Otros cuentos">
+    {% if page.previous %}<a href="{{ page.previous.url }}" rel="prev"><small>← Anterior</small>{{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url }}" rel="next"><small>Siguiente →</small>{{ page.next.title }}</a>{% endif %}
+    <a href="/panoramica/" class="libro-nav-catalogo">Volver a Panorámica</a>
+  </nav>
 </article>

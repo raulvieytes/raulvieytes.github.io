@@ -1,82 +1,26 @@
 ---
-layout: default
+layout: libro
 permalink: /libros/belgrano/
-title: "¿A quién le importa si Belgrano era homosexual?"
-capitulos:
-  - "1. LA PREGUNTA: ¿A QUIÉN LE IMPORTA?"
-  - "2. EL MITO DE OSVALDO BAZÁN"
-  - "3. LA VOZ AFLAUTADA (GENEALOGÍA DE UN DISPARATE)"
-  - "4. LA RISA DE DORREGO"
-  - "5. SI TIENE HIJOS, ENTONCES NO ES GAY"
-  - "6. NUESTRO PEPE"
-  - "7. ALIAS “PÍCHEGRU”"
-  - "BIBLIOGRAFÍA"
+title: '¿A quién le importa si Belgrano era homosexual?'
+carpeta: 'belgrano'
+fondo: '#e76aa3'
+fondo_imagen: '/assets/img/manuel_belgrano.jpg'
+mosaico: '150px auto'
+fondo_lugar: 'top center'
+acento: '#1f4e79'
+banda: '#74ACDF'
+banda_texto: 'var(--color-tinta)'
+ancho_numero: '2rem'
+indice:
+  - titulo: 'Incluye:'
+    capitulos:
+      - { numero: '1.', titulo: 'LA PREGUNTA: ¿A QUIÉN LE IMPORTA?', pdf: 'belgrano-capitulo-01.pdf' }
+      - { numero: '2.', titulo: 'EL MITO DE OSVALDO BAZÁN', pdf: 'belgrano-capitulo-02.pdf' }
+      - { numero: '3.', titulo: 'LA VOZ AFLAUTADA (GENEALOGÍA DE UN DISPARATE)', pdf: 'belgrano-capitulo-03.pdf' }
+      - { numero: '4.', titulo: 'LA RISA DE DORREGO', pdf: 'belgrano-capitulo-04.pdf' }
+      - { numero: '5.', titulo: 'SI TIENE HIJOS, ENTONCES NO ES GAY', pdf: 'belgrano-capitulo-05.pdf' }
+      - { numero: '6.', titulo: 'NUESTRO PEPE', pdf: 'belgrano-capitulo-06.pdf' }
+      - { numero: '7.', titulo: 'ALIAS “PÍCHEGRU”', pdf: 'belgrano-capitulo-07.pdf' }
+      - { titulo: 'BIBLIOGRAFÍA', pdf: 'belgrano-capitulo-08.pdf' }
 ---
-<!-- Importamos la fuente Playfair Display desde Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
-
-<style>
-    body {
-        background-color: var(--color-papel) !important;
-    }
-    /* Estilo personalizado para el título principal tipográfico */
-    .titulo-gay {
-        font-family: 'Playfair Display', serif;
-        font-style: italic;
-        color: #FFFFFF !important;
-        text-shadow: 1px 1px 3px rgba(74, 114, 153, 0.6) !important;
-    }
-    /* Clase auxiliar para aplicar el efecto calado con sombra sutil en el índice */
-    .calado-patrio {
-        color: #FFFFFF !important;
-        text-shadow: 1px 1px 3px rgba(74, 114, 153, 0.7) !important;
-    }
-</style>
-
-<!-- Aquí aplicamos la foto al 50% de su tamaño original, centrada y fija -->
-<div class="a-sangre min-h-screen bg-center bg-no-repeat bg-fixed" 
-     style="background-image: url('/assets/img/manuel_belgrano.jpg') !important; background-size: 50% auto;">
-    
-    <div class="lectura space-y-8">
-
-        <!-- Caja del Título: Fondo celeste bandera -->
-        <div class="p-8 sm:p-12 rounded-sm shadow-md text-center relative overflow-hidden" style="background-color: #74ACDF !important;">
-            <h1 class="titulo-gay text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide leading-tight px-2">
-                ¿A quién le importa si Belgrano era homosexual?
-            </h1>
-        </div>
-
-        <!-- Tu Comentario Personal -->
-        <div class="bg-white p-6 sm:p-8 rounded-sm shadow-md border-l-4 border-amber-800 text-center text-base md:text-lg text-gray-800 italic leading-relaxed">
-            Reflexionando sobre la investigación que da como resultado este libro, se me impone la idea de que si no se tiene en cuenta la sexualidad de Belgrano es imposible entender su historia, por qué hace lo que hace, ni se encuentra donde está en cada momento de su vida. Existen personajes históricos en los cuales el elemento sexual -luego el deseo, eso que les da ganas de hacer determinadas cosas- sería tan intenso que, incluso reprimido, funciona como un móvil de primer orden en su desempeño público y privado, no solo porque es una compulsión persistente que empuja al individuo hacia objetos libidinales definidos, sino a causa de la manera en que se lo percibe y las reacciones que provoca en su entorno, la atracción apasionada tanto como el rechazo de la gente a su alrededor.
-        </div>
-
-        <!-- Índice de Capítulos: Celeste bandera, letras blancas, shadow sutil y sin numeración -->
-        <div class="p-6 sm:p-8 rounded-sm shadow-md space-y-6" style="background-color: #74ACDF !important;">
-            <h2 class="font-special-elite text-2xl font-bold text-center pb-2 border-b border-white/30 calado-patrio">
-                Incluye:
-            </h2>
-            
-            <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
-                {% for nombre in page.capitulos %}
-                <div class="py-2 border-b border-white/20 border-dashed hover:bg-white/10 px-2 rounded-sm transition-colors">
-                    {% if nombre == "BIBLIOGRAFÍA" %}
-                    <a href="/assets/pdf/belgrano/belgrano-capitulo-08.pdf" class="block hover:underline font-medium calado-patrio">
-                        {{ nombre }}
-                    </a>
-                    {% else %}
-                    <a href="/assets/pdf/belgrano/belgrano-capitulo-0{{ forloop.index }}.pdf" class="block hover:underline font-medium calado-patrio">
-                        {{ nombre }}
-                    </a>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-
-        {% include libro-nav.html %}
-
-    </div>
-</div>
+<p>Reflexionando sobre la investigación que da como resultado este libro, se me impone la idea de que si no se tiene en cuenta la sexualidad de Belgrano es imposible entender su historia, por qué hace lo que hace, ni se encuentra donde está en cada momento de su vida. Existen personajes históricos en los cuales el elemento sexual -luego el deseo, eso que les da ganas de hacer determinadas cosas- sería tan intenso que, incluso reprimido, funciona como un móvil de primer orden en su desempeño público y privado, no solo porque es una compulsión persistente que empuja al individuo hacia objetos libidinales definidos, sino a causa de la manera en que se lo percibe y las reacciones que provoca en su entorno, la atracción apasionada tanto como el rechazo de la gente a su alrededor.</p>

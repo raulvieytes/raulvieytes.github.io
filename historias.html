@@ -1,126 +1,36 @@
 ---
-layout: default
-title: Historias exquisitas + 2 relatos de relleno
+layout: libro
 permalink: /historias/
-cuentos:
-  - "Tus ojos calientes"
-  - "El extraño del perro galgo"
-  - "Fantasía"
-  - "No se puede sacar fotos de los sueños"
-  - "El reverso del plano"
-  - "Sambayón, triunvirato y nostalgia"
-  - "El viaje en globo"
-  - "Las 6 a.m. del 31 de diciembre"
-  - "Introducción"
-  - "La reliquia"
-  - "Lee libros"
-  - "Un océano blanco"
-  - "En el lugar del otro"
-  - "Tres mil cráteres"
-  - "Taribbean Purpide"
-  - "Después"
-  - "El escalofrío"
-  - "Especie protegida"
+title: 'Historias exquisitas + 2 relatos de relleno'
+autor: 'Julieta Capuleto'
+carpeta: 'historias'
+fondo: 'var(--color-arena)'
+fondo_imagen: '/assets/img/chicas/cuadro-24-1240.webp'
+acento: '#78350f'
+banda: '#78350f'
+ancho_numero: '2.4rem'
+indice:
+  - titulo: 'Índice de Historias Exquisitas'
+    capitulos:
+      - { numero: '1.', titulo: 'Tus ojos calientes', pdf: 'cuento-1.pdf' }
+      - { numero: '2.', titulo: 'El extraño del perro galgo', pdf: 'cuento-2.pdf' }
+      - { numero: '3.', titulo: 'Fantasía', pdf: 'cuento-3.pdf' }
+      - { numero: '4.', titulo: 'No se puede sacar fotos de los sueños', pdf: 'cuento-4.pdf' }
+      - { numero: '5.', titulo: 'El reverso del plano', pdf: 'cuento-5.pdf' }
+      - { numero: '6.', titulo: 'Sambayón, triunvirato y nostalgia', pdf: 'cuento-6.pdf' }
+      - { numero: '7.', titulo: 'El viaje en globo', pdf: 'cuento-7.pdf' }
+      - { numero: '8.', titulo: 'Las 6 a.m. del 31 de diciembre', pdf: 'cuento-8.pdf' }
+      - { numero: '9.', titulo: 'Introducción', pdf: 'cuento-9.pdf' }
+      - { numero: '10.', titulo: 'La reliquia', pdf: 'cuento-10.pdf' }
+      - { numero: '11.', titulo: 'Lee libros', pdf: 'cuento-11.pdf' }
+      - { numero: '12.', titulo: 'Un océano blanco', pdf: 'cuento-12.pdf' }
+      - { numero: '13.', titulo: 'En el lugar del otro', pdf: 'cuento-13.pdf' }
+      - { numero: '14.', titulo: 'Tres mil cráteres', pdf: 'cuento-14.pdf' }
+      - { numero: '15.', titulo: 'Taribbean Purpide', pdf: 'cuento-15.pdf' }
+      - { numero: '16.', titulo: 'Después', pdf: 'cuento-16.pdf' }
+  - titulo: 'DOS RELATOS DE RELLENO (por Raúl Vieytes):'
+    capitulos:
+      - { numero: '17.', titulo: 'El escalofrío', pdf: 'cuento-17.pdf' }
+      - { numero: '18.', titulo: 'Especie protegida', pdf: 'cuento-18.pdf' }
 ---
-
-<!-- Los estilos van antes del contenido: al final, el texto se reacomoda a la vista -->
-<style>
-  body {
-    background-color: var(--color-arena) !important;
-    background-image: none !important;
-  }
-
-  .tarjeta-blanca-post {
-    background-color: white !important;
-    color: #1a1a1a !important;
-    padding: 40px !important;
-    border-radius: 8px !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
-    margin-top: 20px !important;
-  }
-
-  .cuerpo-del-cuento p {
-    text-indent: 2.5em !important;
-    line-height: 1.7 !important;
-    margin-bottom: 0 !important;
-  }
-
-  /* Lectura en el celular: la tarjeta ocupa todo el ancho y las palabras se cortan con guion */
-  .cuerpo-del-cuento {
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-  @media (max-width: 639px) {
-    .tarjeta-blanca-post {
-      margin-inline: -1.5rem !important;
-      padding: 24px 20px !important;
-      border-radius: 0 !important;
-    }
-  }
-</style>
-
-<article class="lectura space-y-8 sm:space-y-6">
-    
-    <div class="tarjeta-blanca-post">
-        
-        <div class="pt-2 sm:pb-2 text-center">
-            <h1 class="text-2xl md:text-4xl font-special-elite font-bold text-gray-900">Historias exquisitas + 2 relatos de relleno</h1>
-        </div>
-        
-       <div class="relative my-6 overflow-hidden rounded-sm">
-    {% include imagen.html src="/assets/img/cuadro-24.jpg" alt="Historias exquisitas" clase="w-full object-cover block" sizes="(min-width: 48rem) 48rem, 100vw" %}
-    <div class="absolute inset-x-0 top-0 h-1/2 flex flex-col items-center justify-center px-6 text-center text-white pointer-events-none" style="font-family: Georgia, 'Times New Roman', serif; font-style: normal;">
-        <p class="text-3xl sm:text-5xl font-normal uppercase tracking-[0.16em] leading-tight">
-            HISTORIAS<br />EXQUISITAS
-        </p>
-        <p class="mt-8 sm:mt-12 text-3xl sm:text-2xl font-normal tracking-[1.10rem]">
-            Julieta Capuleto
-        </p>
-    </div>
-</div>
-        
-        <div class="space-y-4 cuerpo-del-cuento text-justify text-lg md:text-xl">
-            <p>Ópera prima de lo que en la segunda mitad del siglo veintiuno habrá de conocerse como "la técnica": textos esenciales, en los que pueden rastrearse todos los ingredientes de la ruptura con las literaturas del pasado.</p>
-        </div>
-        
-    </div>
-
-    <!-- Índice de Cuentos -->
-    <div class="bg-white p-6 sm:p-8 rounded-sm shadow-md space-y-4">
-        <h2 class="font-special-elite text-2xl font-bold text-gray-900 border-b border-gray-200 pb-2 text-center">
-            Índice de Historias Exquisitas
-        </h2>
-        
-        <!-- Primeros 16 relatos (Historias Exquisitas) -->
-        <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
-            {% for nombre in page.cuentos limit:16 %}
-            <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                <a href="/assets/pdf/historias/cuento-{{ forloop.index }}.pdf" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
-                    {{ forloop.index }}. {{ nombre }}
-                </a>
-            </div>
-            {% endfor %}
-        </div>
-
-        <!-- Título para los relatos de relleno (Mismo color ámbar y más pegado a los cuentos) -->
-        <div class="pt-6 pb-1 text-center">
-            <h3 class="font-special-elite text-xl font-bold text-amber-900 border-b border-gray-200 pb-2 tracking-wide regular">
-                DOS RELATOS DE RELLENO (por Raúl Vieytes):
-            </h3>
-        </div>
-
-        <!-- Cuentos 17 y 18 -->
-        <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
-            {% for nombre in page.cuentos offset:16 %}
-            <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                <a href="/assets/pdf/historias/cuento-{{ forloop.index | plus: 16 }}.pdf" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
-                    {{ forloop.index | plus: 16 }}. {{ nombre }}
-                </a>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-
-    {% include libro-nav.html %}
-
-</article>
+<p>Ópera prima de lo que en la segunda mitad del siglo veintiuno habrá de conocerse como "la técnica": textos esenciales, en los que pueden rastrearse todos los ingredientes de la ruptura con las literaturas del pasado.</p>
