@@ -3,6 +3,7 @@ title: "Tus ojos calientes"
 layout: post
 author: Raúl Vieytes
 image: /assets/img/cuadro-22.jpg
+banda: '#5a55c8'
 ---
 
 Los abstractos no estaban de moda pero lo habían estado en otro tiempo, o volverían a estarlo. El tiempo no era nada.

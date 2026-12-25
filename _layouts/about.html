@@ -52,7 +52,7 @@ layout: default
   }
   /* Celular: la foto y la tarjeta van de borde a borde, y el texto pasa con la página */
   @media (width < 48rem) {
-    :root { /* pegadas al menú y al pie */
+    :root { /* de arriba a abajo */
       --aire-menu: 0rem;
       --aire-pie: 0rem;
     }
@@ -74,7 +74,7 @@ layout: default
       --aire-pie: 1.5rem;
     }
     .acerca {
-      --alto: clamp(24rem, 100dvh - 13.8rem, 48rem); /* la pantalla menos el menú, el pie y el aire */
+      --alto: clamp(24rem, 100dvh - 8.3rem, 48rem); /* la pantalla menos el menú y el aire */
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
       gap: 2rem;

@@ -93,7 +93,7 @@
 /* Colores del sitio. En clases: bg-violeta, text-tinta. En <style>: var(--color-violeta).
    static: se publican todos, porque las páginas los usan desde sus propios <style>. */
 @theme static {
-    --color-tinta: #241a2b; /* menú y pie */
+    --color-tinta: #241a2b; /* textos y menú */
     --color-noche: #3d1440; /* página actual en el menú */
     --color-violeta: #833085; /* tarjetas de libros, página actual en el menú del celular */
     --color-amarillo: #facc15; /* enlaces sobre violeta */
@@ -104,12 +104,12 @@
     --color-barra: #efe8d0; /* menú */
 }
 
-/* Anchos del sitio: uno para todo (menú, contenido y pie) y uno para leer. Ver AGENTS.md */
+/* Anchos del sitio: uno para todo (menú y contenido) y uno para leer. Ver AGENTS.md */
 :root {
     --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
     --margen: 1.5rem; /* margen a cada costado */
     --aire-menu: 2rem; /* entre el menú y el contenido; más en escritorio */
-    --aire-pie: 0.5rem; /* entre el contenido y el pie, igual en todas las páginas; más en escritorio */
+    --aire-pie: 1.5rem; /* debajo del contenido, igual en todas las páginas; más en escritorio */
     --lectura: 48rem; /* tarjetas de texto largo: unas 70 letras por renglón */
 }
 @media (width >= 48rem) {
@@ -180,12 +180,6 @@ html {
     padding: 1rem var(--margen);
     color: var(--color-tinta);
     white-space: nowrap;
-}
-.pie {
-    padding-block: 1.9rem; /* en escritorio queda del mismo alto que la barra */
-}
-.pie p {
-    transform: translateY(2.25px); /* centra las letras: Special Elite deja más aire abajo */
 }
 .barra::before {
     content: "";
@@ -323,16 +317,9 @@ body:has(.obra) {
     z-index: -1;
     pointer-events: none;
 }
-/* Sobre un fondo ilustrado, el menú y el pie necesitan más color detrás para leerse */
+/* Sobre un fondo ilustrado, el menú necesita más color detrás para leerse */
 body:has(.obra-fondo) .barra:not(:has([aria-expanded="true"]))::before {
     background: color-mix(in srgb, var(--color-barra) 70%, transparent);
-}
-body:has(.obra-fondo) .pie {
-    width: fit-content;
-    margin: 1rem auto;
-    padding: 0.6rem 1.25rem;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--color-barra) 85%, transparent);
 }
 .obra {
     display: grid;
@@ -357,7 +344,7 @@ body:has(.obra-fondo) .pie {
     scroll-margin-top: 6rem;
 }
 .obra-banda {
-    padding: 1.05rem 1.25rem 0.75rem; /* Special Elite deja más aire abajo */
+    padding: 1.5rem 1.25rem 1.2rem; /* Special Elite deja más aire abajo */
     background: var(--banda);
     color: var(--banda-texto);
     font-family: var(--font-special-elite);
@@ -367,7 +354,7 @@ body:has(.obra-fondo) .pie {
     text-wrap: balance;
 }
 h1.obra-banda {
-    padding-block: 0.95rem 0.6rem; /* con un renglón, del mismo alto que la banda del índice */
+    padding-block: 1.4rem 1.05rem; /* con un renglón, del mismo alto que la banda del índice */
     font-size: 1.5rem;
     line-height: 1.2;
 }
@@ -397,30 +384,22 @@ h1.obra-banda {
     border-radius: 2px;
 }
 
-/* Índice: un renglón por capítulo, y se toca el renglón entero */
-.obra-lista {
-    padding: 0.5rem 1.25rem;
-}
-.obra-lista li {
-    break-inside: avoid;
-}
-.obra-lista li:not(:last-child),
-.obra-lista.corta li {
+/* Índice: un renglón por capítulo, de borde a borde, y se toca el renglón entero */
+.obra-lista li:not(:last-child) {
     border-bottom: 1px solid rgb(36 26 43 / 0.12);
 }
 .obra-lista a {
     display: grid;
     grid-template-columns: var(--num, 0) minmax(0, 1fr);
     align-items: baseline;
-    margin-inline: -0.5rem;
-    padding: 0.6rem 0.5rem;
+    padding: 0.7rem 1.25rem;
     color: var(--acento);
     font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.5;
 }
 .obra-lista a:hover {
-    background: color-mix(in srgb, var(--acento) 8%, white);
+    background: color-mix(in srgb, var(--acento) 12%, transparent);
 }
 .obra-lista span:last-child {
     grid-column: 2;
@@ -429,10 +408,6 @@ h1.obra-banda {
     color: #5d5563;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-}
-.obra-lista.corta {
-    columns: 2;
-    column-gap: 2rem;
 }
 
 /* Cuentos: el cuadro siempre entero */
@@ -459,38 +434,74 @@ h1.obra-banda {
     hyphens: none; /* el epígrafe trae sus propios cortes de renglón */
 }
 
-/* Anterior, siguiente y volver. Ver _includes/libro-nav.html */
+/* Anterior, volver y siguiente, siempre en el mismo lugar: abajo de la pantalla en el celular (sin los títulos),
+   abajo de la columna derecha en escritorio. Ver _includes/libro-nav.html */
 .libro-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    overflow: hidden;
-    border-radius: 4px;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 3.25rem;
+    margin-inline: calc(-1 * var(--margen));
     background: white;
-    box-shadow: 0 4px 20px rgb(36 26 43 / 0.15);
+    box-shadow: 0 -2px 12px rgb(36 26 43 / 0.2);
     font-family: var(--font-special-elite);
     line-height: 1.3;
 }
 .libro-nav a {
-    padding: 1rem 1.25rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 0.2rem 1rem 0;
     color: var(--color-violeta);
 }
 .libro-nav a:hover {
     background: color-mix(in srgb, var(--color-violeta) 8%, white);
 }
-.libro-nav small {
-    display: block;
-    color: #5d5563;
-    font-size: 0.8rem;
+.libro-nav small,
+.libro-nav-catalogo {
+    font-size: 0.875rem;
     white-space: nowrap;
 }
+.libro-nav [rel="prev"] {
+    grid-area: 1 / 1;
+}
 .libro-nav [rel="next"] {
-    grid-column: 2;
+    grid-area: 1 / 3;
     text-align: right;
 }
 .libro-nav .libro-nav-catalogo {
-    grid-column: 1 / -1;
-    border-top: 1px solid rgb(36 26 43 / 0.12);
+    grid-area: 1 / 2;
+    display: block;
+    height: auto;
+    padding-inline: 0.25rem;
     text-align: center;
+}
+@media (width < 64rem) {
+    :root:has(.obra) {
+        --aire-pie: 0rem; /* la navegación llega hasta abajo */
+    }
+    .obra {
+        flex: 1;
+        grid-template-rows: auto 1fr auto;
+    }
+    .obra-cuerpo {
+        align-self: start;
+    }
+    .libro-nav-titulo,
+    .libro-nav-catalogo span { /* solo para lectores de pantalla */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .libro-nav-catalogo::first-letter {
+        text-transform: uppercase;
+    }
 }
 
 @media (width < 40rem) {
@@ -506,9 +517,6 @@ h1.obra-banda {
         border-radius: 0;
         box-shadow: none;
     }
-    .obra-cuento .libro-nav {
-        margin-top: 1.5rem;
-    }
 }
 @media (width >= 40rem) {
     .obra-salto {
@@ -517,8 +525,7 @@ h1.obra-banda {
     .obra-banda,
     .obra-autor,
     .obra-comentario,
-    .obra-lista,
-    .libro-nav a {
+    .obra-lista a {
         padding-inline: 1.75rem;
     }
     .obra-comentario {
@@ -538,29 +545,25 @@ h1.obra-banda {
         --aire-menu: 1.5rem;
         --aire-pie: 1.5rem;
     }
-    body:has(.obra-fondo) .pie {
-        margin-block: 0 1rem;
-    }
     .obra {
-        --alto: max(26rem, 100dvh - 13.8rem); /* la pantalla menos el menú, el pie y el aire */
+        --alto: max(26rem, 100dvh - 8.3rem); /* la pantalla menos el menú y el aire */
         grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-        grid-template-rows: minmax(0, max-content) max-content minmax(0, 1fr);
-        gap: 0 2rem;
+        grid-template-rows: minmax(0, 1fr) 7.6rem; /* 7.6rem: la navegación, siempre del mismo alto */
+        gap: 1.5rem 2rem;
         height: var(--alto);
         max-width: none;
     }
     .obra-cuento {
-        --cuadro-alto: calc(var(--alto) - 5.2rem); /* 5.2rem: título de dos renglones */
-        grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+        --cuadro-alto: calc(var(--alto) - 8.2rem); /* 8.2rem: título de dos renglones y margen del cuadro */
     }
     .obra-lado {
-        grid-area: 1 / 1 / 4 / 2;
+        grid-area: 1 / 1 / 3 / 2;
         min-height: 0;
     }
     .obra-ficha {
         display: flex;
         flex-direction: column;
-        max-height: 100%;
+        height: 100%; /* las dos columnas terminan a la misma altura */
     }
     .obra-ficha > * {
         flex: none;
@@ -572,7 +575,10 @@ h1.obra-banda {
     }
     .obra-cuerpo {
         grid-area: 1 / 2;
-        max-height: 100%;
+    }
+    .obra-cuadro { /* centrado en lo que queda de la tarjeta, como en un marco */
+        max-width: calc(100% - 2rem);
+        margin-block: auto;
     }
     .obra-comentario,
     .obra-cuerpo {
@@ -588,12 +594,9 @@ h1.obra-banda {
     .obra-texto {
         padding-bottom: 0;
     }
-    .obra-lista:last-child {
-        padding-bottom: 0;
-    }
     /* El texto se desvanece abajo mientras quede por leer; al final, esta franja es el margen de la tarjeta */
     .obra-comentario::after,
-    .obra-cuerpo::after {
+    .obra-texto::after {
         content: "";
         display: block;
         position: sticky;
@@ -602,20 +605,67 @@ h1.obra-banda {
         background: linear-gradient(rgb(255 255 255 / 0), white 85%);
         pointer-events: none;
     }
+    /* En el índice no hay margen: el mismo desvanecido va encima de la lista y se va al llegar al último capítulo */
     .obra-cuerpo:not(.obra-texto)::after {
-        height: 1rem;
+        content: "";
+        display: block;
+        position: sticky;
+        bottom: 0;
+        height: 3rem;
+        margin-top: -3rem;
+        background: linear-gradient(rgb(255 255 255 / 0), white 90%);
+        opacity: 0;
+        pointer-events: none;
+        animation: queda-indice linear;
+        animation-timeline: scroll();
     }
     :is(.obra-comentario, .obra-cuerpo):focus-visible {
         outline: 3px solid var(--color-violeta);
         outline-offset: -3px;
     }
     .obra .libro-nav {
+        position: static;
         grid-area: 2 / 2;
-        margin-top: 1.5rem;
+        grid-template: 1fr auto / 1fr 1fr;
+        align-items: stretch;
+        height: auto;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 4px;
+        box-shadow: 0 4px 20px rgb(36 26 43 / 0.15);
+    }
+    .libro-nav a {
+        justify-content: start;
+        padding: 0.8rem 1.5rem 0.4rem;
+        font-size: 0.9375rem;
+    }
+    .libro-nav small {
+        color: #5d5563;
+        font-size: 0.8rem;
+    }
+    .libro-nav [rel="next"] {
+        grid-area: 1 / 2;
+    }
+    .libro-nav .libro-nav-catalogo {
+        grid-area: 2 / 1 / 3 / 3;
+        padding: 0.75rem 1.5rem 0.55rem;
+        font-size: 0.9375rem;
+        border-top: 1px solid rgb(36 26 43 / 0.12);
+    }
+    .libro-nav-titulo {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        text-wrap: balance;
     }
 }
-@media (width >= 75rem) {
-    .obra:not(.obra-cuento) {
-        grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
+@keyframes queda-indice {
+    0%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@media (width < 22.5rem) {
+    .libro-nav a {
+        padding-inline: 0.7rem;
     }
 }

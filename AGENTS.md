@@ -34,7 +34,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Chapter PDFs | `assets/pdf/<book>/` |
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
-| Navbar, phone menu, footer | `_includes/header.html`, `navigation.html`, `footer.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
+| Navbar, phone menu (the site has no footer) | `_includes/header.html`, `navigation.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
 | Colours | `@theme static` in `_tailwind.css`; see "Colours" |
 | Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata` |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
@@ -67,6 +67,7 @@ same name, delete its copies first. Without it the page still works with the ori
    layout: post
    author: Raúl Vieytes
    image: /assets/img/nombre.jpg
+   banda: '#d0246f'   # title colour, from the painting; optional
    ---
    ```
 2. Quote the title (a `:` breaks YAML otherwise). `image` is required. The first paragraph is the grid card's text.
@@ -104,7 +105,7 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
 
 | Name | Value | Used for | Text that reads well on it |
 | --- | --- | --- | --- |
-| `tinta` | `#241a2b` | menu and footer text | `papel`, `crema` |
+| `tinta` | `#241a2b` | text and menu | `papel`, `crema` |
 | `noche` | `#3d1440` | current page in the menu | `papel`, `amarillo` |
 | `violeta` | `#833085` | book cards; current page in the phone menu | white, `papel`, `amarillo` |
 | `amarillo` | `#facc15` | links on `violeta` | `tinta`, `noche` |
@@ -120,10 +121,10 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
   Mastoraba, light blue in Belgrano, the rainbow in Lafinur). Those stay as literal values in the front matter of their page.
 
 ### Widths
-Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content, footer) and `--lectura` (48rem: cards with long text, class
+Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lectura` (48rem: cards with long text, class
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
-The gaps between navbar, content and footer are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
+The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
 of their own. The exceptions: Acerca de mí (0 on phones, 1.5rem from tablet up) and the book and story pages (1.5rem from 64rem up; stories, no top gap on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
@@ -156,7 +157,10 @@ comment (or painting) on the left, chapters (or text) on the right with previous
 Below 64rem everything is stacked and the page scrolls.
 Text is justified and hyphenated; stories fill the width on phones and their painting is never cropped. Chapter PDFs open in the same tab.
 A book's cover fills the whole page behind the cards (`fondo_imagen`): repeated if it is a small portrait (`mosaico`), or a `fondo-*.webp`
-made from the cover (Kelper: only the lettering; Anotaciones: the part without lettering). There the navbar and footer get a stronger background.
+made from the cover (Kelper: only the lettering; Anotaciones: the part without lettering). There the navbar gets a stronger background.
+Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
+column above that, with a fixed height. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
+taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
 
 Keep a page's `<style>` before its content, and fonts on the site itself (not Google Fonts): either one moved makes the text
 jump while loading.

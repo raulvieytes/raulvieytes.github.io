@@ -5,9 +5,9 @@ layout: default
 <style>
   :root {
     --fondo: var(--color-arena);
-    --acento: #78350f;
-    --banda: #78350f;
-    --banda-texto: white;
+    --banda: {{ page.banda | default: 'var(--color-violeta)' }}; /* un color del cuadro */
+    --acento: var(--banda);
+    --banda-texto: {{ page.banda_texto | default: 'white' }};
   }
 </style>
 <article class="obra obra-cuento">
@@ -22,8 +22,8 @@ layout: default
     {{ content }}
   </div>
   <nav class="libro-nav" aria-label="Otros cuentos">
-    {% if page.previous %}<a href="{{ page.previous.url }}" rel="prev"><small>← Anterior</small>{{ page.previous.title }}</a>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url }}" rel="next"><small>Siguiente →</small>{{ page.next.title }}</a>{% endif %}
-    <a href="/panoramica/" class="libro-nav-catalogo">Volver a Panorámica</a>
+    {% if page.previous %}<a href="{{ page.previous.url }}" rel="prev"><small>← Anterior</small><span class="libro-nav-titulo">{{ page.previous.title }}</span></a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url }}" rel="next"><small>Siguiente →</small><span class="libro-nav-titulo">{{ page.next.title }}</span></a>{% endif %}
+    <a href="/panoramica/" class="libro-nav-catalogo"><span>Volver a</span> Panorámica</a>
   </nav>
 </article>

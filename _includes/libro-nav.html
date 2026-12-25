@@ -10,7 +10,7 @@
   {% endif %}
 {% endfor %}
 <nav class="libro-nav" aria-label="Otros libros">
-  {% if anterior %}<a href="{{ anterior.url }}" rel="prev"><small>← Libro anterior</small>{{ anterior.titulo }}</a>{% endif %}
-  {% if siguiente %}<a href="{{ siguiente.url }}" rel="next"><small>Libro siguiente →</small>{{ siguiente.titulo }}</a>{% endif %}
-  <a href="/" class="libro-nav-catalogo">Volver al catálogo de libros</a>
+  {% if anterior %}<a href="{{ anterior.url }}" rel="prev"><small>← Anterior</small><span class="libro-nav-titulo">{{ anterior.titulo }}</span></a>{% endif %}
+  {% if siguiente %}<a href="{{ siguiente.url }}" rel="next"><small>Siguiente →</small><span class="libro-nav-titulo">{{ siguiente.titulo }}</span></a>{% endif %}
+  <a href="/" class="libro-nav-catalogo"><span>Volver al</span> catálogo<span> de libros</span></a>
 </nav>
