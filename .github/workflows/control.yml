@@ -1,0 +1,22 @@
+# Runs script/check.rb. It shows broken links and images in red, but does not stop the deploy (jekyll.yml).
+name: Check the site
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          cache-version: 1
+      - run: bundle exec ruby script/check.rb
