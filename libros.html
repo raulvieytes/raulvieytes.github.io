@@ -11,11 +11,6 @@
             href="/assets/css/styles.css"
         />
 
-        <script
-            src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1"
-            type="module"
-        ></script>
-
         <!-- Bloque de estilos para fijar la imagen de fondo -->
         <style>
             /* Fondo fijo a la pantalla: no usar background-attachment: fixed (falla en iPhone)
@@ -103,8 +98,10 @@
     <!-- Mobile menu button -->
     <button
         type="button"
-        command="--toggle"
-        commandfor="mobile-menu"
+        aria-label="Menú"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        onclick="const m = document.getElementById('mobile-menu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', !m.hidden)"
         class="md:hidden"
     >
         <svg
@@ -141,7 +138,7 @@
         </svg>
     </button>
 </header>
-<el-disclosure id="mobile-menu" hidden class="block border-b p-6 md:hidden">
+<div id="mobile-menu" hidden class="block border-b p-6 md:hidden">
     <!-- Agregada la clase font-bold también al menú móvil -->
     <ul class="font-inconsolata font-bold flex flex-col md:flex-row gap-6 text-lg">
 
@@ -188,7 +185,7 @@
 
 </ul>
 
-</el-disclosure>
+</div>
  <!-- Contenedor principal que envuelve todos tus libros -->
 <div class="max-w-4xl mx-auto px-6 py-8 space-y-16">
 
