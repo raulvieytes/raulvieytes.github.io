@@ -2,25 +2,7 @@
 layout: default
 ---
 
-<!-- Tu contenedor original que divide la pantalla en dos -->
-<div class="p-6 flex-1 items-center grid grid-cols-1 md:grid-cols-2 align-middle gap-6 sm:gap-8">
-    
-  <!-- Tu foto de perfil -->
-    <img
-        alt="me"
-        class="max-h-[70vh] ml-auto object-contain"
-        src="/assets/img/foto-raul.jpeg"
-    />
-    
-    <!-- La tarjeta blanca para tu biografía -->
-    <div class="tarjeta-blanca-texto">
-        {{ content }}
-    </div>
-    
-</div>
-
-<!-- El estilo del fondo general, la tarjeta y los links en azul -->
-
+<!-- Los estilos van antes del contenido: al final, el texto se reacomoda a la vista -->
 <style>
   /* 1. Color de fondo para toda la pantalla */
   body {
@@ -73,3 +55,20 @@ layout: default
     text-decoration: underline !important; /* Aparece el subrayado */
   }
 </style>
+
+<!-- Tu contenedor original que divide la pantalla en dos -->
+<div class="p-6 flex-1 items-center grid grid-cols-1 md:grid-cols-2 align-middle gap-6 sm:gap-8">
+    
+  <!-- Tu foto de perfil -->
+    <img
+        alt="me"
+        class="max-h-[70vh] ml-auto object-contain"
+        src="/assets/img/foto-raul.jpeg"
+    />
+    
+    <!-- La tarjeta blanca para tu biografía -->
+    <div class="tarjeta-blanca-texto">
+        {{ content }}
+    </div>
+    
+</div>

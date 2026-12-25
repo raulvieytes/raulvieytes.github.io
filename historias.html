@@ -23,6 +23,42 @@ cuentos:
   - "Especie protegida"
 ---
 
+<!-- Los estilos van antes del contenido: al final, el texto se reacomoda a la vista -->
+<style>
+  body {
+    background-color: var(--color-arena) !important;
+    background-image: none !important;
+  }
+
+  .tarjeta-blanca-post {
+    background-color: white !important;
+    color: #1a1a1a !important;
+    padding: 40px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+    margin-top: 20px !important;
+  }
+
+  .cuerpo-del-cuento p {
+    text-indent: 2.5em !important;
+    line-height: 1.7 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Lectura en el celular: la tarjeta ocupa todo el ancho y las palabras se cortan con guion */
+  .cuerpo-del-cuento {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  @media (max-width: 639px) {
+    .tarjeta-blanca-post {
+      margin-inline: -1.5rem !important;
+      padding: 24px 20px !important;
+      border-radius: 0 !important;
+    }
+  }
+</style>
+
 <article class="p-6 sm:p-0 space-y-8 sm:space-y-6 sm:max-w-3xl mx-auto">
     
     <div class="tarjeta-blanca-post">
@@ -93,38 +129,3 @@ cuentos:
     </div>
 
 </article>
-
-<style>
-  body {
-    background-color: var(--color-arena) !important;
-    background-image: none !important;
-  }
-
-  .tarjeta-blanca-post {
-    background-color: white !important;
-    color: #1a1a1a !important;
-    padding: 40px !important;
-    border-radius: 8px !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
-    margin-top: 20px !important;
-  }
-
-  .cuerpo-del-cuento p {
-    text-indent: 2.5em !important;
-    line-height: 1.7 !important;
-    margin-bottom: 0 !important;
-  }
-
-  /* Lectura en el celular: la tarjeta ocupa todo el ancho y las palabras se cortan con guion */
-  .cuerpo-del-cuento {
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-  @media (max-width: 639px) {
-    .tarjeta-blanca-post {
-      margin-inline: -1.5rem !important;
-      padding: 24px 20px !important;
-      border-radius: 0 !important;
-    }
-  }
-</style>
