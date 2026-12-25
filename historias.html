@@ -32,7 +32,7 @@ cuentos:
         </div>
         
        <div class="relative my-6 overflow-hidden rounded-sm">
-    <img src="https://raw.githubusercontent.com/raulvieytes/raulvieytes.github.io/refs/heads/main/assets/img/cuadro-24.jpg" alt="Historias exquisitas" class="w-full object-cover block" />
+    <img src="/assets/img/cuadro-24.jpg" alt="Historias exquisitas" class="w-full object-cover block" />
     <div class="absolute inset-x-0 top-0 h-1/2 flex flex-col items-center justify-center px-6 text-center text-white pointer-events-none" style="font-family: Georgia, 'Times New Roman', serif; font-style: normal;">
         <p class="text-3xl sm:text-5xl font-normal uppercase tracking-[0.16em] leading-tight">
             HISTORIAS<br />EXQUISITAS
@@ -43,7 +43,7 @@ cuentos:
     </div>
 </div>
         
-        <div class="space-y-4 cuerpo-del-cuento text-justify text-sm md:text-xl">
+        <div class="space-y-4 cuerpo-del-cuento text-justify text-lg md:text-xl">
             <p>Ópera prima de lo que en la segunda mitad del siglo veintiuno habrá de conocerse como "la técnica": textos esenciales, en los que pueden rastrearse todos los ingredientes de la ruptura con las literaturas del pasado.</p>
         </div>
         
@@ -59,7 +59,7 @@ cuentos:
         <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
             {% for nombre in page.cuentos limit:16 %}
             <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                <a href="/assets/pdf/historias/cuento-{{ forloop.index }}.pdf" target="_blank" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
+                <a href="/assets/pdf/historias/cuento-{{ forloop.index }}.pdf" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
                     {{ forloop.index }}. {{ nombre }}
                 </a>
             </div>
@@ -77,7 +77,7 @@ cuentos:
         <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
             {% for nombre in page.cuentos offset:16 %}
             <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                <a href="/assets/pdf/historias/cuento-{{ forloop.index | plus: 16 }}.pdf" target="_blank" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
+                <a href="/assets/pdf/historias/cuento-{{ forloop.index | plus: 16 }}.pdf" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
                     {{ forloop.index | plus: 16 }}. {{ nombre }}
                 </a>
             </div>
@@ -113,5 +113,18 @@ cuentos:
     text-indent: 2.5em !important;
     line-height: 1.7 !important;
     margin-bottom: 0 !important;
+  }
+
+  /* Lectura en el celular: la tarjeta ocupa todo el ancho y las palabras se cortan con guion */
+  .cuerpo-del-cuento {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  @media (max-width: 639px) {
+    .tarjeta-blanca-post {
+      margin-inline: -1.5rem !important;
+      padding: 24px 20px !important;
+      border-radius: 0 !important;
+    }
   }
 </style>

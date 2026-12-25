@@ -12,7 +12,7 @@ layout: default
         
         <img src="{{ page.image }}" alt="{{ page.title }}" class="w-full rounded-sm my-6" />
         
-        <div class="space-y-4 cuerpo-del-cuento text-justify text-sm md:text-xl">
+        <div class="space-y-4 cuerpo-del-cuento text-justify text-lg md:text-xl">
             {{ content }}
         </div>
         
@@ -60,5 +60,18 @@ layout: default
     text-indent: 2.5em !important;
     line-height: 1.7 !important;
     margin-bottom: 0 !important; /* <--- Sin espacio extra entre párrafos */
+  }
+
+  /* Lectura en el celular: la tarjeta ocupa todo el ancho y las palabras se cortan con guion */
+  .cuerpo-del-cuento {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  @media (max-width: 639px) {
+    .tarjeta-blanca-post {
+      margin-inline: -1.5rem !important;
+      padding: 24px 20px !important;
+      border-radius: 0 !important;
+    }
   }
 </style>

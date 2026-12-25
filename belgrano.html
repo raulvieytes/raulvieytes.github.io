@@ -67,11 +67,11 @@ capitulos:
                 {% for nombre in page.capitulos %}
                 <div class="py-2 border-b border-white/20 border-dashed hover:bg-white/10 px-2 rounded-sm transition-colors">
                     {% if nombre == "BIBLIOGRAFÍA" %}
-                    <a href="/assets/pdf/belgrano/belgrano-capitulo-08.pdf" target="_blank" class="block hover:underline font-medium calado-patrio">
+                    <a href="/assets/pdf/belgrano/belgrano-capitulo-08.pdf" class="block hover:underline font-medium calado-patrio">
                         {{ nombre }}
                     </a>
                     {% else %}
-                    <a href="/assets/pdf/belgrano/belgrano-capitulo-0{{ forloop.index }}.pdf" target="_blank" class="block hover:underline font-medium calado-patrio">
+                    <a href="/assets/pdf/belgrano/belgrano-capitulo-0{{ forloop.index }}.pdf" class="block hover:underline font-medium calado-patrio">
                         {{ nombre }}
                     </a>
                     {% endif %}

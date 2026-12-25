@@ -34,7 +34,7 @@ secciones:
             <h1 class="text-2xl md:text-4xl font-special-elite font-bold text-gray-900">Anotaciones fechadas</h1>
         </div>
         
-        <div class="space-y-4 cuerpo-del-cuento text-justify text-sm md:text-xl italic">
+        <div class="space-y-4 cuerpo-del-cuento text-justify text-lg md:text-xl italic">
             <p>Estas anotaciones fechadas, comenzadas en 2015, darán a quien dudosamente lo lea oportunidad de observar el deterioro de una psiquis a lo largo de más de diez años, desde cierta aparente normalidad literaria hasta los gurullos mentales que el autor produce actualmente. ¡Imprescindible para lectores crueles de todo género!</p>
         </div>
     </div>
@@ -44,7 +44,7 @@ secciones:
         <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
             {% for item in page.secciones %}
             <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                <a href="/assets/pdf/anotaciones/{{ item.pdf }}" target="_blank" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium text-sm md:text-base">
+                <a href="/assets/pdf/anotaciones/{{ item.pdf }}" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium text-sm md:text-base">
                     {{ item.titulo }}
                 </a>
             </div>
@@ -80,5 +80,18 @@ secciones:
     text-indent: 2.5em !important;
     line-height: 1.7 !important;
     margin-bottom: 0 !important;
+  }
+
+  /* Lectura en el celular: la tarjeta ocupa todo el ancho y las palabras se cortan con guion */
+  .cuerpo-del-cuento {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  @media (max-width: 639px) {
+    .tarjeta-blanca-post {
+      margin-inline: -1.5rem !important;
+      padding: 24px 20px !important;
+      border-radius: 0 !important;
+    }
   }
 </style>
