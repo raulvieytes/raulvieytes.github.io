@@ -118,7 +118,8 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
 Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content, footer) and `--lectura` (48rem: cards with long text, class
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
-The gap between content and footer is `--aire-pie` (3rem) everywhere: pages add no bottom padding or `min-h-screen`.
+The gaps between navbar, content and footer are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
+of their own. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so

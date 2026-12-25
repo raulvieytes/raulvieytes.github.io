@@ -108,8 +108,14 @@
 :root {
     --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
     --margen: 1.5rem; /* margen a cada costado */
+    --aire-menu: 2rem; /* entre el menú y el contenido; más en escritorio */
     --aire-pie: 3rem; /* entre el contenido y el pie, igual en todas las páginas */
     --lectura: 48rem; /* tarjetas de texto largo: unas 70 letras por renglón */
+}
+@media (width >= 48rem) {
+    :root {
+        --aire-menu: 3rem;
+    }
 }
 .columna {
     width: 100%;
@@ -120,10 +126,10 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 0 var(--margen) var(--aire-pie);
+    padding: var(--aire-menu) var(--margen) var(--aire-pie);
 }
 .contenido:has(> .a-sangre) {
-    padding-bottom: 0; /* ahí el aire va adentro, sobre el fondo de la página */
+    padding-block: 0; /* ahí el aire va adentro, sobre el fondo de la página */
 }
 .lectura {
     width: 100%;
@@ -134,7 +140,7 @@
 .a-sangre {
     margin-inline: calc(50% - 50vw);
     padding-inline: calc(50vw - 50%);
-    padding-bottom: var(--aire-pie);
+    padding-block: var(--aire-menu) var(--aire-pie);
 }
 
 /* Letra de las tarjetas de Libros y de Panorámica: la misma en las dos */
@@ -179,7 +185,7 @@ html {
     position: absolute;
     inset: 0 calc(50% - 50vw);
     z-index: -1;
-    background: color-mix(in srgb, var(--color-barra) 85%, transparent);
+    background: color-mix(in srgb, var(--color-barra) 50%, transparent);
     backdrop-filter: blur(10px);
 }
 .barra:has([aria-expanded="true"])::before {
