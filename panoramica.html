@@ -16,13 +16,13 @@ title: Panorámica
   }
   .fondo-cuadro {
     background-color: #1690b5;
-    background-image: url('/assets/img/fondo-pano-ancho.webp');
-    background-image: image-set(url('/assets/img/fondo-pano-ancho.avif') type('image/avif'), url('/assets/img/fondo-pano-ancho.webp') type('image/webp'));
+    background-image: url('/assets/img/fondo-pano-ancho-hd.webp');
+    background-image: image-set(url('/assets/img/fondo-pano-ancho-hd.avif') type('image/avif'), url('/assets/img/fondo-pano-ancho-hd.webp') type('image/webp'));
   }
   @media (max-aspect-ratio: 3/4) {
     .fondo-cuadro {
-      background-image: url('/assets/img/fondo-pano-alto.webp');
-      background-image: image-set(url('/assets/img/fondo-pano-alto.avif') type('image/avif'), url('/assets/img/fondo-pano-alto.webp') type('image/webp'));
+      background-image: url('/assets/img/fondo-pano-alto-hd.webp');
+      background-image: image-set(url('/assets/img/fondo-pano-alto-hd.avif') type('image/avif'), url('/assets/img/fondo-pano-alto-hd.webp') type('image/webp'));
     }
   }
   .frase-panoramica {
@@ -36,6 +36,7 @@ title: Panorámica
 
   /* Columnas de tarjetas: el cuadro entero arriba y el texto abajo */
   .cuentos {
+    margin-bottom: -1.5rem; /* descuenta el margen de la última tarjeta */
     columns: 1;
     column-gap: 1.5rem;
   }
@@ -100,6 +101,7 @@ title: Panorámica
   }
   @media (width >= 40rem) {
     .cuentos {
+      margin-bottom: 0; /* en columnas, el navegador ya descuenta ese margen */
       columns: 2;
     }
   }

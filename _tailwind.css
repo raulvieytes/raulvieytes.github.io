@@ -101,13 +101,14 @@
     --color-crema: #f9f8e0; /* frases sobre un cuadro */
     --color-papel: #fbf6df; /* fondo de Kelper, Belgrano y Lafinur */
     --color-arena: #eae3c9; /* fondo de los cuentos y Acerca de mí */
-    --color-barra: #efe8d0; /* menú al bajar */
+    --color-barra: #efe8d0; /* menú */
 }
 
 /* Anchos del sitio: uno para todo (menú, contenido y pie) y uno para leer. Ver AGENTS.md */
 :root {
     --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
     --margen: 1.5rem; /* margen a cada costado */
+    --aire-pie: 3rem; /* entre el contenido y el pie, igual en todas las páginas */
     --lectura: 48rem; /* tarjetas de texto largo: unas 70 letras por renglón */
 }
 .columna {
@@ -119,7 +120,10 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding-inline: var(--margen);
+    padding: 0 var(--margen) var(--aire-pie);
+}
+.contenido:has(> .a-sangre) {
+    padding-bottom: 0; /* ahí el aire va adentro, sobre el fondo de la página */
 }
 .lectura {
     width: 100%;
@@ -130,6 +134,7 @@
 .a-sangre {
     margin-inline: calc(50% - 50vw);
     padding-inline: calc(50vw - 50%);
+    padding-bottom: var(--aire-pie);
 }
 
 /* Letra de las tarjetas de Libros y de Panorámica: la misma en las dos */
@@ -141,6 +146,9 @@
     letter-spacing: -0.025em;
     text-wrap: balance;
 }
+.ficha-titulo + .ficha-texto {
+    margin-top: -0.5rem; /* la reseña, más cerca del título que del enlace */
+}
 .ficha-texto {
     line-height: 1.625;
     text-align: justify;
@@ -151,7 +159,7 @@
     font-weight: 700;
 }
 
-/* Barra de navegación: fija arriba, transparente al principio y color arena al bajar */
+/* Barra de navegación: fija arriba, siempre con su fondo */
 html {
     overflow-x: clip; /* el fondo de la barra mide 100vw, que incluye la barra de desplazamiento */
 }
@@ -173,14 +181,8 @@ html {
     z-index: -1;
     background: color-mix(in srgb, var(--color-barra) 85%, transparent);
     backdrop-filter: blur(10px);
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-.barra.con-fondo::before {
-    opacity: 1;
 }
 .barra:has([aria-expanded="true"])::before {
-    opacity: 1;
     background: color-mix(in srgb, var(--color-barra) 95%, transparent);
 }
 .barra img {

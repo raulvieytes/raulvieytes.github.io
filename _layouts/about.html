@@ -15,6 +15,9 @@ layout: default
     line-height: 1.7;
     text-indent: 2.5em;
   }
+  .acerca-texto > :last-child {
+    margin-bottom: 0;
+  }
   .acerca a {
     color: #1d4ed8;
     font-weight: 500;
@@ -26,12 +29,11 @@ layout: default
     margin-block: 1.5em;
     line-height: 1.8;
   }
-  /* Íconos de Simple Icons (CC0) */
-  .datos-contacto svg {
+  .datos-contacto svg { /* el de Instagram es de Simple Icons (CC0); el sobre, propio */
     display: inline-block;
     width: 1.25rem;
     height: 1.25rem;
-    margin-right: 0.35rem;
+    margin-right: 0.75rem;
     vertical-align: -0.25rem;
     fill: var(--color-violeta);
   }
@@ -56,11 +58,11 @@ layout: default
   /* Desde tablet: foto y tarjeta quietas, del mismo alto en escritorio; el texto pasa adentro de la tarjeta */
   @media (width >= 48rem) {
     .acerca {
-      --alto: clamp(24rem, 100dvh - 12.5rem, 41.6875rem); /* el tope es el alto de la foto entera */
+      --alto: clamp(24rem, 100dvh - 14rem, 41.6875rem); /* el tope es el alto de la foto entera */
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
       gap: 2rem;
-      padding-block: 1.5rem;
+      padding-top: 1.5rem;
     }
     .acerca-foto {
       width: 100%;
@@ -74,13 +76,14 @@ layout: default
       scrollbar-color: var(--color-violeta) transparent;
       scrollbar-width: thin;
     }
-    /* El texto se desvanece abajo mientras quede por leer; al final, esta franja es el margen de la tarjeta */
+    /* El texto se desvanece abajo mientras quede por leer; al final, esta franja es el margen de la tarjeta,
+       igual al de arriba */
     .acerca-texto::after {
       content: "";
       display: block;
       position: sticky;
       bottom: 0;
-      height: 4.5rem;
+      height: 2rem;
       background: linear-gradient(rgb(255 255 255 / 0), white 85%);
       pointer-events: none;
     }
@@ -95,6 +98,9 @@ layout: default
     }
     .acerca-texto {
       padding: 2.5rem 2.5rem 0;
+    }
+    .acerca-texto::after {
+      height: 2.5rem;
     }
   }
 </style>

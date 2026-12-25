@@ -81,16 +81,16 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
 in `_includes/navigation.html`, so keep both equal. `linktree.html` has its own labels.
 
 ### Change the backgrounds of `/`, `/libros` and `/panoramica/`
-Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho` (2880 px wide) and `alto`
-(1560 px wide, the middle 60% of the width, for screens of 3:4 or narrower), in AVIF with a WebP fallback. They are not plain crops:
-the painted part (rows 0 to 2480) was cleaned with Real-ESRGAN, and 600 rows of texture taken from the painting's own top strip were
+Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho-hd` (3840 px wide) and `alto-hd`
+(1860 px wide, the middle 60% of the width, for screens of 3:4 or narrower), in AVIF with a WebP fallback. They are not plain crops:
+the painted part (rows 0 to 2480) was cleaned with Real-ESRGAN (halved first, then x4, which removes the blur of the original), and 600 rows of texture taken from the painting's own top strip were
 added above, so that the painted symbols fall **below** the phrase instead of behind it. The original `cuadro-*` files are untouched.
 
-- `.fondo-cuadro` in `_tailwind.css` places the image; its numbers (892, 1076, 3079 x 3080) are the position of the symbols in it.
+- `.fondo-cuadro` in `_tailwind.css` places the image; its numbers (892, 1076, 3079 x 3080, at the scale of the original painting) are the position of the symbols in it.
 - Each page sets `--simbolos`, the height where the symbols start. If a phrase, its size or the navbar changes, adjust it.
 - `.bajo-simbolos` leaves the gap for the symbols above the first card.
-- For a new image: AVIF with 4:4:4 colour, quality around 60 (WebP and ordinary JPEG smear the purple lettering), under about
-  750 KB, new file names, old files deleted, and `background-color` set to its main colour. `sips` cannot make AVIF 4:4:4; use
+- For a new image: AVIF with 4:4:4 colour, quality 50 to 60 (WebP and ordinary JPEG smear the purple lettering), under about
+  1 MB, new file names, old files deleted, and `background-color` set to its main colour. `sips` cannot make AVIF 4:4:4; use
   `sharp` or `avifenc`. Then look at the header, the menu and the phrases, which sit directly on the painting.
 
 ### Colours
@@ -107,7 +107,7 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
 | `crema` | `#f9f8e0` | phrases on a painting | `tinta`, `violeta` |
 | `papel` | `#fbf6df` | page of Kelper, Belgrano, Lafinur | `tinta`, `violeta` |
 | `arena` | `#eae3c9` | page of the stories and Acerca de mí | `tinta`, `violeta` |
-| `barra` | `#efe8d0` | navbar after scrolling, open phone menu | `tinta`, `violeta` |
+| `barra` | `#efe8d0` | navbar, phone menu | `tinta`, `violeta` |
 
 - Reuse one of these before adding a colour. Never put `amarillo` or `crema` on a light background, nor grey text on a painting.
 - **The author chose the colours of the content; do not "improve" them**, even where contrast is low: the white and yellow
@@ -118,6 +118,7 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
 Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content, footer) and `--lectura` (48rem: cards with long text, class
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
+The gap between content and footer is `--aire-pie` (3rem) everywhere: pages add no bottom padding or `min-h-screen`.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
@@ -127,9 +128,8 @@ that on 2026-12-25 and are in the git history. Panorámica cards have no
 border; on hover they take the violet of Libros.
 
 ### Navbar
-Sticky, on every page except `/linktree`. Transparent at the top; `header.html` adds `.con-fondo` after 8 px of scroll and
-`barra` fades in. Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
-`header` or `nav` a background in a page's `<style>`: it breaks the transparency. The small `translateY` values centre
+Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
+`header` or `nav` a background in a page's `<style>`: it covers that one. The small `translateY` values centre
 the letters, which these fonts draw off-centre.
 
 ### Change the contact email
