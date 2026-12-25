@@ -73,7 +73,7 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
 2. Copy `anotaciones.html` to `<slug>.html`. Change `permalink: /<slug>/`, `title`, the `secciones` list
    (`titulo` + `pdf`), the PDF folder in the link, the `<h1>` and the text.
 3. In `index.html` **and** `libros.html`, copy the Lafinur block, from its `<!-- Fila limpia del libro` comment to
-   the next one (keep that comment: the check uses it). Change title, blurb, `href`, `src` and `alt`, and drop `larga` if the blurb is short. Same position
+   the next one (keep that comment: the check uses it). Change title, blurb, `href`, `src` and `alt`. Same position
    in both; if you were not told where, put it before Antágono, the first of the two unfinished books.
 
 ### Rename a menu item
@@ -124,8 +124,9 @@ padding to its outer block. For a background from edge to edge, put `a-sangre` o
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
-both pages stay alike. Covers are all shown at 2:3. A blurb over about 480 characters needs `larga` next to `libro`: it goes in
-two columns, so the card stays as tall as the cover. Panorámica cards have no border; on hover they take the violet of Libros.
+both pages stay alike. Covers are all shown at 2:3. On desktop card and cover have the same height; the
+longest blurb (Historias, 920 characters) sets the cover's 16rem, so a longer one would stick out. Panorámica cards have no
+border; on hover they take the violet of Libros. Their yellow link keeps a violet label, because yellow on `papel` is unreadable.
 
 ### Navbar
 Sticky, on every page except `/linktree`. Transparent at the top; `header.html` adds `.con-fondo` after 8 px of scroll and
@@ -136,7 +137,7 @@ the letters, which these fonts draw off-centre.
 ### Other backgrounds
 `/panoramica/` has its painting in `.fondo-panoramica` in `panoramica.html`: the painted part of `cuadro-9.jpg` (rows 0 to
 2480; below them the file is plain light blue), in two crops, each as AVIF with a WebP fallback. A `papel` veil in CSS
-(`::after`) lightens it; the image files keep their full colour. The phrase sits on `violeta` because `crema` is unreadable on it.
+(`::after`) lightens it; the image files keep their full colour. The phrase needs its dark `text-shadow`: plain `crema` is unreadable there.
 
 ### Change the contact email
 `about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.

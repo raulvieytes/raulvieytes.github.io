@@ -26,41 +26,69 @@ layout: default
     margin-block: 1.5em;
     line-height: 1.8;
   }
-  /* Celular: la foto va de borde a borde, arriba del texto */
-  .acerca-foto {
-    width: 100vw;
-    max-width: none;
-    margin: 0 calc(50% - 50vw) 2rem;
+  .acerca-texto {
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.08);
   }
-  /* Desde tablet: la foto acompaña mientras el texto pasa al costado */
-  @media (width >= 48rem) {
+  /* Celular: la foto y la tarjeta van de borde a borde, y el texto pasa con la página */
+  @media (width < 48rem) {
     .acerca {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 2rem;
-      padding-top: 1.5rem;
+      margin-inline: calc(-1 * var(--margen));
     }
     .acerca-foto {
-      position: sticky;
-      top: 6.5rem;
-      width: min(100%, (100dvh - 8.5rem) * 0.75); /* entra entera en pantallas bajas */
-      margin: 0;
+      width: 100%;
     }
     .acerca-texto {
-      margin-top: -0.45rem;
+      padding: 2rem var(--margen);
+      border-radius: 0;
+    }
+  }
+  /* Desde tablet: foto y tarjeta quietas, del mismo alto en escritorio; el texto pasa adentro de la tarjeta */
+  @media (width >= 48rem) {
+    .acerca {
+      --alto: clamp(24rem, 100dvh - 12.5rem, 41.6875rem); /* el tope es el alto de la foto entera */
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+      gap: 2rem;
+      padding-block: 1.5rem;
+    }
+    .acerca-foto {
+      width: 100%;
+      margin: 0;
+      border-radius: 4px;
+    }
+    .acerca-texto {
+      height: var(--alto);
+      padding: 2rem;
+      overflow-y: auto;
+      scrollbar-color: var(--color-violeta) transparent;
+      scrollbar-width: thin;
+      /* Sombra abajo mientras quede texto por leer: la tapa blanca se mueve con el texto */
+      background:
+        linear-gradient(transparent, white 70%) bottom / 100% 5rem no-repeat local,
+        linear-gradient(transparent, rgb(36 26 43 / 0.16)) bottom / 100% 1.75rem no-repeat scroll,
+        white;
+    }
+    .acerca-texto:focus-visible {
+      outline: 3px solid var(--color-violeta);
+      outline-offset: 3px;
     }
   }
   @media (width >= 64rem) {
     .acerca {
-      grid-template-columns: 31.25rem 1fr;
-      gap: 3.5rem;
+      grid-template-columns: min(31.25rem, var(--alto) * 0.75) minmax(0, 1fr);
+    }
+    .acerca-texto {
+      padding: 2.5rem;
     }
   }
 </style>
 
 <div class="acerca">
   <img class="acerca-foto" src="/assets/img/foto-raul.jpeg" width="1104" height="1472" alt="Raúl Vieytes" />
-  <div class="acerca-texto">
+  <!-- tabindex: para bajar el texto también con el teclado -->
+  <div class="acerca-texto" tabindex="0" role="region" aria-label="Acerca de mí">
     {{ content }}
   </div>
 </div>
