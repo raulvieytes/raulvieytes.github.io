@@ -1,0 +1,123 @@
+# AGENTS.md
+
+Personal site of the writer Raúl Vieytes, in Spanish. Jekyll 3.10 (`github-pages` gem) + Tailwind v4
+(`jekyll-tailwindcss`, no Node). Every push to `main` deploys to https://raulvieytes.github.io/ through
+`.github/workflows/jekyll.yml`. There is no staging: check before pushing.
+
+## Commands
+
+```bash
+bundle install                          # Ruby 3.4, as in CI
+bundle exec jekyll serve --livereload   # http://localhost:4000; restart after editing _config.yml
+bundle exec ruby script/check.rb        # strict build in a temp dir + checks; run after every change
+```
+
+- `script/check.rb` must end with `0 error(s)`. It finds broken links, images and anchors (also wrong case),
+  stories that are skipped or lack a title or image, and differences between the two book lists and menus.
+  Its `WARN` lines are known problems. If the build fails, the reason is above the `from …` lines.
+- `jekyll build` without `--strict_front_matter` hides YAML errors: exit code 0, and the story is published
+  with no title and today's date. CI builds without it, so only the check protects you.
+- **macOS:** `bundle install` adds `arm64-darwin` lines to `Gemfile.lock`; leave them out of an unrelated commit.
+  If it stops with "Your bundle only supports platforms…", run `bundle lock --add-platform arm64-darwin`.
+
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| Book list: blurbs, covers, order, links | `index.html` (`/`) **and** `libros.html` (`/libros`) |
+| One book's page and its chapter list | `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
+| Chapter PDFs | `assets/pdf/<book>/` |
+| Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
+| About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
+| Fonts | `_tailwind.css` defines them; pages use them as classes (`font-special-elite`, `font-literata`) |
+| Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` |
+
+**`index.html` and `libros.html` are complete hand-written HTML pages.** They have no front matter, so
+layouts, includes, `_data/` and Liquid do not reach them: header, menu and footer are copied inside.
+They repeat the same books in the same order. `index.html` is the current one; `libros.html` has older text
+for 7 of 9 books and one older cover. Put every change in both. Do not copy text from `libros.html` to `index.html`.
+
+**`_data/books.yaml` is not used by any page**: editing it changes nothing on the site.
+Everything else goes through `_layouts/root.html` → `default.html` → `post.html` or `about.html`.
+
+## Recipes
+
+### Change a blurb or replace a cover
+1. `grep -n "Book title" index.html libros.html` and edit the block in both files. The old text may differ
+   between them. The book's own page has a separate, longer text: leave it unless asked.
+2. Never overwrite a `cuadro…` image: they are paintings shared by stories, covers and backgrounds. Add a new
+   file and change the references. To see who uses one: `grep -rn --exclude-dir=.git --exclude-dir=_site "name.jpg" .`
+3. Use `/assets/img/…` paths. Some `<img>` still point to `raw.githubusercontent.com/…/main/…`; those show the
+   version already on `main`, so a local change is invisible in them.
+
+### Add a story
+1. Create `_posts/YYYY-MM-DD-slug.md`, lower case, no accents, not a future date:
+   ```yaml
+   ---
+   title: "Título del cuento"
+   layout: post
+   author: Raúl Vieytes
+   image: /assets/img/nombre.jpg
+   ---
+   ```
+2. Quote the title (a `:` breaks YAML otherwise). `image` is required. The first paragraph is the grid card's text.
+   Nothing else to edit: the story appears in the grid, newest first, at `/YYYY/MM/DD/slug.html`.
+3. Dialogue: `-Hola` is a paragraph, `- Hola` turns into a bullet list. Separate paragraphs with a blank line.
+4. Renaming the file of a published story breaks its links. Same-date stories sort by file name.
+
+### Add a book
+1. PDFs in `assets/pdf/<slug>/`, cover (portrait) in `assets/img/`.
+2. Copy `anotaciones.html` to `<slug>.html`. Change `permalink: /<slug>/`, `title`, the `secciones` list
+   (`titulo` + `pdf`), the PDF folder in the link, the `<h1>` and the text.
+3. In `index.html` **and** `libros.html`, copy the Lafinur block, from its `<!-- Fila limpia del libro` comment to
+   the next one (keep that comment: the check uses it). Change title, blurb, `href`, `src` and `alt`. Same position
+   in both; if you were not told where, put it before Antágono, the first of the two unfinished books.
+
+### Rename a menu item
+`_data/navigation.yaml`, the desktop and mobile menus inside both `index.html` and `libros.html` (four places), and
+the `title:` of the page itself. If the URL changes, also the `a[href="/panoramica/"]` rules in `panoramica.html`.
+`linktree.html` has its own labels.
+
+### Change the background of `/` and `/libros`
+It is the `body::before` rule in the `<style>` of **both** files, with two crops of one painting: `fondo-escritorio.webp`
+(2880x2320) and `fondo-celular.webp` (1860x2480, for screens of 3:4 or narrower). `sips` cannot write WebP; JPEG is fine:
+```bash
+sips -g pixelWidth -g pixelHeight assets/img/cuadro-7.jpg     # 3024x3024: pick the largest crop of each shape
+sips -c 2436 3024 --cropOffset 0 0 assets/img/cuadro-7.jpg --out /tmp/a.jpg    # -c height width
+sips -z 2320 2880 -s formatOptions 35 /tmp/a.jpg --out assets/img/fondo-escritorio-2.jpg
+sips -c 3024 2268 assets/img/cuadro-7.jpg --out /tmp/b.jpg
+sips -z 2480 1860 -s formatOptions 35 /tmp/b.jpg --out assets/img/fondo-celular-2.jpg
+```
+Keep each under about 750 KB, use new file names, delete the old files, and set the fallback colour `#7fa3c6` to the
+painting's main colour. Then look at the header, the menu and the phrases, which sit directly on the painting: a light
+or busy one makes them unreadable. Keep the fixed `::before`: `background-attachment: fixed` fails on iPhone.
+The backgrounds of `/panoramica/` and other pages are separate; see below.
+
+### Change other colours or backgrounds
+No shared variables: inline `<style>` blocks, mostly `!important`. Find a value with `grep -rn --include='*.html' "eae3c9" .`
+`/panoramica/` has its painting in a `<div style="position: fixed…">` in `panoramica.html`.
+
+### Change the contact email
+`about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.
+
+## Traps
+- **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. `/libros/` works locally and is a
+  404 live: link to `/libros`. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
+- Any new file in the root is published unless it starts with `_` or `.`, or is in `exclude:` in `_config.yml`. That list
+  replaces Jekyll's defaults, so keep `Gemfile`, `Gemfile.lock`, `node_modules` and `vendor` in it.
+- Git keeps every version of an image or PDF for ever. Shrink images over 1600 px first (macOS):
+  `sips -Z 1600 -s formatOptions 75 in.jpg --out assets/img/nombre.jpg`. No spaces or capitals in new names.
+
+## Text
+- Everything a visitor reads is in rioplatense Spanish (voseo: "podés", "tenés").
+- Stories, blurbs, the about page and the one-line phrases belong to the author. Irony, invented authors, odd words and
+  inconsistent facts are deliberate. Never correct, complete, translate or restyle them: paste what you are given, report
+  a suspected typo instead of fixing it, and ask for a missing blurb instead of writing one.
+
+## Before you push
+Run the check, then look at each page you touched in a browser at phone and desktop width, and at both `/` and `/libros`.
+Merge pull requests into `main` with a squash merge.
+
+## Assets
+Use only free material: the author's own work, or fonts, images and code under a free licence. Nothing paid, and nothing
+of unknown origin.
