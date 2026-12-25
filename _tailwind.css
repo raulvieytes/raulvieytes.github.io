@@ -180,17 +180,13 @@ html {
     color: var(--color-tinta);
     white-space: nowrap;
 }
-/* El pie lleva el mismo fondo que la barra */
 .pie {
-    position: relative;
-    z-index: 0;
     padding-block: 1.9rem; /* en escritorio queda del mismo alto que la barra */
 }
 .pie p {
     transform: translateY(2.25px); /* centra las letras: Special Elite deja más aire abajo */
 }
-.barra::before,
-.pie::before {
+.barra::before {
     content: "";
     position: absolute;
     inset: 0 calc(50% - 50vw);
