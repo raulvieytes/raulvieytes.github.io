@@ -127,7 +127,7 @@ both pages stay alike. Covers are all shown at 2:3. On desktop card and cover ha
 as long as the blurb stays under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias were shortened for
 that on 2026-12-25 and are in the git history. Panorámica cards have no
 border; on hover they take the violet of Libros.
-On phones (below 40rem) Libros uses the Panorámica card: one cream piece, cover on top, the whole card tappable. The two are
+On phones (below 40rem) Libros uses the layout of the Panorámica card (one piece, cover on top, the whole card tappable) but keeps its own violet. The two are
 styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
 
 ### Navbar

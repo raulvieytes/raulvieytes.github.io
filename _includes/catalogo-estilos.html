@@ -21,7 +21,7 @@
     }
   }
 
-  /* Cada libro. En el celular, una sola tarjeta como las de Panorámica: la tapa arriba y el texto abajo */
+  /* Cada libro. En el celular, una sola tarjeta violeta, armada como las de Panorámica: la tapa arriba y el texto abajo */
   .libros {
     padding-top: 1rem;
   }
@@ -37,6 +37,11 @@
     flex-direction: column;
     gap: 0.75rem;
     padding: 1.5rem;
+    background: var(--color-violeta);
+    color: white;
+  }
+  .libro-texto .ficha-enlace {
+    color: var(--color-amarillo);
   }
   .libro-tapa {
     order: -1;
@@ -54,15 +59,11 @@
       position: relative;
       overflow: hidden;
       border-radius: 4px;
-      background: var(--color-papel);
+      background: var(--color-violeta);
       box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
     }
     .libro .ficha-titulo {
-      color: var(--color-violeta);
       font-size: 1.5rem;
-    }
-    .libro .ficha-enlace {
-      color: var(--color-ocre);
     }
     .libro .ficha-enlace:not([href='#'])::after { /* se puede tocar toda la tarjeta */
       content: '';
@@ -83,14 +84,9 @@
       flex: 1;
       padding: 2rem 1.75rem;
       border-radius: 4px;
-      background: var(--color-violeta);
-      color: white;
     }
     .libro-texto > :last-child {
       margin-top: auto; /* el enlace, siempre al pie de la tarjeta */
-    }
-    .libro-texto .ficha-enlace {
-      color: var(--color-amarillo);
     }
     .libro-tapa {
       flex: none;
