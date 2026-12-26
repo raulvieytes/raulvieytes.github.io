@@ -1,0 +1,30 @@
+{% comment %}
+  Cuadro de fondo de / y /panoramica/, según `cuadro` y `cuadro_color` del encabezado de la página. Tamaño y posición: .fondo-cuadro (_tailwind.css).
+  Tres recortes: celular, vertical y ancho. Las condiciones media de los preload y las de los estilos tienen que ser iguales: si no, se bajan dos archivos.
+{% endcomment %}{% assign f = '/assets/img/fondo-' | append: page.cuadro %}{% assign previa = site.data.fondos[page.cuadro] %}
+{% capture movil %}(max-width: 480px) and (orientation: portrait){% endcapture %}
+{% capture alto %}(min-width: 480.02px) and (max-aspect-ratio: 3/4){% endcapture %}
+{% capture ancho %}(min-width: 480.02px) and (min-aspect-ratio: 3001/4000){% endcapture %}
+<link rel="preload" as="image" type="image/avif" href="{{ f }}-movil.avif" media="{{ movil }}" />
+<link rel="preload" as="image" type="image/avif" href="{{ f }}-alto-hd.avif" media="{{ alto }}" />
+<link rel="preload" as="image" type="image/avif" href="{{ f }}-ancho-hd.avif" media="{{ ancho }}" />
+<style>
+  :root { --previa: url('{{ previa }}'); }
+  .fondo-cuadro {
+    background-color: {{ page.cuadro_color }};
+    background-image: url('{{ f }}-ancho-hd.webp');
+    background-image: image-set(url('{{ f }}-ancho-hd.avif') type('image/avif'), url('{{ f }}-ancho-hd.webp') type('image/webp')), var(--previa);
+  }
+  @media {{ alto }} {
+    .fondo-cuadro {
+      background-image: url('{{ f }}-alto-hd.webp');
+      background-image: image-set(url('{{ f }}-alto-hd.avif') type('image/avif'), url('{{ f }}-alto-hd.webp') type('image/webp')), var(--previa);
+    }
+  }
+  @media {{ movil }} {
+    .fondo-cuadro {
+      background-image: url('{{ f }}-movil.webp');
+      background-image: image-set(url('{{ f }}-movil.avif') type('image/avif'), url('{{ f }}-movil.webp') type('image/webp')), var(--previa);
+    }
+  }
+</style>

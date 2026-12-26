@@ -2,27 +2,18 @@
 layout: default
 permalink: /panoramica/
 title: Panorámica
+cuadro: pano
+cuadro_color: '#1690b5'
 ---
 
 <style>
-  /* Fondo: cuadro 9. Tamaño y posición, en .fondo-cuadro (_tailwind.css) */
+  /* Fondo: cuadro 9. Ver _includes/fondo-cuadro.html */
   :root {
     --simbolos: 11.75rem; /* donde termina la frase */
   }
   @media (width >= 48rem) {
     :root {
       --simbolos: 11.5rem;
-    }
-  }
-  .fondo-cuadro {
-    background-color: #1690b5;
-    background-image: url('/assets/img/fondo-pano-ancho-hd.webp');
-    background-image: image-set(url('/assets/img/fondo-pano-ancho-hd.avif') type('image/avif'), url('/assets/img/fondo-pano-ancho-hd.webp') type('image/webp'));
-  }
-  @media (max-aspect-ratio: 3/4) {
-    .fondo-cuadro {
-      background-image: url('/assets/img/fondo-pano-alto-hd.webp');
-      background-image: image-set(url('/assets/img/fondo-pano-alto-hd.avif') type('image/avif'), url('/assets/img/fondo-pano-alto-hd.webp') type('image/webp'));
     }
   }
   .frase-panoramica {
@@ -134,7 +125,7 @@ title: Panorámica
     <a href="{{ post.url }}" class="cuento">
       <div class="cuento-cuadro">
         {% if forloop.index > 4 %}{% assign lazy = true %}{% else %}{% assign lazy = false %}{% endif %}
-        {% include imagen.html src=post.image alt=post.title lazy=lazy sizes="(min-width: 72rem) 22rem, (min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 3rem)" %}
+        {% if forloop.first or lazy %}{% assign baja = false %}{% else %}{% assign baja = true %}{% endif %}{% include imagen.html baja=baja src=post.image alt=post.title lazy=lazy sizes="(min-width: 72rem) 22rem, (min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 3rem)" %}
       </div>
       <div class="cuento-texto">
         <h2 class="ficha-titulo">{{ post.title | escape }}</h2>

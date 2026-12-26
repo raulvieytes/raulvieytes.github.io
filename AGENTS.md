@@ -106,15 +106,23 @@ To **add** one: its line there and its icon in `linktree.html`. Then see whether
 
 ### Change the backgrounds of `/` and `/panoramica/`
 Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho-hd` (3840 px wide) and `alto-hd`
-(1860 px wide, the middle 60% of the width, for screens of 3:4 or narrower), in AVIF with a WebP fallback. They are not plain crops:
+(1860 px wide, the middle 60% of the width, for screens of 3:4 or narrower) and `movil` (the same, smaller, for phones), in AVIF with a WebP fallback. `_includes/fondo-cuadro.html` shows
+them, from `cuadro` and `cuadro_color` in the front matter of the page. They are not plain crops:
 the painting was enlarged and cleaned, and 600 rows of texture from its own top strip were added above, so that the painted symbols fall **below** the phrase instead of behind it. The original `cuadro-*` files are untouched.
 
 - `.fondo-cuadro` in `_tailwind.css` places the image; its numbers (892, 1076, 3079 x 3080, at the scale of the original painting) are the position of the symbols in it.
 - Each page sets `--simbolos`, the height where the symbols start. If a phrase, its size or the navbar changes, adjust it.
 - `.bajo-simbolos` leaves the gap for the symbols above the first card.
 - For a new image: AVIF with 4:4:4 colour, quality 50 to 60 (WebP and ordinary JPEG smear the purple lettering), under about
-  1 MB, new file names, old files deleted, and `background-color` set to its main colour. `sips` cannot make AVIF 4:4:4; use
+  1 MB, new file names, old files deleted, `cuadro_color` set to its main colour, and "Fast backgrounds" below. `sips` cannot make AVIF 4:4:4; use
   `sharp` or `avifenc`. Then look at the header, the menu and the phrases, which sit directly on the painting.
+
+### Fast backgrounds
+The big ones (`/`, `/panoramica/`, Mastoraba, Anotaciones) show at once a tiny copy written inside the page (`_data/fondos.yaml`), until the real one covers it. Phones get a lighter file (`-movil`, `fondo_movil` in a book), never narrower than their screen: the painting would grow.
+- After replacing one, run `node script/fondos.mjs <libros|pano|mastoraba|anotaciones>`: it remakes both (Mastoraba has no phone file). Without it, phones or the first instant show the old picture.
+- `root.html` preloads the background. The `media` of the preloads and of the styles must match, or two files are downloaded.
+- Do not give the background `fetchpriority="high"`: it delays the first cover. The covers after the first have `baja` instead (`imagen.html`).
+- A script in `root.html` asks for the background of a page when its link is pointed at with a mouse or the phone menu opens. It reads that page's preloads, so there is no list to keep.
 
 ### Colours
 Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-violeta`, `text-tinta`) or, inside a page's

@@ -295,7 +295,7 @@ html {
   z-index: -1;
   pointer-events: none;
   background-repeat: no-repeat;
-  background-size: calc(var(--cuadro) * var(--recorte)) auto;
+  background-size: calc(var(--cuadro) * var(--recorte)) auto, var(--cuadro) auto; /* el cuadro; debajo, su copia mínima, entera */
   background-position: center calc(var(--simbolos, 0px) - var(--cuadro) * 0.2897);
 }
 .bajo-simbolos {

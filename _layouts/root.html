@@ -18,6 +18,12 @@
             href="{{ '/assets/css/styles.css' | relative_url }}"
         />
 
+        <!-- Fondo de la página: se pide al empezar, no cuando los estilos lo nombran -->
+        {% if page.cuadro %}{% include fondo-cuadro.html %}{% endif -%}
+        {% if page.fondo_movil %}<link rel="preload" as="image" href="{{ page.fondo_movil }}" media="(max-width: 480px) and (orientation: portrait)" />
+        <link rel="preload" as="image" href="{{ page.fondo_imagen }}" media="(min-width: 480.02px), (orientation: landscape)" />
+        {% elsif page.fondo_imagen %}<link rel="preload" as="image" href="{{ page.fondo_imagen }}" />{% endif %}
+
         {% if page.collection == 'posts' or page.collection == 'capitulos' %}
         <!-- Páginas de lectura: cuentos y capítulos. ajustes.js va sin defer: pone la letra y el color elegidos antes de que se vea el texto -->
         <link rel="stylesheet" href="/assets/css/lector.css" />
@@ -33,6 +39,27 @@
         <script>
             for (const fin of ["load", "error"])
                 document.addEventListener(fin, (e) => e.target.classList?.contains("carga") && e.target.classList.add("cargada"), true);
+        </script>
+
+        <!-- Al abrir el menú, o al apuntar un enlace con el mouse, ya se pide el fondo de esa página -->
+        <script>
+            const pedidas = new Set([location.pathname]);
+            async function adelantar(a) {
+                if (!a || a.origin !== location.origin || /\.pdf$/.test(a.pathname) || pedidas.has(a.pathname) || navigator.connection?.saveData) return;
+                pedidas.add(a.pathname);
+                try {
+                    const pagina = new DOMParser().parseFromString(await (await fetch(a.href)).text(), "text/html");
+                    document.head.append(...pagina.querySelectorAll('link[rel="preload"][as="image"]'));
+                } catch {}
+            }
+            // Con el dedo no: al bajar por la página se tocan muchas tarjetas, y serían datos gastados
+            document.addEventListener("pointerover", (e) => {
+                const a = e.pointerType === "mouse" && e.target.closest("a[href]");
+                if (a) setTimeout(() => a.matches(":hover") && adelantar(a), a.closest(".barra") ? 0 : 80);
+            });
+            document.addEventListener("click", (e) => {
+                if (e.target.closest("[aria-controls='mobile-menu']")) document.querySelectorAll("#mobile-menu a").forEach(adelantar);
+            });
         </script>
 
         <!-- Anterior y siguiente con mouse: cambia la página sin recargar, así el botón que queda bajo el cursor sigue marcado -->
