@@ -96,6 +96,8 @@ Dir.mktmpdir do |out|
   by_pdf.each { |k, fs| errors << "#{fs.map(&:first).join(', ')}: same chapter twice (#{k.join('/')})" if fs.size > 1 }
   indexed = []
   Dir.glob("*.html").map { |f| [f, front.(f)] }.select { |_, b| b["carpeta"] }.each do |file, book|
+    next errors << "#{file}: has carpeta but no indice" unless book["indice"]
+
     book["indice"].flat_map { |part| part["capitulos"] }.each do |c|
       next warnings << "#{file}: \"#{c['titulo']}\" has no pdf" unless c["pdf"]
 
@@ -119,7 +121,7 @@ Dir.mktmpdir do |out|
 
   # Pictures without measures make the page jump while loading
   photos = YAML.safe_load(File.read("_data/imagenes.yaml"))
-  used = books.map { |b| b["tapa"] } + chapters.keys.flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("_posts/*.md").map { |f| File.read(f)[/^image: *["']?(.+?)["']?\s*$/, 1] }
+  used = books.map { |b| b["tapa"] } + chapters.keys.flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("{*.html,about.md,_layouts/*.html}").flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("_posts/*.md").map { |f| File.read(f)[/^image: *["']?(.+?)["']?\s*$/, 1] }
   used.compact.uniq.reject { |p| photos[p] }.each { |p| warnings << "#{p}: not in imagenes.yaml, run script/imagenes.mjs" }
 end
 

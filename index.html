@@ -51,7 +51,7 @@ layout: default
   {% for libro in site.data.books %}
   <div class="libro">
     <div class="libro-texto">
-      <h2 class="ficha-titulo">{{ libro.titulo }}</h2>
+      <h2 class="ficha-titulo">{{ libro.titulo | escape }}</h2>
       <div class="ficha-texto">{{ libro.resena }}</div>
       <div>
         {% if libro.url %}

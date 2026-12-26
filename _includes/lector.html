@@ -19,17 +19,17 @@
 <article class="lector">
   <header class="lector-portada">
     <div class="lector-titulo">
-      <p class="lector-de"><a href="{{ volver }}">{{ volver_titulo }}</a>{% if capitulo %} {% assign lugar = 0 %}{% assign total = 0 %}{% for p in obra.indice %}{% for c in p.capitulos %}{% assign total = total | plus: 1 %}{% if c.pdf == page.pdf %}{% assign lugar = total %}{% endif %}{% endfor %}{% endfor %}<span>{{ lugar }} de {{ total }}</span>{% endif %}</p>
-      <h1{% if largo != '' %} class="{{ largo }}"{% endif %}>{% if numero %}{{ numero }} {% endif %}{{ titulo }}</h1>
+      <p class="lector-de"><a href="{{ volver }}">{{ volver_titulo | escape }}</a>{% if capitulo %} {% assign lugar = 0 %}{% assign total = 0 %}{% for p in obra.indice %}{% for c in p.capitulos %}{% assign total = total | plus: 1 %}{% if c.pdf == page.pdf %}{% assign lugar = total %}{% endif %}{% endfor %}{% endfor %}<span>{{ lugar }} de {{ total }}</span>{% endif %}</p>
+      <h1{% if largo != '' %} class="{{ largo }}"{% endif %}>{% if numero %}{{ numero }} {% endif %}{{ titulo | escape }}</h1>
       <p class="lector-datos"><span>{{ minutos }} min</span>{% if capitulo %} <a href="/assets/pdf/{{ page.libro }}/{{ page.pdf }}">PDF</a>{% endif %}</p>
     </div>
     {% if capitulo %}
     <div class="lector-imagen">{% include imagen.html src=libro.tapa sizes="(min-width: 48rem) 45vw, 100vw" %}</div>
     <div class="lector-indice" id="indice" popover>
-      <a class="lector-indice-libro" href="{{ volver }}">{{ volver_titulo }}</a>
+      <a class="lector-indice-libro" href="{{ volver }}">{{ volver_titulo | escape }}</a>
       <ol>
         {% for p in obra.indice %}{% for c in p.capitulos %}{% assign suyo = textos | where: 'pdf', c.pdf | first %}
-        <li><a href="{% if suyo %}{{ suyo.url }}{% else %}/assets/pdf/{{ page.libro }}/{{ c.pdf }}{% endif %}"{% if c.pdf == page.pdf %} aria-current="page"{% endif %}>{% if c.numero %}<span>{{ c.numero }}</span>{% endif %}{{ c.titulo }}</a></li>
+        <li><a href="{% if suyo %}{{ suyo.url }}{% else %}/assets/pdf/{{ page.libro }}/{{ c.pdf }}{% endif %}"{% if c.pdf == page.pdf %} aria-current="page"{% endif %}>{% if c.numero %}<span>{{ c.numero }}</span>{% endif %}{{ c.titulo | escape }}</a></li>
         {% endfor %}{% endfor %}
       </ol>
     </div>
@@ -49,15 +49,16 @@
   {% assign final_largo = siguiente.titulo | default: anterior.titulo | default: final_titulo %}
   {% assign largo = '' %}{% if final_largo.size > 44 %}{% assign largo = 'muy-largo' %}{% elsif final_largo.size > 22 %}{% assign largo = 'largo' %}{% endif %}
   <a class="lector-sigue" href="{{ final_url }}"{% if cierre %} style="--banda: {{ cierre.banda | default: 'var(--color-violeta)' }}; --banda-texto: {{ cierre.banda_texto | default: 'white' }}"{% endif %}>
-    <span class="lector-sigue-letra"><small>{% if siguiente_url %}Siguiente{% else %}Anterior{% endif %}</small><b{% if largo != '' %} class="{{ largo }}"{% endif %}>{{ final_titulo }}</b></span>
+    <span class="lector-sigue-letra"><small>{% if siguiente_url %}Siguiente{% else %}Anterior{% endif %}</small><b{% if largo != '' %} class="{{ largo }}"{% endif %}>{{ final_titulo | escape }}</b></span>
     {% if cierre %}<span class="lector-imagen">{% include imagen.html src=cierre.image sizes="(min-width: 64rem) 45vw, 100vw" lazy=true %}</span>{% endif %}
   </a>
   {% endif %}
   {% if capitulo and siguiente_url == nil %}<p class="lector-volver"><a href="{{ volver }}"><span>Volver al índice del libro</span></a></p>{% endif %}
   <nav class="lector-nav" aria-label="{% if capitulo %}Otros capítulos{% else %}Otros cuentos{% endif %}">
-    {% if anterior_url %}<a href="{{ anterior_url }}" rel="prev"><span class="flecha">←</span> <span class="corto">Anterior</span><span class="nombre">{{ anterior_titulo }}</span></a>{% endif %}
+    {% if anterior_url %}<a href="{{ anterior_url }}" rel="prev"><span class="flecha">←</span> <span class="corto">Anterior</span><span class="nombre">{{ anterior_titulo | escape }}</span></a>{% endif %}
     <div class="lector-medio">{% if capitulo %}<button type="button" class="lector-indice-abrir" popovertarget="indice"><span>Índice</span></button>{% endif %}<button type="button" class="lector-ajustes-abrir" aria-label="Ajustes de lectura"><span>Aa</span></button></div>
-    {% if siguiente_url %}<a href="{{ siguiente_url }}" rel="next"><span class="corto">Siguiente</span><span class="nombre">{{ siguiente_titulo }}</span> <span class="flecha">→</span></a>{% endif %}
+    {% if siguiente_url %}<a href="{{ siguiente_url }}" rel="next"><span class="corto">Siguiente</span><span class="nombre">{{ siguiente_titulo | escape }}</span> <span class="flecha">→</span></a>{% endif %}
   </nav>
   {% include ajustes.html %}
+  <noscript><style>.lector .lector-ajustes-abrir { display: none; }</style></noscript>
 </article>

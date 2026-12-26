@@ -224,6 +224,9 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
 .volver {
     padding: 0.4em;
 }
+.nota-suelta:focus {
+    outline: none;
+}
 .nota-suelta {
     position: fixed;
     inset: auto 0 calc(env(safe-area-inset-bottom, 0px) - var(--cola));

@@ -507,3 +507,34 @@
     background: var(--tinta-lectura);
     color: var(--papel-lectura);
 }
+/* Pantalla baja (teléfono acostado, zoom grande): el panel usa casi todo el alto */
+@media (height<30rem) {
+    .lector-ajustes:popover-open {
+        max-height: calc(100dvh - var(--nav-alto) - 0.5rem);
+    }
+}
+/* Safari anterior a 17: sin índice ni ajustes; las notas quedan como enlaces */
+@supports not selector(:popover-open) {
+    .lector [popover],
+    .lector-indice-abrir,
+    .lector-ajustes-abrir {
+        display: none !important;
+    }
+}
+@media print {
+    :root[data-papel] {
+        --papel-lectura: white;
+        --tinta-lectura: black;
+        --enlace-lectura: black;
+    }
+    .barra,
+    .lector-nav,
+    .lector-sigue,
+    .lector-volver,
+    [popover] {
+        display: none !important;
+    }
+    .lector-portada {
+        color: black;
+    }
+}

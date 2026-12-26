@@ -46,6 +46,7 @@ const aplicar = () => {
 
 // Pone el panel y el botón de acuerdo con lo elegido
 const mostrar = () => {
+    if (!raiz.showPopover) return; // navegador viejo: ajustes.css esconde el botón
     $(".lector-ajustes-abrir")?.setAttribute("popovertarget", "ajustes");
     const p = $("#ajustes");
     $(".lector-ajustes-abrir")?.setAttribute("aria-expanded", !!p?.matches(":popover-open"));
@@ -68,7 +69,7 @@ const buscar = () => {
     const cuerpo = $(".lector-cuerpo");
     if (!cuerpo) return;
     const arriba = $(".barra")?.getBoundingClientRect().bottom ?? 0, c = cuerpo.getBoundingClientRect();
-    const abajo = Math.min(innerHeight, $("#ajustes:popover-open")?.getBoundingClientRect().top || innerHeight);
+    const abajo = Math.min(innerHeight, (raiz.showPopover && $("#ajustes:popover-open"))?.getBoundingClientRect().top || innerHeight);
     if (c.top > arriba + (abajo - arriba) / 2) return; // todavía está en el título: arriba no cambia nada
     const x = Math.min(c.left + c.width / 2, innerWidth - 2);
     let r;
