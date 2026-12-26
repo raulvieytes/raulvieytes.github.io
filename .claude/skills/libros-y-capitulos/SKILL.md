@@ -26,7 +26,7 @@ Look at the `indice:` of the book's page first, to see its last line, its parts 
 node script/libro.mjs agregar kelper "/path/to/file.pdf" --titulo 'El título'
 ```
 - `--despues-de capitulo-3.pdf` puts it after that chapter (needed if the book ends with an epilogue or a bibliography); `--parte 'Parte 2'` at the end of that part.
-- The number follows the previous chapter. `--numero '7.'` sets another one, `--numero no` none (introductions, epilogues, bibliographies). After inserting in the middle, renumber the following lines of `indice:` by hand; change nothing else in them.
+- The number follows the previous chapter; if that one has none, give `--numero '1.'` once for each PDF, with its number. `--numero '7.'` sets another one, `--numero no` none (introductions, epilogues, bibliographies). After inserting in the middle, renumber the following lines of `indice:` by hand; change nothing else in them.
 - Several at once: `a.pdf --titulo 'A' b.pdf --titulo 'B'`, in order.
 - "already in the book" / "already has a chapter": tell the person, and ask whether it is a new version (2b).
 
@@ -49,6 +49,9 @@ node script/libro.mjs agregar mi-libro /tmp/partes/01.pdf --titulo 'Uno' /tmp/pa
 - `mi-libro` is the address for ever: short, lower case, no accents.
 - Colours from the cover: `banda` and `acento` dark enough for white text on them, `fondo` pale.
 - With `--parte` the chapters of each part go in one command of their own.
+
+- By hand, in the new page: `autor` if the book is signed with another name, and the motif behind the cards (`fondo_imagen` and `mosaico`; see "Book pages" in the `diseno` skill).
+- Antágono and Pobreza de las naciones are already on the list as "Próximamente": give exactly that title, and their entry is completed. Then delete their `tapa-provisoria-*`.
 
 ## 3. Check
 The last lines must say `0 error(s)` and `OK`. Do what each `LOOK:` asks:
