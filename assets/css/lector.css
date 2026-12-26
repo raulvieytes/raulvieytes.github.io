@@ -568,7 +568,7 @@ body:has(.lector) {
 @media (width<48rem) {
     .lector-tapa img {
         height: 33svh;
-        object-position: 50% var(--foco, 22%);
+        --lugar: 50% var(--foco, 22%);
     }
 }
 /* El afiche del final: "Siguiente" y el título, un solo grupo, abajo */

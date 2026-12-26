@@ -1,40 +1,48 @@
-// Rehace lo que un fondo grande necesita para aparecer rápido: su versión para celulares (assets/img/fondo-*-movil.*; Mastoraba no lleva)
-// y su copia mínima, que va dentro de la página (_data/fondos.yaml). Después de cambiar uno de estos fondos:
-// node script/fondos.mjs <libros|pano|mastoraba|anotaciones>
-import { readFileSync, writeFileSync } from "node:fs";
+// Copias mínimas de los fondos, que van dentro de la página y se ven mientras llega el grande (_data/fondos.yaml).
+//   node script/fondos.mjs                              las de todos (también la corre script/revisar.mjs)
+//   node script/fondos.mjs <libros|pano|anotaciones>    además rehace su versión para celulares: después de cambiar ese fondo
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { herramientas } from "./comun.mjs";
 
 const IMG = "assets/img/fondo-";
-// movil: parte del ancho que queda, y alto. Más angosto que la pantalla no: en los celulares bajos el cuadro se agrandaría
-const FONDOS = {
-  libros: { grande: "libros-ancho-hd.avif", recortar: "libros-alto-hd.avif", movil: [1, 2695], avif: true, previa: [400, 40] },
-  pano: { grande: "pano-ancho-hd.avif", recortar: "pano-alto-hd.avif", movil: [1, 2695], avif: true, previa: [400, 40] },
-  mastoraba: { grande: "mastoraba.webp", previa: [200, 40] },
-  anotaciones: { grande: "anotaciones-recortes.webp", movil: [0.45, 1875], previa: [280, 30] },
+// parte: del ancho que queda, y alto. Más angosto que la pantalla no: en los celulares bajos el cuadro se agrandaría
+const MOVILES = {
+  libros: { de: "libros-alto-hd.avif", parte: 1, alto: 2695, avif: true },
+  pano: { de: "pano-alto-hd.avif", parte: 1, alto: 2695, avif: true },
+  anotaciones: { de: "anotaciones-recortes.webp", parte: 0.45, alto: 1875 },
 };
 const nombre = process.argv[2];
-const fondo = FONDOS[nombre];
-if (!fondo) {
-  console.error(`Usage: node script/fondos.mjs <${Object.keys(FONDOS).join("|")}>`);
-  process.exit(1);
-}
+if (nombre && !MOVILES[nombre]) throw Error(`no phone version of "${nombre}"; valid: ${Object.keys(MOVILES).join(", ")}`);
 
 herramientas();
 const { default: sharp } = await import("sharp");
 const color = { chromaSubsampling: "4:4:4" };
 
-if (fondo.movil) {
-  const original = sharp(`${IMG}${fondo.recortar ?? fondo.grande}`);
+if (nombre) {
+  const { de, parte, alto, avif } = MOVILES[nombre];
+  const original = sharp(IMG + de);
   const { width, height } = await original.metadata();
-  const [parte, alto] = fondo.movil;
   const ancho = Math.round(width * parte);
-  const recorte = original.extract({ left: Math.round((width - ancho) / 2), top: 0, width: ancho, height }).resize({ height: alto, withoutEnlargement: true });
-  await recorte.clone().webp({ quality: 78, effort: 6, smartSubsample: true }).toFile(`${IMG}${nombre}-movil.webp`);
-  if (fondo.avif) await recorte.clone().avif({ quality: 55, effort: 7, ...color }).toFile(`${IMG}${nombre}-movil.avif`);
+  const movil = original.extract({ left: Math.round((width - ancho) / 2), top: 0, width: ancho, height }).resize({ height: alto, withoutEnlargement: true });
+  await movil.clone().webp({ quality: 78, effort: 6, smartSubsample: true }).toFile(`${IMG}${nombre}-movil.webp`);
+  if (avif) await movil.clone().avif({ quality: 55, effort: 7, ...color }).toFile(`${IMG}${nombre}-movil.avif`);
 }
 
-const [anchoPrevia, quality] = fondo.previa;
-const previa = await sharp(`${IMG}${fondo.grande}`).resize(anchoPrevia).avif({ quality, effort: 9, ...color }).toBuffer();
-const datos = readFileSync("_data/fondos.yaml", "utf8");
-writeFileSync("_data/fondos.yaml", datos.replace(new RegExp(`^${nombre}: .*$`, "m"), () => `${nombre}: 'data:image/avif;base64,${previa.toString("base64")}'`));
-console.log(`${nombre}: ${fondo.movil ? "versión para celulares y " : ""}copia mínima (${previa.length} bytes)`);
+// Los que cubren la pantalla llevan más detalle que los que se repiten en chico (mosaico)
+const fondos = { libros: [`${IMG}libros-ancho-hd.avif`, 400], pano: [`${IMG}pano-ancho-hd.avif`, 400], linktree: [`${IMG}linktree.webp`, 150] };
+for (const f of readdirSync("_libros")) {
+  const pagina = readFileSync(`_libros/${f}`, "utf8");
+  const campo = (k) => pagina.match(new RegExp(`^${k}: *'?([^'\\n]+)`, "m"))?.[1].trim();
+  if (campo("fondo_imagen")) fondos[campo("carpeta")] = [`.${campo("fondo_imagen")}`, campo("mosaico") ? 120 : 240];
+}
+const lineas = await Promise.all(
+  Object.entries(fondos).map(async ([k, [archivo, ancho]]) => {
+    const previa = await sharp(archivo).resize(ancho).avif({ quality: 38, effort: 9, ...color }).toBuffer();
+    return `${k}: 'data:image/avif;base64,${previa.toString("base64")}'\n`;
+  }),
+);
+writeFileSync(
+  "_data/fondos.yaml",
+  "# Copia mínima de cada fondo, dentro de la página, que se ve mientras llega el grande. La escribe script/fondos.mjs: no editar a mano.\n# La usan _includes/fondo-cuadro.html, _layouts/libro.html (por la carpeta del libro) y linktree.html\n" + lineas.join(""),
+);
+console.log(`${lineas.length} fondos`);

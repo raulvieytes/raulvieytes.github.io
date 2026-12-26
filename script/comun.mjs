@@ -114,7 +114,10 @@ export const nodo = (...args) => correr(process.execPath, ...args).status === 0;
 
 // Pictures, letters of the chapters against their PDF (if a book is given) and the check of the site
 export function revisar(libro, ...pdfs) {
-  const pasos = [["pictures", nodo("script/imagenes.mjs")]];
+  const pasos = [
+    ["pictures", nodo("script/imagenes.mjs")],
+    ["backgrounds", nodo("script/fondos.mjs")],
+  ];
   if (libro) pasos.push(["letters against the PDF", nodo("script/lectura/verificar.mjs", libro, ...pdfs)]);
   const r = correr("bundle", "exec", "ruby", "script/check.rb");
   if (r.error) console.log("Ruby or Bundler is not installed: script/check.rb did not run (see Commands in AGENTS.md)");

@@ -74,6 +74,7 @@ cuadro_color: '#1690b5'
     }
     .ficha-enlace {
       color: var(--color-amarillo);
+      text-decoration: underline;
     }
     img {
       scale: 1.04;
@@ -122,6 +123,11 @@ cuadro_color: '#1690b5'
 <div class="cuentos bajo-simbolos">
   {% for post in site.posts %}
     {% assign resumen = post.excerpt | strip_html | normalize_whitespace | truncatewords: 30, '' %}
+    {% comment %} Termina siempre en "...", sin el punto o la coma que le quede al final {% endcomment %}
+    {% assign fin = resumen | slice: -1 %}
+    {% assign cola = resumen | slice: -3, 3 %}
+    {% if cola == '...' or fin == '…' %}{% assign puntos = '' %}{% else %}{% assign puntos = '...' %}{% endif %}
+    {% if puntos != '' and '.,:' contains fin %}{% assign largo = resumen.size | minus: 1 %}{% assign resumen = resumen | slice: 0, largo %}{% endif %}
     <a href="{{ post.url }}" class="cuento">
       <div class="cuento-cuadro">
         {% if forloop.index > 4 %}{% assign lazy = true %}{% else %}{% assign lazy = false %}{% endif %}
@@ -129,8 +135,8 @@ cuadro_color: '#1690b5'
       </div>
       <div class="cuento-texto">
         <h2 class="ficha-titulo">{{ post.title | escape }}</h2>
-        <div class="ficha-texto">{{ resumen }}</div>
-        <div class="ficha-enlace">Leer más...</div>
+        <div class="ficha-texto">{{ resumen }}{{ puntos }}</div>
+        <div class="ficha-enlace">Leer más</div>
       </div>
     </a>
   {% endfor %}
