@@ -3,7 +3,7 @@ layout: root
 ---
 <style>
   body {
-    background: #c43a33; /* el rojo del cuadro: se ve mientras carga y detrás de la barra del navegador */
+    background: #7f2621; /* el rojo del cuadro, oscurecido como el fondo: se ve mientras carga y detrás de la barra del navegador */
   }
   .fondo-linktree {
     position: fixed;
@@ -12,40 +12,50 @@ layout: root
     width: 100%;
     height: 100lvh;
     object-fit: cover;
-    filter: brightness(0.8);
+    filter: brightness(0.65);
   }
   .linktree {
+    /* todo entra sin bajar: el retrato y el aire acompañan el alto de la pantalla */
+    --alto-retrato: clamp(8.5rem, 34svh - 2.75rem, 15rem);
+    --alto-aire: clamp(1.5rem, 4svh, 2rem); /* del círculo a las letras y de las letras al primer enlace */
+    --retrato: var(--alto-retrato);
+    --aire: var(--alto-aire);
     --hueco: 1rem;
     display: flex;
     flex: 1;
     flex-direction: column;
     justify-content: center;
-    gap: 2rem;
+    gap: var(--aire);
     width: 100%;
     max-width: 27rem;
     margin-inline: auto;
     padding: 1.25rem 1.5rem;
     font-family: var(--font-special-elite);
   }
+  @supports (width: round(1px, 1px)) { /* píxeles enteros, y pares en el retrato: si no, las letras se corren 1 o 2px */
+    .linktree {
+      --retrato: round(var(--alto-retrato), 2px);
+      --aire: round(var(--alto-aire), 1px);
+    }
+  }
   .linktree-firma {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--hueco);
+    gap: var(--aire);
   }
   .linktree-retrato {
-    width: 11rem;
+    width: var(--retrato);
     height: auto;
-    border: 3px solid var(--color-tinta);
     border-radius: 50%;
   }
   .linktree h1 {
     color: white;
     font-family: var(--font-lacquer);
-    font-size: 2.7rem;
+    font-size: 2.625rem;
     font-weight: 400;
-    line-height: 2.75rem;
-    text-shadow: 0 1px 3px var(--color-tinta), 0 0 16px var(--color-tinta);
+    line-height: 1;
+    margin-block: -0.625rem -0.25rem; /* la caja llega justo de lo alto de las letras a su base, sin contar el acento ni la gota de la R */
   }
   .linktree ul {
     display: grid;
@@ -83,10 +93,6 @@ layout: root
   @media (height < 45rem) { /* pantallas bajas: entra todo sin bajar */
     .linktree {
       --hueco: 0.75rem;
-      gap: 1.25rem;
-    }
-    .linktree-retrato {
-      width: 8rem;
     }
     .linktree li a {
       height: 3rem;
@@ -94,6 +100,7 @@ layout: root
   }
   @media (height < 28rem) and (width >= 36rem) { /* celular acostado: retrato a la izquierda, enlaces a la derecha */
     .linktree {
+      --alto-retrato: clamp(7rem, 60svh - 3.5rem, 13rem);
       flex-direction: row;
       align-items: center;
       gap: 2.5rem;

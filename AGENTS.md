@@ -145,7 +145,10 @@ the letters with the seal, which these fonts draw off-centre: measure the ink ag
 ### Linktree
 Same links, names and order as the menu, from `_data/navigation.yaml`. The icon is chosen by address inside `linktree.html` (Lucide, ISC licence); an address it does not know
 gets an arrow. The page is opened mostly on phones, from Instagram: everything must fit without scrolling, also at 320x568, and stay light. Sizes are whole pixels and the labels have a
-`translateY` in em, so that the letters are centred with the icons: measure again if the font changes. The portrait (`avatar-raul.svg`) is our own drawing, made from the photo of Acerca de mí: few flat shapes, no RV seal on it.
+`translateY` in em, so that the letters are centred with the icons: measure again if the font changes. The portrait (`avatar-raul.svg`) is adapted
+from a free Unsplash illustration by Alvaro Montoro (https://unsplash.com/illustrations/a-cartoon-illustration-of-a-man-with-a-mustache-6LiLBPBYQpM, Unsplash License), redrawn to look like the photo of
+Acerca de mí: no RV seal, no border. The gap from the circle to the letters of the name equals the gap from the letters to the first link (`--aire`): the negative margins of the `h1` trim its box to
+the letters, so measure them again if the font or its size changes. The name has no shadow: the `brightness` of the background is what keeps it readable.
 `fondo-linktree.webp`, the background, is one of Raúl's paintings.
 
 ### Change the contact email
