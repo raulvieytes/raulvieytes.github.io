@@ -22,11 +22,10 @@ layout: default
     <section class="obra-ficha">
       <h1 class="obra-banda">{{ page.titulo | default: page.title }}</h1>
       {% if page.autor %}<p class="obra-autor">{{ page.autor }}</p>{% endif %}
-      {% if comentario.size > 500 and primero.titulo %}<a class="obra-salto" href="#indice">{{ primero.titulo | remove: ':' }}&nbsp;↓</a>{% endif %}
       {% if comentario != '' %}<div class="obra-comentario"{% if comentario.size > 500 %} tabindex="0" role="region" aria-label="Comentario"{% endif %}>{{ comentario }}</div>{% endif %}
     </section>
   </div>
-  <section class="obra-cuerpo" id="indice" aria-label="{{ primero.titulo | default: page.title }}">
+  <section class="obra-cuerpo" aria-label="{{ primero.titulo | default: page.title }}">
     {% for parte in page.indice %}
     {% if parte.titulo %}<h2 class="obra-banda">{{ parte.titulo }}</h2>{% endif %}
     <ul class="obra-lista">

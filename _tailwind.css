@@ -362,14 +362,6 @@ h1.obra-banda {
     padding: 1rem 1.25rem 0;
     font-style: italic;
 }
-.obra-salto {
-    display: inline-block;
-    padding: 1rem 1.25rem 0.4rem;
-    color: var(--acento);
-    font-family: var(--font-special-elite);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
 .obra-comentario {
     padding: 1rem 1.25rem 1.25rem;
     font-size: 1.0625rem;
@@ -519,9 +511,6 @@ h1.obra-banda {
     }
 }
 @media (width >= 40rem) {
-    .obra-salto {
-        display: none;
-    }
     .obra-banda,
     .obra-autor,
     .obra-comentario,
