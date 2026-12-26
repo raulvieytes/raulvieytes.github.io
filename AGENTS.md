@@ -35,6 +35,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
 | Navbar, phone menu (the site has no footer) | `_includes/header.html`, `navigation.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
+| `/linktree`, the page linked from Instagram | `linktree.html`; see "Linktree" |
 | Colours | `@theme static` in `_tailwind.css`; see "Colours" |
 | Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata` |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
@@ -85,7 +86,7 @@ same name, delete its copies first. Without it the page still works with the ori
 
 ### Rename a menu item
 `_data/navigation.yaml`, and the `title:` of the page itself. The current page is marked by comparing `page.url` with `url:`
-in `_includes/navigation.html`, so keep both equal. `linktree.html` has its own labels.
+in `_includes/navigation.html`, so keep both equal. `/linktree` takes its links from the same file.
 
 ### Change the backgrounds of `/` and `/panoramica/`
 Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho-hd` (3840 px wide) and `alto-hd`
@@ -141,8 +142,14 @@ Sticky, on every page except `/linktree`, always with its `barra` background (`.
 `header` or `nav` a background in a page's `<style>`: it covers that one. The small `translateY` values centre
 the letters, which these fonts draw off-centre.
 
+### Linktree
+Same links, names and order as the menu, from `_data/navigation.yaml`. The icon is chosen by address inside `linktree.html` (Lucide, ISC licence); an address it does not know
+gets an arrow. The page is opened mostly on phones, from Instagram: everything must fit without scrolling, also at 320x568, and stay light. Sizes are whole pixels and the labels have a
+`translateY` in em, so that the letters are centred with the icons: measure again if the font changes. The portrait (`avatar-raul.svg`) is our drawing, based on the photo of Acerca de mí.
+`fondo-linktree.webp` is the painting behind.
+
 ### Change the contact email
-`about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.
+`about.md` (twice on one line) and `email:` in `_config.yml` (still a placeholder, and no page uses it).
 
 ## Traps
 - **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
