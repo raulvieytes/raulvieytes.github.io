@@ -1,23 +1,39 @@
-/* Página no encontrada (404.html): un cuadro entero colgado en una pared lisa, con el texto al lado, como en un museo */
-body {
-  background-color: #c9c2cf; /* la pared: un lila gris del mismo cuadro */
-  color: var(--color-tinta);
+/* Página no encontrada (404.html): un rostro pintado que cubre toda la pantalla, con el texto al pie */
+body .fondo-cuadro { /* el cuadro entero y su copia mínima, en el mismo lugar: los ojos quedan arriba del título */
+  background-size: max(100vw, 86lvh) auto;
+  background-position: 40% 100%;
+}
+@media (min-aspect-ratio: 1/1) {
+  body .fondo-cuadro {
+    background-position: 50% 60%;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  body .fondo-cuadro {
+    background-position: 50% 54%;
+  }
+}
+.fondo-cuadro::after { /* oscurece el pie, para que se lea el texto */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgb(50 20 35 / 0.6) 62%, rgb(50 20 35 / 0.9));
 }
 .perdida {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.75rem;
-  margin-block: auto;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-top: auto;
+  color: var(--color-papel);
+  font-size: 1.125rem;
 }
-.perdida img { /* entero, y con el texto a la vista sin bajar */
-  width: auto;
-  height: clamp(11rem, min(47svh, 100svh - 21.5rem), 30rem);
-  box-shadow: 0 14px 28px rgb(36 26 43 / 0.35);
+.contenido {
+  padding-bottom: calc(2.5rem + var(--borde));
 }
-.perdida-texto {
-  display: grid;
-  gap: 0.75rem;
+.perdida > div {
+  max-width: 19rem;
 }
 .perdida h2,
 .perdida-enlaces {
@@ -25,13 +41,12 @@ body {
   font-weight: 700;
 }
 .perdida h2 {
-  font-size: clamp(2.25rem, 5.4vw, 4.6rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  font-size: clamp(2.75rem, min(9vw, 17svh), 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 .perdida-enlaces {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
 }
 .perdida-enlaces a {
   display: inline-block;
@@ -40,19 +55,9 @@ body {
   text-underline-offset: 0.25em;
 }
 .perdida-enlaces a:hover {
-  color: var(--color-violeta);
+  color: var(--color-amarillo);
 }
 .perdida-enlaces a:focus-visible {
   outline: 3px solid;
   outline-offset: 2px;
-}
-@media (width >= 40rem) {
-  .perdida {
-    flex-direction: row;
-    align-items: flex-end; /* el texto, al pie del cuadro */
-    gap: clamp(2rem, 4.5vw, 4rem);
-  }
-  .perdida img {
-    height: min(72svh, 100svh - 9.5rem, 56vw, 44rem);
-  }
 }

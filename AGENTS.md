@@ -41,7 +41,7 @@ The person who asks may not program: talk to them in plain words, in their langu
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
 | Phrases at the top of `/` and `/panoramica/` | `index.html`, `panoramica.html` |
 | Styles of one page | `assets/css/<name>.css`, chosen with `estilos:` in its front matter |
-| Backgrounds | `cuadro` (`/`, `/panoramica/`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
+| Backgrounds | `cuadro` (`/`, `/panoramica/`, `404.html`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, soft copy while loading, light copies | `_includes/imagen.html`; see "Pictures" |
 | Preview of shared links (WhatsApp, Facebook, X): picture, title, opening words | `_includes/compartir.html`, `script/compartir.mjs`; see "Shared links" |
@@ -75,6 +75,9 @@ The other pages go through `_layouts/root.html` → `default.html` → `post.htm
 3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`, and then do "Pictures" below.
 
 ### Pictures
+Every picture, in short: free and with its origin in `_data/origenes.yaml` ("Assets"); the original is never touched or overwritten; the page serves light copies of it; its space is reserved; a soft, blurred copy written inside the page shows while it loads; and it has an `alt` text in Spanish, or `alt=""` if it only decorates.
+A picture in the page follows the steps below. A painting behind the whole page is a background: see "Add a full-page background" in the `diseno` skill.
+
 Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), shows a tiny soft
 copy while loading (`previa`, written inside the page), and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
 Bring a new photo in with `node script/foto.mjs "photo.png" new-name --origen 'Pintura de Raúl Vieytes'` (where it comes from, and its licence if it is not the author's; see "Assets"): upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.

@@ -1,6 +1,7 @@
 // Copias mínimas de los fondos, que van dentro de la página y se ven mientras llega el grande (_data/fondos.yaml).
 //   node script/fondos.mjs                              las de todos (también la corre script/revisar.mjs)
 //   node script/fondos.mjs <libros|pano|anotaciones>    además rehace su versión para celulares: después de cambiar ese fondo
+//   node script/fondos.mjs rostro                       además hace las tres versiones con el cuadro entero (ENTEROS): así se agrega un fondo nuevo
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { herramientas } from "./comun.mjs";
 
@@ -11,14 +12,26 @@ const MOVILES = {
   pano: { de: "pano-alto-hd.avif", parte: 1, alto: 2695, avif: true },
   anotaciones: { de: "anotaciones-recortes.webp", parte: 0.45, alto: 1875 },
 };
+// Fondos con el cuadro entero, sin recortar ni retocar: nombre y original
+const ENTEROS = { rostro: "cuadro 14.jpg" };
 const nombre = process.argv[2];
-if (nombre && !MOVILES[nombre]) throw Error(`no phone version of "${nombre}"; valid: ${Object.keys(MOVILES).join(", ")}`);
+const validos = [...Object.keys(MOVILES), ...Object.keys(ENTEROS)];
+if (nombre && !validos.includes(nombre)) throw Error(`no background "${nombre}"; valid: ${validos.join(", ")}`);
 
 herramientas();
 const { default: sharp } = await import("sharp");
 const color = { chromaSubsampling: "4:4:4" };
 
-if (nombre) {
+if (ENTEROS[nombre]) {
+  const original = await sharp(`assets/img/${ENTEROS[nombre]}`).rotate().toBuffer();
+  const version = async ([v, ancho]) => {
+    const s = sharp(original).resize(ancho, null, { withoutEnlargement: true });
+    const archivo = `${IMG}${nombre}-${v}`;
+    await s.clone().avif({ quality: 50, effort: 6, ...color }).toFile(`${archivo}.avif`);
+    await s.clone().webp({ quality: 72, effort: 6, smartSubsample: true }).toFile(`${archivo}.webp`);
+  };
+  await Promise.all(Object.entries({ "ancho-hd": 2400, "alto-hd": 1800, movil: 1300 }).map(version));
+} else if (nombre) {
   const { de, parte, alto, avif } = MOVILES[nombre];
   const original = sharp(IMG + de);
   const { width, height } = await original.metadata();
@@ -30,6 +43,7 @@ if (nombre) {
 
 // Los que cubren la pantalla llevan más detalle que los que se repiten en chico (mosaico)
 const fondos = { libros: [`${IMG}libros-ancho-hd.avif`, 400], pano: [`${IMG}pano-ancho-hd.avif`, 400], linktree: [`${IMG}linktree.webp`, 150] };
+for (const k of Object.keys(ENTEROS)) fondos[k] = [`${IMG}${k}-ancho-hd.avif`, 400];
 for (const f of readdirSync("_libros")) {
   const pagina = readFileSync(`_libros/${f}`, "utf8");
   const campo = (k) => pagina.match(new RegExp(`^${k}: *'?([^'\\n]+)`, "m"))?.[1].trim();
