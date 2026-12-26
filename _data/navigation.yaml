@@ -10,3 +10,6 @@
 - title: Instagram
   url: https://www.instagram.com/raul.vieytes/
   target: _blank
+- title: Correo
+  url: mailto:swapovolker@gmail.com
+  target: _self

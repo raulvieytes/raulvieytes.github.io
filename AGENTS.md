@@ -138,7 +138,7 @@ under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias w
 Panorámica cards take the violet of Libros on hover. The two are styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
 
 ### Navbar
-Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
+Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu, used below 56rem because the five links do not fit there, continues the bar, full width, rows of equal height. Do not give
 `header` or `nav` a background in a page's `<style>`: it covers that one. The small `translateY` values centre
 the letters with the seal, which these fonts draw off-centre: measure the ink again if a font or size changes.
 

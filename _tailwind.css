@@ -203,7 +203,7 @@ html {
 }
 .barra nav ul {
     display: flex;
-    gap: clamp(1.25rem, 6vw - 1.75rem, 1.75rem); /* en tablet, más junto: así entra en un renglón */
+    gap: clamp(1.25rem, 6vw - 1.75rem, 1.75rem); /* más junto cuando recién entra en un renglón (56rem, ver header.html) */
     font-size: 1.15rem;
     line-height: 1.2;
     transform: translateY(3px); /* ídem, para Special Elite */
@@ -253,6 +253,9 @@ html {
     .barra h1 {
         font-size: 2.2rem;
         transform: translateY(-2.5px);
+    }
+    .barra button {
+        margin-block: -0.6rem; /* la barra mide lo mismo con el botón que con los enlaces */
     }
 }
 
