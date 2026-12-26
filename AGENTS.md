@@ -131,7 +131,7 @@ of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem 
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
 both pages stay alike. Libros uses the layout of the Panorámica card (one piece, picture to the edge without a border, 1.5rem between cards, the
 whole card tappable) but keeps its own violet: cover on top on phones (below 40rem), at the right of the text above that. On phones covers are shown at 2:3; above
-that they are wide and zoomed in, so they lose top or bottom (`recorte: desde-arriba` in `books.yaml` keeps the top). On desktop all cards are equally high as long as the blurb stays
+that they are wider and zoomed in, so they lose top or bottom (`recorte: desde-arriba` in `books.yaml` keeps the top). On desktop all cards are equally high as long as the blurb stays
 under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias were shortened for that on 2026-12-25 and are in the git history.
 Panorámica cards take the violet of Libros on hover. The two are styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
 

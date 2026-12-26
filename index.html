@@ -63,7 +63,7 @@ layout: default
     </div>
     <div class="libro-tapa">
       {% if forloop.index > 2 %}{% assign lazy = true %}{% else %}{% assign lazy = false %}{% endif %}
-      {% include imagen.html src=libro.tapa alt=libro.titulo clase=libro.recorte lazy=lazy sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 24rem, 100vw" %}
+      {% include imagen.html src=libro.tapa alt=libro.titulo clase=libro.recorte lazy=lazy sizes="(min-width: 64rem) 19rem, (min-width: 40rem) 20rem, 100vw" %}
     </div>
   </div>
   {% endfor %}
