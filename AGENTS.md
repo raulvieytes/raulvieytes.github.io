@@ -184,8 +184,8 @@ the letters, so measure them again if the font or its size changes. The name has
   `sips -Z 1600 -s formatOptions 75 in.jpg --out assets/img/nombre.jpg`. No spaces or capitals in new names.
 
 ## Reading pages
-Stories and chapters share the reader (`_includes/lector.html`); `root.html` loads its styles and scripts only there (pages with `page.collection`). A coloured header with the title and, whole, the painting (stories) or, at full
-height and as far from the right as the title is from the left (`--costado`), the cover (chapters; on phones a long title crops its sides a little); then the text; at the end, a poster with the next one, or the previous one in the last. Fixed bar below, always the same: previous, Índice (chapters), Aa, next, and a line that
+Stories and chapters share the reader (`_includes/lector.html`); `root.html` loads its styles and scripts only there (pages with `page.collection`). A coloured header with the title and, up to the right edge
+(on phones, below the title, full width), the painting (stories) or the book's cover (chapters); then the text; at the end, a poster with the next one, or the previous one in the last. Fixed bar below, always the same: previous, Índice (chapters), Aa, next, and a line that
 advances while reading. The reader also remembers the place, and shows notes without leaving the line (`popover`). Special Elite leaves space under its letters: `text-box` trims it in the bar, with margins for Firefox.
 The Aa panel (font, size, paper, line spacing, alignment, margins) marks `<html>` with `data-*` and keeps the choice in `localStorage`; nothing chosen, nothing marked. `ajustes.js` is loaded without `defer`, so that the text never shows first in another
 style. Atkinson Hyperlegible (OFL) is downloaded only if chosen. Each of its options has a name for screen readers and a tooltip, no visible label.

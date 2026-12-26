@@ -16,7 +16,7 @@
     --banda-texto: {{ banda_texto | default: 'white' }};
   }
 </style>
-<article class="lector {% if capitulo %}lector-capitulo{% else %}lector-cuento{% endif %}">
+<article class="lector">
   <header class="lector-portada">
     <div class="lector-titulo">
       <p class="lector-de"><a href="{{ volver }}">{{ volver_titulo }}</a>{% if capitulo %} {% assign lugar = 0 %}{% assign total = 0 %}{% for p in obra.indice %}{% for c in p.capitulos %}{% assign total = total | plus: 1 %}{% if c.pdf == page.pdf %}{% assign lugar = total %}{% endif %}{% endfor %}{% endfor %}<span>{{ lugar }} de {{ total }}</span>{% endif %}</p>
@@ -24,7 +24,7 @@
       <p class="lector-datos"><span>{{ minutos }} min</span>{% if capitulo %} <a href="/assets/pdf/{{ page.libro }}/{{ page.pdf }}">PDF</a>{% endif %}</p>
     </div>
     {% if capitulo %}
-    <div class="lector-imagen lector-tapa">{% include imagen.html src=libro.tapa sizes="(min-width: 48rem) 18rem, 36vw" %}</div>
+    <div class="lector-imagen">{% include imagen.html src=libro.tapa sizes="(min-width: 48rem) 45vw, 100vw" %}</div>
     <div class="lector-indice" id="indice" popover>
       <a class="lector-indice-libro" href="{{ volver }}">{{ volver_titulo }}</a>
       <ol>
