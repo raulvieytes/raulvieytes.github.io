@@ -937,6 +937,9 @@ body:has(.lector) {
     margin-bottom: 0.6rem;
     scroll-margin-top: 6rem;
 }
+.notas .centro {
+    text-align: center;
+}
 .notas li::marker {
     color: #5d5563;
     font-variant-numeric: tabular-nums;
