@@ -110,12 +110,16 @@
     --margen: max(1.5rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* margen a cada costado; más si la cámara del teléfono, de costado, lo pide */
     --borde: 0px; /* lo que ocupa abajo la barra de gestos del teléfono */
     --aire-menu: 2rem; /* entre el menú y el contenido; más en escritorio */
-    --aire-pie: 1.5rem; /* debajo del contenido, igual en todas las páginas; más en escritorio */
+    --aire-pie: 5rem; /* debajo del contenido, igual en todas las páginas; menos en escritorio */
     --lectura: 48rem; /* tarjetas de texto largo: unas 70 letras por renglón */
 }
 @media (width >= 48rem) {
     :root {
         --aire-menu: 3rem;
+    }
+}
+@media (width >= 64rem) {
+    :root {
         --aire-pie: 3rem;
     }
 }
@@ -565,7 +569,6 @@ h1.obra-banda {
 }
 @media (width < 64rem) {
     :root:has(.obra) {
-        --aire-pie: 3rem;
         --alto-nav: 3.25rem;
         background: var(--color-barra); /* el navegador pinta con este color lo que queda fuera de la página, como la barra de gestos */
         scroll-padding-bottom: calc(var(--alto-nav) + var(--borde));
@@ -613,7 +616,7 @@ h1.obra-banda {
         box-shadow: none;
     }
     .obra-texto {
-        padding-bottom: 3.5rem;
+        padding-bottom: var(--aire-pie);
     }
     .contenido:has(.obra-cuento) {
         padding-bottom: calc(var(--alto-nav) + var(--borde)); /* el aire va adentro del texto */
