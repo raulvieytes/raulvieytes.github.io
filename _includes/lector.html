@@ -24,7 +24,7 @@
       <p class="lector-datos"><span>{{ minutos }} min</span>{% if capitulo %} <a href="/assets/pdf/{{ page.libro }}/{{ page.pdf }}">PDF</a>{% endif %}</p>
     </div>
     {% if capitulo %}
-    <div class="lector-imagen">{% include imagen.html src=libro.tapa sizes="(min-width: 48rem) 45vw, 100vw" %}</div>
+    <div class="lector-imagen lector-tapa"{% if libro.foco %} style="--foco: {{ libro.foco }}"{% endif %}>{% include imagen.html src=libro.tapa sizes="(min-width: 48rem) 45vw, 100vw" %}</div>
     <div class="lector-indice" id="indice" popover>
       <a class="lector-indice-libro" href="{{ volver }}">{{ volver_titulo | escape }}</a>
       <ol>

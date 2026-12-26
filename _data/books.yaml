@@ -1,9 +1,11 @@
 # Todos los libros, en el orden en que se ven en el inicio. De acá salen la lista de / y los enlaces
 # "anterior" y "siguiente" de cada libro. Un libro sin "url" se muestra como "Próximamente" y sin enlace.
+# foco: qué altura de la tapa se ve en los capítulos, en el teléfono (0% arriba, 100% abajo).
 
 - titulo: 'Kelper'
   url: /libros/kelper/
   tapa: '/assets/img/kelper_tapita.jpg'
+  foco: 0%
   recorte: desde-abajo # en el celular conserva la franja roja de abajo; en pantallas anchas, el título
   resena: '“El” libro de Vieytes, por el cual se hizo conocido -si acaso lo fuese en absoluto. Quien lo escribió no idolatra el fetiche de la autoría y los derechos de autor, lo presenta aquí para leerlo y/o copiarlo, en todo o en parte, sin pagar nada ni pedirle permiso a nadie (<i>Nota bene</i>: se les ruega a todos los editores del mundo que disculpen la herejía).'
 
@@ -20,22 +22,26 @@
 - titulo: 'Lafinur'
   url: /lafinur/
   tapa: '/assets/img/lafinur_retrato.jpg'
+  foco: 48%
   recorte: desde-arriba # en pantallas anchas la tapa se recorta: que se vea el nombre
   resena: '¿Cómo se fabrica un prócer? Esta investigación revela cómo la biografía oficial de Juan Crisóstomo Lafinur está rellena de sucesos inventados y su biógrafo -Juan W. Gez- falseó audazmente buena parte de los datos. Como daño colateral, el investigador no descarta la presunción de que entre Lafinur y Belgrano podría haber existido cierta relación amorosa, en la forma como sería pensable para su tiempo.'
 
 - titulo: 'Historias exquisitas + 2 relatos de relleno'
   url: /historias/
   tapa: '/assets/img/cuadro-24.jpg'
+  foco: 72%
   resena: 'El primer libro de cuentos de Giulietta Capuleto (n. 2051 - f. 2147). En su viaje a esa época Vieytes lo tradujo y lo presenta como súper anticipo para sus impensables lectores (algunos quizá llegarán a presenciar la publicación original, en 2070). ADVERTENCIA: los dos "relatos de relleno" son de Vieytes, infame oportunista que aprovechó para colar un par de textos suyos al final de este clásico universal.'
 
 - titulo: 'Anotaciones fechadas'
   url: /anotaciones/
   tapa: '/assets/img/cuadro 15.jpg'
+  foco: 38%
   resena: 'Estas anotaciones comenzadas en 2015 darán a quien dudosamente las lea oportunidad de observar la degradación de una psiquis a lo largo de más de diez años, desde cierta normalidad hasta los detritos mentales que el autor produce actualmente. ¡Imprescindible para lectores crueles de todo género!'
 
 - titulo: 'Los fríticos de Krankfurt'
   url: /fritikos/
   tapa: '/assets/img/swapo-volker.jpg'
+  foco: 45%
   recorte: desde-arriba
   resena: 'Primer capítulo de <i>Die Krankfurter Fritikern</i> (“Los fríticos de Krankfurt”), del pensador namibio Swapo Völker (foto), titulado <i>Die einzigen Privilegierten sind wir Schwarzen</i> (“Los únicos privilegiados somos los negros”). Ensayo cínico honda y sentidamente paródico. Traducción directa del alemán realizada por Raúl Vieytes, amigo personal del autor.'
 
