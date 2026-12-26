@@ -1,8 +1,7 @@
-{% assign aqui = page.url | remove: '.html' %}
 <ul class="font-special-elite font-bold">
 {% for nav in site.data.navigation %}
     <li>
-        <a href="{{ nav.url }}" target="{{ nav.target }}"{% if aqui == nav.url %} aria-current="page"{% endif %}>
+        <a href="{{ nav.url }}" target="{{ nav.target }}"{% if page.url == nav.url %} aria-current="page"{% endif %}>
             {{ nav.title }}
         </a>
     </li>

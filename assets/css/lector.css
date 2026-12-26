@@ -5,7 +5,6 @@
    --cola y --borde: la barra de gestos del teléfono; la de abajo sigue por detrás de ella, igual que .libro-nav */
 :root {
     --costado: max(1.5rem, 50vw - 34.5rem); /* del borde al título, en la cabecera */
-    --cola: env(safe-area-max-inset-bottom, 36px);
     --borde: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));
     scroll-padding-bottom: calc(var(--nav-alto) + var(--borde));
     --barra-alto: 4.6875rem;
@@ -34,9 +33,6 @@
 body:has(.lector) {
     background: var(--papel-lectura, var(--hoja));
     color: var(--color-tinta);
-}
-body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
-    background: color-mix(in srgb, var(--color-barra) 70%, transparent);
 }
 .lector {
     margin-inline: calc(50% - 50vw);
@@ -93,12 +89,10 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
 }
 .lector-texto p {
     margin: 0 !important;
-    line-height: inherit !important;
     text-indent: 1.75em !important;
     scroll-margin-top: 7rem;
 }
-.lector-texto > :first-child,
-.lector-texto > :first-child p {
+.lector-texto > :first-child {
     margin-top: 0 !important;
 }
 .lector-texto > div {
@@ -214,9 +208,6 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
     margin-bottom: 0.6rem;
     scroll-margin-top: 7rem;
 }
-.notas .centro {
-    text-align: center;
-}
 .notas li::marker {
     color: var(--gris);
     font-variant-numeric: tabular-nums;
@@ -299,11 +290,8 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
     grid-column: 2;
     display: flex;
 }
-.lector-medio > * {
-    padding-inline: 0.75rem !important;
-}
-.lector-ajustes-abrir {
-    font-size: 1.125em;
+.lector-nav .lector-medio > * {
+    padding-inline: 0.75rem;
 }
 .lector-nav .flecha {
     flex: none;
@@ -333,8 +321,8 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
     .lector-nav button {
         padding-inline: 0.8rem;
     }
-    .lector-medio > * {
-        padding-inline: 0.5rem !important;
+    .lector-nav .lector-medio > * {
+        padding-inline: 0.5rem;
     }
     .lector-nav .flecha {
         display: none;
@@ -364,8 +352,8 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
     .lector-nav .corto {
         display: none;
     }
-    .lector-medio > * {
-        padding-inline: 1.25rem !important;
+    .lector-nav .lector-medio > * {
+        padding-inline: 1.25rem;
     }
 }
 
@@ -475,9 +463,11 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
 .lector-portada h1,
 .lector-sigue b {
     display: block;
-    margin-block: 0.6rem 0.3rem;
     font-size: min(2.75rem, 12vw);
     line-height: 1.05;
+}
+.lector-portada h1 {
+    margin-block: 0.6rem 0.3rem;
 }
 :is(.lector-portada h1, .lector-sigue b).largo {
     font-size: min(2.25rem, 10vw);
@@ -492,9 +482,6 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
     height: auto;
     max-height: 76svh;
     object-fit: cover;
-}
-.lector-imagen:empty {
-    height: 8.5rem;
 }
 .lector-cuerpo {
     max-width: calc(var(--medida-lectura, 40rem) + 3rem);
@@ -548,6 +535,8 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
     .lector-sigue b {
         font-size: clamp(2.75rem, min(6.6vw, 6.9vw - 0.5rem), 7rem);
         line-height: 0.98;
+    }
+    .lector-portada h1 {
         margin-block: 1rem 0.8rem;
     }
     :is(.lector-portada h1, .lector-sigue b).largo {
@@ -571,10 +560,6 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
         max-width: 54vw;
         max-height: none;
     }
-    .lector-imagen:empty {
-        width: 42vw;
-        height: auto;
-    }
     .lector-cuerpo {
         padding-block: 4rem 6rem;
     }
@@ -593,16 +578,6 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
     justify-content: center;
     gap: 1rem;
     padding-block: 2.25rem;
-}
-@supports (text-box: trim-both text alphabetic) {
-    .lector .lector-sigue b {
-        margin-block: 0;
-    }
-}
-@supports not (text-box: trim-both text alphabetic) {
-    .lector .lector-sigue b {
-        margin-block: calc((1em - 1lh) / 2) calc((1em - 1lh) / 2 - 0.297em);
-    }
 }
 @media (width>=48rem) {
     .lector-sigue-letra {

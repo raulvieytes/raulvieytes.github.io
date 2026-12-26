@@ -138,9 +138,8 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
   Mastoraba, light blue in Belgrano, the rainbow in Lafinur). Those stay as literal values in the front matter of their page.
 
 ### Widths
-Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lectura` (48rem: cards with long text, class
-`lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
-padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
+Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lectura` (48rem: cards with long text). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
+padding to its outer block.
 The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
 of their own. `--aire-pie` is 5rem below 64rem, between the last card and the end of the page or the navigation bar, and 3rem above that.
 The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book pages (1.5rem above from 64rem up; below that width `.contenido` also leaves room for the navigation bar) and the reading pages (no gaps). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.

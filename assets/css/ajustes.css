@@ -50,7 +50,6 @@
 
 /* ---- Colores: papel, tinta y plano (hojas que se abren encima, barras de noche) ---- */
 :root {
-    --p-original: color-mix(in srgb, var(--acento) 5%, #fffdf8);
     --p-arena: var(--color-arena, #eae3c9);
     --p-verde: #d9e6cf;
     --p-gris: #d6d3da;
@@ -95,7 +94,6 @@
     }
 }
 :root[data-papel] body:has(.lector) {
-    background: var(--papel-lectura);
     color: var(--tinta-lectura);
 }
 :root[data-papel] :is(.lector-cuerpo, .nota-suelta, .lector-indice) {
@@ -130,11 +128,6 @@
     color-scheme: dark;
     --orilla: var(--plano-lectura);
 }
-@media (width<64rem) {
-    :root:is([data-papel="violeta"], [data-papel="noche"]):has(.lector) {
-        background: var(--plano-lectura);
-    }
-} /* más ancho, el papel del body cubre toda la ventana */
 :root:is([data-papel="violeta"], [data-papel="noche"]) .lector-nav {
     background: var(--plano-lectura);
     color: var(--tinta-lectura);
@@ -156,11 +149,11 @@
     color: var(--tinta-lectura);
 }
 :root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
-    background: color-mix(in srgb, var(--plano-lectura) 70%, transparent) !important;
+    background: color-mix(in srgb, var(--plano-lectura) 70%, transparent);
 }
 :root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) .barra:has([aria-expanded="true"])::before,
 :root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) #mobile-menu {
-    background: var(--plano-lectura) !important;
+    background: var(--plano-lectura);
 }
 :root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) #mobile-menu li {
     border-color: color-mix(in srgb, var(--tinta-lectura) 18%, transparent);
@@ -207,26 +200,14 @@
 :root:is([data-margen], [data-cuerpo]) {
     --medida-lectura: calc(var(--medida-base) * clamp(1, var(--escala, 1), 1.6));
 }
-:root[data-fuente] :is(.lector-texto, .notas, .nota-suelta) {
-    font-family: var(--letra-lectura);
-}
-:root[data-cuerpo] .lector-texto {
-    font-size: var(--cuerpo-lectura);
-}
 :root[data-cuerpo] .notas {
     font-size: calc(var(--cuerpo-lectura) * 0.83);
 }
 :root[data-cuerpo] .nota-suelta {
     font-size: calc(var(--cuerpo-lectura) * 0.88);
 }
-:root:is([data-renglon], [data-cuerpo="5"], [data-cuerpo="6"]) .lector-texto {
-    line-height: var(--interlinea-lectura);
-}
 :root[data-renglon] :is(.notas, .nota-suelta) {
     line-height: calc(var(--interlinea-lectura) - 0.1);
-}
-:root:is([data-margen], [data-cuerpo]) .lector-cuerpo {
-    max-width: calc(var(--medida-lectura) + 3rem);
 }
 :root[data-margen] .lector-cuerpo {
     padding-inline: var(--costado-lectura);
@@ -325,9 +306,6 @@
     outline: 3px solid var(--enlace-lectura, var(--acento));
     outline-offset: 2px;
 }
-.aj-fuente {
-    font-size: 1rem;
-}
 .aj-fuente-atkinson {
     font-family: "Atkinson muestra", sans-serif;
     font-weight: 500;
@@ -340,8 +318,6 @@
 /* La misma letra, cada vez más grande, sobre un mismo renglón */
 .aj-cuerpo .aj-op {
     display: block;
-    height: 2.5rem;
-    font-size: 1rem;
     line-height: 2.9rem;
     text-align: center;
 }
@@ -371,9 +347,6 @@
     font-size: 1.875rem;
 }
 /* Muestras de color: papel y tinta de verdad */
-.aj-papel {
-    padding-block: 0;
-}
 .aj-papel .aj-op.aj-op {
     width: 1.875rem;
     height: 1.875rem;
@@ -381,7 +354,6 @@
     border: 1px solid color-mix(in srgb, var(--tinta) 50%, transparent);
     border-radius: 50%;
     color: var(--color-tinta);
-    font-size: 1rem;
     line-height: 1;
 }
 .aj-papel b {
@@ -389,7 +361,7 @@
     transform: translateY(-0.06em);
 }
 .aj-papel .aj-papel-original.aj-op {
-    background: var(--p-original);
+    background: var(--hoja);
 }
 .aj-papel .aj-papel-arena.aj-op {
     background: var(--p-arena);
@@ -467,9 +439,6 @@
     .lector-ajustes:popover-open {
         --lado: 0.375rem;
         padding-block: 0.25rem 0;
-    }
-    .aj-papel {
-        padding-block: 0;
     }
     .aj-renglon {
         padding-top: 0;

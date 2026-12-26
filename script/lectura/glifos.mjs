@@ -222,7 +222,6 @@ export async function glifos(archivo) {
       }
     });
     out.pages.push({
-      w: p.view[2],
       h: p.view[3],
       fonts,
       gl,

@@ -105,7 +105,7 @@
     --font-lacquer: "Lacquer", sans-serif; /* solo el nombre, en la barra y en /linktree, en minúsculas (lowercase): así la R y la V son finas como el resto */
     --font-special-elite: "Special Elite", monospace; /* títulos y menú */
     --font-literata: "Literata", serif; /* textos */
-    --font-sans: var(--font-literata); /* la clase font-sans también usa Literata */
+    --font-sans: var(--font-literata);
 }
 
 /* Colores del sitio. En clases: bg-violeta, text-tinta. En <style>: var(--color-violeta).
@@ -126,6 +126,7 @@
 :root {
     --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
     --margen: max(1.5rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* margen a cada costado; más si la cámara del teléfono, de costado, lo pide */
+    --cola: env(safe-area-max-inset-bottom, 36px); /* cuánto siguen las barras de abajo por detrás de la de gestos */
     --borde: 0px; /* lo que ocupa abajo la barra de gestos del teléfono */
     --aire-menu: 2rem; /* entre el menú y el contenido; más en escritorio */
     --aire-pie: 5rem; /* debajo del contenido, igual en todas las páginas; menos en escritorio */
@@ -156,20 +157,6 @@
     flex: 1;
     flex-direction: column;
     padding: var(--aire-menu) var(--margen) calc(var(--aire-pie) + var(--borde));
-}
-.contenido:has(> .a-sangre) {
-    padding-block: 0; /* ahí el aire va adentro, sobre el fondo de la página */
-}
-.lectura {
-    width: 100%;
-    max-width: var(--lectura);
-    margin-inline: auto;
-}
-/* Fondo de borde a borde, con el contenido en la misma columna */
-.a-sangre {
-    margin-inline: calc(50% - 50vw);
-    padding-inline: calc(50vw - 50%);
-    padding-block: var(--aire-menu) calc(var(--aire-pie) + var(--borde));
 }
 
 /* Letra de las tarjetas de Libros y de Panorámica: la misma en las dos */
@@ -349,7 +336,7 @@ body:has(.obra) {
     pointer-events: none;
 }
 /* Sobre un fondo ilustrado, el menú necesita más color detrás para leerse */
-body:has(.obra-fondo) .barra:not(:has([aria-expanded="true"]))::before {
+body:has(.obra-fondo, .lector) .barra:not(:has([aria-expanded="true"]))::before {
     background: color-mix(in srgb, var(--color-barra) 70%, transparent);
 }
 .obra {
@@ -517,7 +504,6 @@ h1.obra-banda {
    abajo de la columna derecha en escritorio, con el título en dos renglones como mucho. Ver _includes/libro-nav.html */
 .libro-nav {
     --nav-fondo: var(--color-barra);
-    --cola: env(safe-area-max-inset-bottom, 36px); /* la barra sigue hacia abajo, detrás de la de gestos */
     position: fixed; /* no sticky: sticky termina donde termina la página, y Chrome no lo acompaña cuando se mueven sus barras */
     inset-inline: 0;
     bottom: calc(env(safe-area-inset-bottom, 0px) - var(--cola)); /* con esta cuenta exacta Chrome la mueve sin saltos */
@@ -597,9 +583,6 @@ h1.obra-banda {
     }
     .obra-autor {
         padding-top: 1.5rem;
-    }
-    .obra-autor + .obra-comentario {
-        padding-top: 0.5rem;
     }
 }
 /* Escritorio: la página entra en la pantalla y no se desplaza; el comentario, y el índice pasan
@@ -691,7 +674,6 @@ h1.obra-banda {
         box-shadow: 0 4px 20px rgb(36 26 43 / 0.15);
     }
     .libro-nav a {
-        justify-content: start;
         display: grid; /* centrados a lo alto, y los dos con el título a la misma altura aunque uno ocupe dos renglones */
         grid-row: 1 / -1;
         grid-template-rows: subgrid;
@@ -704,7 +686,6 @@ h1.obra-banda {
     .libro-nav-titulo {
         grid-row: 3;
         display: -webkit-box;
-        overflow: hidden;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         white-space: normal;
