@@ -25,6 +25,7 @@ node script/cuento.mjs --titulo 'El título' --texto "/path/to/story.docx" --ima
 - A picture already on the site: `--imagen /assets/img/cuadro-7.jpg`.
 - "exists and is never overwritten": `node script/foto.mjs "/path/to/photo.jpg" otro-nombre`, and give `--imagen` the address it prints.
 - `--fecha 2026-05-25` only if they ask for another day. Never a future one.
+- "tracked changes or suggestions": ask for a copy with all of them accepted or rejected. Never decide which ones.
 - "cannot be read" or "no text": ask for the document as `.docx`, or for the text pasted in the chat. Never type or OCR it.
 
 ## 3. Check

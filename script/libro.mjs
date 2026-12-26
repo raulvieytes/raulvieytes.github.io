@@ -14,7 +14,7 @@ import { campo, capitulos, indice, orden } from "./lectura/capitulos.mjs";
 herramientas();
 const { convertir, leer } = await import("./lectura/convertir.mjs");
 const { glifos } = await import("./lectura/glifos.mjs");
-const { html } = await import("./lectura/html.mjs");
+const { esc, html } = await import("./lectura/html.mjs");
 const { modelo } = await import("./lectura/modelo.mjs");
 const { partir } = await import("./lectura/partir.mjs");
 
@@ -146,7 +146,7 @@ const tareas = {
     if (!titulo || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(libro ?? ""))
       throw Error("usage: libro.mjs nuevo <libro, in lower case, no accents> --titulo T --tapa photo --resena blurb.txt");
     const url = `/${libro}/`;
-    if (existsSync(`_libros/${libro}.html`) || existsSync(libro) || existsSync(`assets/pdf/${libro}`))
+    if ([`_libros/${libro}.html`, `${libro}.html`, `${libro}.md`, libro].some((f) => existsSync(f)) || existsSync(`assets/pdf/${libro}`))
       throw Error(`${libro} exists: choose another name`);
     if (
       [...readdirSync("."), ...readdirSync("_libros").map((f) => `_libros/${f}`)].some(
@@ -182,7 +182,7 @@ const tareas = {
     const parrafos = comentario
       ? comentario
           .split(/\n\s*\n/)
-          .map((p) => `<p>${p.replace(/\s*\n\s*/g, " ")}</p>\n`)
+          .map((p) => `<p>${esc(p.replace(/\s*\n\s*/g, " "))}</p>\n`)
           .join("")
       : "";
     writeFileSync(

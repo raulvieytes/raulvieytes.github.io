@@ -41,14 +41,19 @@ function deWord(archivo) {
     p += 46 + largo + z.readUInt16LE(p + 30) + z.readUInt16LE(p + 32);
   }
   if (!xml) throw Error(`${basename(archivo)} is not a Word document (.docx)`);
-  xml = xml.replace(/<mc:Fallback>[^]*?<\/mc:Fallback>|<w:del [^]*?<\/w:del>/g, "");
+  if (/<w:(?:del|ins|moveFrom|moveTo) /.test(xml))
+    throw Error(
+      `${basename(archivo)} has tracked changes or suggestions still open. Ask for a copy with all of them accepted or rejected (Word: Review > Accept All)`,
+    );
+  xml = xml.replace(/<mc:Fallback>[^]*?<\/mc:Fallback>/g, "");
   for (const [marca, que] of [
     ["<w:footnoteReference", "footnotes"],
     ["<w:endnoteReference", "endnotes"],
     ["<w:drawing", "pictures"],
     ["<w:tbl>", "a table"],
     ["<w:numPr>", "a numbered or bulleted list, whose signs are lost"],
-    ["<w:ins ", "tracked changes, taken as accepted"],
+    ["<w:rStyle ", "letters with a style of their own (often italics), which is lost"],
+    ["<w:u ", "underlined words, which come out plain"],
   ])
     if (xml.includes(marca)) avisos.push(`the document has ${que}: look at how the page was left`);
   const texto = (s) =>
@@ -60,7 +65,7 @@ function deWord(archivo) {
       .replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10)))
       .replace(/&amp;/g, "&");
   const prendido = (pr, k) => new RegExp(`<w:${k}(?:/>| w:val="(?:1|true|on)")`).test(pr);
-  const filas = [...xml.matchAll(/<w:p(?: [^>]*)?(?:\/>|>([^]*?)<\/w:p>)/g)].map(([, p = ""]) => {
+  const filas = [...xml.matchAll(/<w:p(?: [^>]*?)?(?:\/>|>([^]*?)<\/w:p>)/g)].map(([, p = ""]) => {
     const tramos = [];
     for (const [, r] of p.matchAll(/<w:r(?: [^>]*)?>([^]*?)<\/w:r>/g)) {
       const pr = r.match(/<w:rPr>([^]*?)<\/w:rPr>/)?.[1] ?? "",
@@ -149,8 +154,8 @@ if (!bloques.some((b) => plano(b).trim())) throw Error(`${basename(archivo)} has
 
 const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date()),
   fecha = o.fecha?.[0] ?? hoy;
-if (!/^\d{4}-\d\d-\d\d$/.test(fecha) || isNaN(new Date(fecha)) || fecha > hoy)
-  throw Error("--fecha must be YYYY-MM-DD and not in the future: that story would not be published");
+if (!/^\d{4}-\d\d-\d\d$/.test(fecha) || isNaN(new Date(fecha)) || new Date(fecha).toISOString().slice(0, 10) !== fecha || fecha > hoy)
+  throw Error("--fecha must be a real day, YYYY-MM-DD, and not in the future: that story would not be published");
 const s = slug(titulo);
 for (const f of readdirSync("_posts")) {
   const otro = readFileSync(`_posts/${f}`, "utf8").match(/^title: *["']?(.*?)["']? *$/m)?.[1] ?? "";

@@ -20,7 +20,7 @@ layout: default
 <article class="obra"{% if page.ancho_numero %} style="--num: {{ page.ancho_numero }}"{% endif %}>
   <div class="obra-lado">
     <section class="obra-ficha">
-      <h1 class="obra-banda">{{ page.title }}</h1>
+      <h1 class="obra-banda">{{ page.title | escape }}</h1>
       {% if page.autor %}<p class="obra-autor">{{ page.autor }}</p>{% endif %}
       {% if comentario != '' %}<div class="obra-comentario"{% if comentario.size > 500 %} tabindex="0" role="region" aria-label="Comentario"{% endif %}>{{ comentario }}</div>{% endif %}
     </section>
@@ -28,12 +28,12 @@ layout: default
   <section class="obra-cuerpo" aria-label="Índice">
     {% assign textos = site.capitulos | where: 'libro', page.carpeta %}
     {% for parte in page.indice %}
-    {% if parte.titulo %}<h2 class="obra-banda">{{ parte.titulo }}</h2>{% endif %}
+    {% if parte.titulo %}<h2 class="obra-banda">{{ parte.titulo | escape }}</h2>{% endif %}
     {% if page.dibujo == 'gurullos' %}{% include gurullos.html %}{% else %}
     <ul class="obra-lista">
       {% for c in parte.capitulos %}
       {% assign texto = textos | where: 'pdf', c.pdf | first %}
-      <li><a href="{% if texto %}{{ texto.url }}{% else %}/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}{% endif %}">{% if c.numero %}<span class="obra-num">{{ c.numero }}</span> {% endif %}<span>{{ c.titulo }}</span></a></li>
+      <li><a href="{% if texto %}{{ texto.url }}{% else %}/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}{% endif %}">{% if c.numero %}<span class="obra-num">{{ c.numero }}</span> {% endif %}<span>{{ c.titulo | escape }}</span></a></li>
       {% endfor %}
     </ul>
     {% endif %}

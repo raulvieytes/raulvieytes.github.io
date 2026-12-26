@@ -10,7 +10,7 @@ export const campo = (y, k) =>
     ?.replace(/''/g, "'")
     .trim();
 
-// The index of a book: the page of the root with `carpeta: <libro>`
+// The index of a book: the page of _libros/ with `carpeta: <libro>`
 export function indice(libro) {
   const paginas = readdirSync("_libros")
     .filter((f) => f.endsWith(".html"))

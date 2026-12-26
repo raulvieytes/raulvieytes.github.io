@@ -54,7 +54,12 @@ for (const l of libro ? [libro] : libros()) {
     let largo = 0;
     if (!pdf.startsWith(pagina.slice(0, 20)))
       while (largo < 250 && !(norm(pdf.slice(0, largo)) === norm(titulo) && pdf.startsWith(pagina.slice(0, 5), largo))) largo++;
-    if (largo === 250) largo = 0;
+    // A title changed only on the site: the PDF still opens with the old one
+    if (largo === 250) {
+      largo = pdf.length - pagina.length;
+      if (largo < 250 && pdf.endsWith(pagina)) console.log(`${c.archivo}: the PDF opens with "${pdf.slice(0, largo)}", not with the title of the index`);
+      else largo = 0;
+    }
     if (pdf.slice(largo) !== pagina) problemas.push(`text: ${donde(pagina, pdf.slice(largo))}`);
 
     const items = [...notas.matchAll(/<li id="nota-(\d+)" value="\1">([^]*?)<\/li>/g)];
