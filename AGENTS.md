@@ -162,7 +162,8 @@ Behind the cards, a small motif repeated (`fondo_imagen` + `mosaico`), never one
 (Kelper: the lettering of its cover, with the K and the R completed, because the printed cover cuts them; Historias: the eye of its painting, on coloured squares; Fríticos: a chessboard in teal and light blue, with a pawn on every square; Anotaciones: days of a calendar that fall, cut from the paintings, drawn once and not repeated). There the navbar gets a stronger background.
 The years of Anotaciones are drawn by `_includes/gurullos.html` (`dibujo: 'gurullos'`): the line tangles more each year, and a new year needs only its line in `indice`.
 Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
-column above that, with a fixed height. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
+column above that, with a fixed height. With a mouse, from 64rem up, a small script in `root.html` changes the page in place, so the button under a still
+cursor stays lit; without it they are ordinary links. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
 taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
 
 Keep a page's `<style>` before its content, and fonts on the site itself (not Google Fonts): either one moved makes the text

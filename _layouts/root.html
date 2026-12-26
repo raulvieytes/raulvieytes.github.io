@@ -22,6 +22,36 @@
             for (const fin of ["load", "error"])
                 document.addEventListener(fin, (e) => e.target.classList?.contains("carga") && e.target.classList.add("cargada"), true);
         </script>
+
+        <!-- Anterior y siguiente con mouse: cambia la página sin recargar, así el botón que queda bajo el cursor sigue marcado -->
+        <script>
+            let visible = location.pathname, pedido = 0;
+            async function pasar(url, nueva) {
+                const este = ++pedido;
+                try {
+                    const r = await fetch(url);
+                    if (!r.ok) throw r.status;
+                    const pagina = new DOMParser().parseFromString(await r.text(), "text/html");
+                    if (este !== pedido) return;
+                    const boton = document.activeElement.closest(".libro-nav [rel]")?.rel;
+                    if (nueva) history.pushState(null, "", url);
+                    visible = location.pathname;
+                    document.body.replaceWith(pagina.body);
+                    scrollTo(0, 0);
+                    if (boton) document.querySelector(`.libro-nav [rel="${boton}"]`)?.focus({ focusVisible: false });
+                } catch {
+                    location.href = url;
+                }
+            }
+            document.addEventListener("click", (e) => {
+                const a = e.target.closest(".libro-nav [rel]");
+                if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                if (!matchMedia("(hover: hover) and (width >= 64rem)").matches) return;
+                e.preventDefault();
+                pasar(a.href, true);
+            });
+            addEventListener("popstate", () => location.pathname !== visible && pasar(location.href));
+        </script>
     </head>
 
     <body class="columna min-h-dvh flex flex-col font-literata">
