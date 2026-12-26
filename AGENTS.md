@@ -100,7 +100,7 @@ the reading page if there is one, otherwise the PDF.
   `0 differ`) and the check, and look at the page beside the PDF: alignment, verse and italics are not verified.
 - A `permalink` never changes once published, even if the title does.
 - The text carries only what the PDF shows: `p` and `h2` with `centro`, `derecha`, `verso` (`--x`: its indent), `cita`, `sangrada`, `sin-sangria`, `francesa`, `aire` (blank line
-  before), `grande`; `span.versalita`; `img.signo` (a drawn sign inside a line); notes in one final `<section class="notas">`. No other styling in these files.
+  before), `grande`; `span.versalita`; `small` (letters the PDF prints smaller); `img.signo` (a drawn sign inside a line); notes in one final `<section class="notas">`. No other styling in these files.
 - Greek with accents needs `literata*-greek-ext.woff2`; a few signs (✮ ♱ ∴ ọ) use the reader's own font.
 
 ### Rename a menu item
