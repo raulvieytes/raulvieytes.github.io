@@ -741,3 +741,78 @@ h1.obra-banda {
         padding-inline: 0.7rem;
     }
 }
+
+/* Índice de Los fríticos (_includes/peon.html): un peón negro avanza una casilla por capítulo */
+.obra-cuerpo {
+    --zoom: 1.04;
+    --casilla: clamp(2.5rem, 12.5vw, 3rem);
+}
+.obra-peon {
+    display: grid;
+    grid-auto-rows: 1fr; /* todas las casillas iguales, aunque un título ocupe más renglones */
+}
+.obra-peon a {
+    display: grid;
+    grid-template-columns: calc(2 * var(--casilla)) minmax(0, 1fr);
+    align-items: center;
+    height: 100%;
+    min-height: max(2.75rem, var(--casilla));
+    color: var(--color-tinta);
+    font-family: var(--font-special-elite);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+.obra-peon svg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, var(--fondo) 50%, white 50%);
+}
+.obra-peon .par svg {
+    background: linear-gradient(to right, white 50%, var(--fondo) 50%);
+}
+.obra-peon .reina,
+.obra-peon .corona {
+    fill: white;
+    stroke: black;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.obra-peon .corona {
+    fill: var(--banda-texto);
+}
+.obra-peon span {
+    padding: 0.4rem 0.875rem 0.2rem; /* Special Elite deja más aire abajo */
+    text-wrap: balance;
+    transform-origin: left;
+}
+.obra-peon a:is(:hover, :focus-visible) span { /* el título se acerca y toma el color de los enlaces */
+    color: var(--acento);
+    scale: var(--zoom);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .obra-peon span {
+        transition: scale 0.15s ease-out;
+    }
+}
+@media (width >= 40rem) {
+    .obra-cuerpo {
+        --zoom: 1.08;
+        --casilla: 4.25rem;
+    }
+    .obra-peon a {
+        font-size: 1.125rem;
+    }
+    .obra-peon span {
+        padding-inline: 1.5rem;
+    }
+}
+@media (width >= 64rem) { /* las siete casillas se reparten el alto de la tarjeta */
+    .obra-cuerpo {
+        --casilla: clamp(2.75rem, (100dvh - 27.5rem) / 7, 7rem);
+    }
+}
+@media (64rem <= width < 75rem) {
+    .obra-cuerpo {
+        --zoom: 1.04; /* la tarjeta es más angosta */
+    }
+}
