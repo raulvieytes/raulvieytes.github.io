@@ -1,7 +1,5 @@
 ---
 title: En el lugar del otro
-layout: post
-author: Raúl Vieytes
 image: /assets/img/cuadro-23.jpg
 banda: '#d6304a'
 ---

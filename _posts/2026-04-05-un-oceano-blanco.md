@@ -1,7 +1,5 @@
 ---
 title: Un océano blanco
-layout: post
-author: Raúl Vieytes
 image: /assets/img/cuadro 18.jpg
 banda: '#d0246f'
 ---

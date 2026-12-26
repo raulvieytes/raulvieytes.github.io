@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Direcciones viejas: las pide redirect_from en la página nueva (jekyll-redirect-from) -->
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ site.title }}</title>
+    <meta http-equiv="refresh" content="0; url={{ page.redirect.to }}" />
+    <link rel="canonical" href="{{ page.redirect.to }}" />
+  </head>
+  <body><a href="{{ page.redirect.to }}">Esta página ahora está acá</a></body>
+</html>

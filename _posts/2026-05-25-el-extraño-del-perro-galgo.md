@@ -1,7 +1,5 @@
 ---
 title: El extraño del perro galgo
-layout: post
-author: Raúl Vieytes
 image: /assets/img/cuadro-24.jpg
 banda: '#f2c200'
 banda_texto: '#1e2a8c'
