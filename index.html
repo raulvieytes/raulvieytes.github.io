@@ -1,45 +1,15 @@
 ---
 layout: default
+estilos: inicio
+redirect_from: /libros/ # la dirección vieja de la lista
 cuadro: libros
 cuadro_color: '#7fa3c6'
 ---
-{% include catalogo-estilos.html %}
-<style>
-  .frase-inicio-centrada {
-    color: var(--color-crema);
-    font-weight: bold;
-    font-size: 1.35rem;
-    text-align: center;
-    padding-bottom: 40px;
-  }
-
-  @media (max-width: 639px) {
-    .frase-inicio-centrada {
-      font-size: 1.10rem;
-      padding-bottom: 25px;
-    }
-  }
-</style>
-
+<div class="fondo-cuadro"></div>
 <div class="w-full">
   <div class="frase-inicio-centrada">
     Cuando no tengo que compararme con nadie soy el mejor en todo.
   </div>
- <style>
-  .texto-colores {
-    font-weight: 700;
-    font-style: italic;
-    animation: cambio-color 8s steps(1, end) infinite;
-  }
-
-  @keyframes cambio-color {
-    0%   { color: #fde047; }
-    25%  { color: #ffffff; }
-    50%  { color: #0f63ee; }
-    75%  { color: #d30c0c; }
-  }
-</style>
-
 <h2
   class="font-special-elite text-lg font-normal text-yellow-300 text-left pb-4"
 >

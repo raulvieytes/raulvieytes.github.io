@@ -1,0 +1,120 @@
+/* La página enlazada desde Instagram */
+body {
+  background: #7f2621; /* el rojo del cuadro, oscurecido como el fondo: se ve mientras carga y detrás de la barra del navegador */
+}
+.fondo-linktree {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  object-fit: cover;
+  filter: brightness(0.65);
+}
+.linktree {
+  /* todo entra sin bajar: el retrato y el aire acompañan el alto de la pantalla */
+  --alto-retrato: clamp(8.5rem, 34svh - 2.75rem, 15rem);
+  --alto-aire: clamp(1.5rem, 4svh, 2rem); /* del círculo a las letras; de las letras al primer enlace, vez y media */
+  --retrato: var(--alto-retrato);
+  --aire: var(--alto-aire);
+  --hueco: 1rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--aire) * 1.5);
+  width: 100%;
+  max-width: 27rem;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-special-elite);
+}
+@supports (width: round(1px, 1px)) { /* píxeles enteros, y pares en el retrato: si no, las letras se corren 1 o 2px */
+  .linktree {
+    --retrato: round(var(--alto-retrato), 2px);
+    --aire: round(var(--alto-aire), 1px);
+  }
+}
+.linktree-firma {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--aire);
+}
+.linktree-retrato {
+  width: var(--retrato);
+  height: auto;
+  border-radius: 50%;
+}
+.linktree h1 {
+  color: white;
+  font-family: var(--font-lacquer);
+  text-transform: lowercase;
+  font-size: 2.625rem;
+  font-weight: 400;
+  line-height: 1;
+  margin-block: -0.625rem -0.25rem; /* la caja llega justo de lo alto de las letras a su base, sin contar el acento ni la gota de la R */
+}
+.linktree ul {
+  display: grid;
+  gap: var(--hueco);
+}
+.linktree li a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.75rem;
+  padding-inline: 1.25rem;
+  border: 2px solid var(--color-tinta);
+  border-radius: 6px;
+  background: var(--color-papel);
+  box-shadow: 4px 4px 0 var(--color-tinta);
+  color: var(--color-tinta);
+  font-size: 1.375rem;
+  line-height: 1;
+  transition: background-color 0.15s, color 0.15s;
+}
+.linktree li svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.linktree li span {
+  transform: translateY(0.16em); /* centra las letras con el ícono: Special Elite deja más aire abajo */
+}
+@media (hover: hover) {
+  .linktree li a:hover {
+    background: var(--color-violeta);
+    color: var(--color-papel);
+  }
+}
+@media (height < 45rem) { /* pantallas bajas: entra todo sin bajar */
+  .linktree {
+    --hueco: 0.75rem;
+  }
+  .linktree li a {
+    height: 3rem;
+  }
+}
+@media (height < 28rem) and (width >= 36rem) { /* celular acostado: retrato a la izquierda, enlaces a la derecha */
+  .linktree {
+    --alto-retrato: clamp(7rem, 60svh - 3.5rem, 13rem);
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 44rem;
+  }
+  .linktree ul {
+    flex: 1;
+  }
+}
+.linktree li a:active {
+  background: var(--color-violeta);
+  box-shadow: none;
+  color: var(--color-papel);
+  translate: 4px 4px;
+}
+.linktree li a:focus-visible {
+  outline: 3px solid var(--color-amarillo);
+  outline-offset: 5px;
+}
