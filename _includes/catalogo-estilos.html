@@ -63,7 +63,7 @@
     object-fit: cover;
   }
   .libro-tapa .desde-abajo {
-    object-position: bottom; /* Kelper: conserva la franja roja de abajo */
+    object-position: bottom; /* Kelper en el celular: conserva la franja roja de abajo */
   }
   @media (width < 40rem) {
     .libro .ficha-titulo {
@@ -85,8 +85,8 @@
       position: relative;
       flex: none;
       order: 0;
-      width: 14rem;
-      min-height: 21rem; /* 2:3; si el texto es más largo, la tapa crece con la tarjeta y se recorta a los costados */
+      width: 38%;
+      min-height: 19rem;
     }
     .libro-tapa img {
       position: absolute;
@@ -94,14 +94,20 @@
       height: 100%;
       aspect-ratio: auto;
     }
+    .libro-tapa .desde-abajo { /* más ancha que alta: se ve el título de la tapa */
+      object-position: top;
+    }
+    .libro-tapa .desde-arriba {
+      object-position: center 25%;
+    }
   }
   @media (width >= 64rem) {
     .libro-texto {
       padding: 2.5rem;
     }
     .libro-tapa {
-      width: 12rem;
-      min-height: 18rem;
+      width: 20rem;
+      min-height: 18.75rem; /* el alto del texto más largo: así miden todas lo mismo */
     }
   }
 </style>
