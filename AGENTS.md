@@ -157,7 +157,7 @@ comment (or painting) on the left, chapters (or text) on the right with previous
 Below 64rem everything is stacked and the page scrolls.
 Same labels in every book: chapters are numbered `1.` (never "Capítulo 1:"; introductions, epilogues and bibliographies have no number), and the index opens with a
 heading in sentence case, without a colon (`Índice de capítulos`). Headings and titles taken from the book keep its own capitals.
-Text is justified and hyphenated; stories fill the width on phones and their painting is never cropped. Chapter PDFs open in the same tab.
+Text is justified and hyphenated; stories fill the width on phones. Their painting fills its card (cropped as needed; whole on `/panoramica/`). Chapter PDFs open in the same tab.
 A book's cover fills the whole page behind the cards (`fondo_imagen`): repeated if it is a small portrait (`mosaico`), or a `fondo-*.webp`
 made from the cover (Kelper: only the lettering; Anotaciones: the part without lettering). There the navbar gets a stronger background.
 Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
