@@ -1,11 +1,11 @@
 - title: Libros
   url: /
   target: _self
-- title: Acerca de mí
-  url: /acerca-de-mi
-  target: _self
 - title: Panorámica
   url: /panoramica/
+  target: _self
+- title: Acerca de mí
+  url: /acerca-de-mi
   target: _self
 - title: Instagram
   url: https://www.instagram.com/raul.vieytes/
