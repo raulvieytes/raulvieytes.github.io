@@ -1,130 +1,149 @@
 ---
 layout: root
 ---
+<style>
+  body {
+    background: #7f2621; /* el rojo del cuadro, oscurecido como el fondo: se ve mientras carga y detrás de la barra del navegador */
+  }
+  .fondo-linktree {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100lvh;
+    object-fit: cover;
+    filter: brightness(0.65);
+  }
+  .linktree {
+    /* todo entra sin bajar: el retrato y el aire acompañan el alto de la pantalla */
+    --alto-retrato: clamp(8.5rem, 34svh - 2.75rem, 15rem);
+    --alto-aire: clamp(1.5rem, 4svh, 2rem); /* del círculo a las letras; de las letras al primer enlace, vez y media */
+    --retrato: var(--alto-retrato);
+    --aire: var(--alto-aire);
+    --hueco: 1rem;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--aire) * 1.5);
+    width: 100%;
+    max-width: 27rem;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-special-elite);
+  }
+  @supports (width: round(1px, 1px)) { /* píxeles enteros, y pares en el retrato: si no, las letras se corren 1 o 2px */
+    .linktree {
+      --retrato: round(var(--alto-retrato), 2px);
+      --aire: round(var(--alto-aire), 1px);
+    }
+  }
+  .linktree-firma {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--aire);
+  }
+  .linktree-retrato {
+    width: var(--retrato);
+    height: auto;
+    border-radius: 50%;
+  }
+  .linktree h1 {
+    color: white;
+    font-family: var(--font-lacquer);
+    font-size: 2.625rem;
+    font-weight: 400;
+    line-height: 1;
+    margin-block: -0.625rem -0.25rem; /* la caja llega justo de lo alto de las letras a su base, sin contar el acento ni la gota de la R */
+  }
+  .linktree ul {
+    display: grid;
+    gap: var(--hueco);
+  }
+  .linktree li a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 3.75rem;
+    padding-inline: 1.25rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: 6px;
+    background: var(--color-papel);
+    box-shadow: 4px 4px 0 var(--color-tinta);
+    color: var(--color-tinta);
+    font-size: 1.375rem;
+    line-height: 1;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .linktree li svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .linktree li span {
+    transform: translateY(0.16em); /* centra las letras con el ícono: Special Elite deja más aire abajo */
+  }
+  @media (hover: hover) {
+    .linktree li a:hover {
+      background: var(--color-violeta);
+      color: var(--color-papel);
+    }
+  }
+  @media (height < 45rem) { /* pantallas bajas: entra todo sin bajar */
+    .linktree {
+      --hueco: 0.75rem;
+    }
+    .linktree li a {
+      height: 3rem;
+    }
+  }
+  @media (height < 28rem) and (width >= 36rem) { /* celular acostado: retrato a la izquierda, enlaces a la derecha */
+    .linktree {
+      --alto-retrato: clamp(7rem, 60svh - 3.5rem, 13rem);
+      flex-direction: row;
+      align-items: center;
+      gap: 2.5rem;
+      max-width: 44rem;
+    }
+    .linktree ul {
+      flex: 1;
+    }
+  }
+  .linktree li a:active {
+    background: var(--color-violeta);
+    box-shadow: none;
+    color: var(--color-papel);
+    translate: 4px 4px;
+  }
+  .linktree li a:focus-visible {
+    outline: 3px solid var(--color-amarillo);
+    outline-offset: 5px;
+  }
+</style>
 
-<div class="flex flex-col item-center justify-center space-y-8 flex-1">
-    <img
-        src="/assets/img/background.png"
-        alt="Background"
-        class="absolute inset-0 w-full h-full object-cover -z-10 brightness-90"
-    />
-    <div class="max-w-60 mx-auto space-y-6">
-        <img
-            src="https://images.unsplash.com/vector-1742118848550-cafc9d362a98?q=80&w=1674&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="Raúl Vieytes"
-            class="rounded-full size-40 object-cover mx-auto aspect-square"
-        />
-        <h1
-            class="font-yuji-boku text-4xl text-center text-white font-extrabold"
-        >
-            Raúl Vieytes
-        </h1>
-    </div>
-    <ul class="space-y-4 w-full text-2xl font-medium font-special-elite px-12">
-        <li>
-            <a
-                href="/"
-                class="flex items-center gap-4 border rounded-md px-6 py-4 w-full bg-white shadow-[5px_5px_0_rgba(0,0,0,1)]"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-scroll-text-icon lucide-scroll-text"
-                >
-                    <path d="M15 12h-5" />
-                    <path d="M15 8h-5" />
-                    <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-                    <path
-                        d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"
-                    />
-                </svg>
-                <span>Cuentos</span>
-            </a>
-        </li>
-        <li>
-            <a
-                href="/"
-                class="flex items-center gap-4 border rounded-md px-6 py-4 w-full bg-white shadow-[5px_5px_0_rgba(0,0,0,1)]"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-book-marked-icon lucide-book-marked"
-                >
-                    <path d="M10 2v8l3-3 3 3V2" />
-                    <path
-                        d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
-                    />
-                </svg>
-                <span>Libros</span>
-            </a>
-        </li>
-        <li>
-            <a
-                href="https://instagram.com/{{ site.instagram }}"
-                target="_blank"
-                class="flex items-center gap-4 border rounded-md px-6 py-4 w-full bg-white shadow-[5px_5px_0_rgba(0,0,0,1)]"
-            >
-                <svg
-                    fill="#000000"
-                    width="24"
-                    height="24"
-                    viewBox="4 4 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <g>
-                        <path
-                            d="M22.3,8.4c-0.8,0-1.4,0.6-1.4,1.4c0,0.8,0.6,1.4,1.4,1.4c0.8,0,1.4-0.6,1.4-1.4C23.7,9,23.1,8.4,22.3,8.4z"
-                        />
-
-                        <path
-                            d="M16,10.2c-3.3,0-5.9,2.7-5.9,5.9s2.7,5.9,5.9,5.9s5.9-2.7,5.9-5.9S19.3,10.2,16,10.2z M16,19.9c-2.1,0-3.8-1.7-3.8-3.8c0-2.1,1.7-3.8,3.8-3.8c2.1,0,3.8,1.7,3.8,3.8C19.8,18.2,18.1,19.9,16,19.9z"
-                        />
-
-                        <path
-                            d="M20.8,4h-9.5C7.2,4,4,7.2,4,11.2v9.5c0,4,3.2,7.2,7.2,7.2h9.5c4,0,7.2-3.2,7.2-7.2v-9.5C28,7.2,24.8,4,20.8,4z M25.7,20.8c0,2.7-2.2,5-5,5h-9.5c-2.7,0-5-2.2-5-5v-9.5c0-2.7,2.2-5,5-5h9.5c2.7,0,5,2.2,5,5V20.8z"
-                        />
-                    </g>
-                </svg>
-                <span>Instagram</span>
-            </a>
-        </li>
-        <li>
-            <a
-                href="mailto:{{ site.email }}"
-                class="flex items-center gap-4 border rounded-md px-6 py-4 w-full bg-white shadow-[5px_5px_0_rgba(0,0,0,1)]"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-mail-icon lucide-mail"
-                >
-                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                </svg>
-                <span>Email</span>
-            </a>
-        </li>
-    </ul>
-</div>
+<img class="fondo-linktree" src="/assets/img/fondo-linktree.webp" alt="" width="1043" height="1508" fetchpriority="high" />
+<main class="linktree">
+  <div class="linktree-firma">
+    <img class="linktree-retrato" src="/assets/img/avatar-raul.svg" alt="Retrato dibujado de Raúl Vieytes" width="400" height="400" />
+    <h1>Raúl Vieytes</h1>
+  </div>
+  <!-- Los mismos enlaces del menú, de _data/navigation.yaml. Íconos de Lucide (licencia ISC), según la dirección -->
+  <ul>
+    {% for nav in site.data.navigation %}
+    <li>
+      <a href="{{ nav.url }}" target="{{ nav.target }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {% if nav.url == '/' %}<path d="M10 2v8l3-3 3 3V2" /><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+          {% elsif nav.url contains 'acerca' %}<circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" />
+          {% elsif nav.url contains 'panoramica' %}<path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+          {% elsif nav.url contains 'instagram' %}<rect width="20" height="20" x="2" y="2" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" />
+          {% elsif nav.url contains 'mailto' %}<rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          {% else %}<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />{% endif %}
+        </svg>
+        <span>{{ nav.title }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</main>

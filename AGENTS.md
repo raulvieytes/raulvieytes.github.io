@@ -27,7 +27,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | To change | Edit |
 | --- | --- |
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
-| Previous / catalogue / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
+| Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, waiting colour, light copies | `_includes/imagen.html`; see "Pictures" |
 | One book's page: comment, chapter list, colours, background | Front matter and text of `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
 | Layout of all book pages; of all story pages | `_layouts/libro.html`; `_layouts/post.html`. Both use the `.obra` styles in `_tailwind.css` |
@@ -35,8 +35,9 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
 | Navbar, phone menu (the site has no footer) | `_includes/header.html`, `navigation.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
+| `/linktree`, the page linked from Instagram | `linktree.html`; see "Linktree" |
 | Colours | `@theme static` in `_tailwind.css`; see "Colours" |
-| Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata` |
+| Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata`. The name (navbar, `/linktree`) is in Lacquer, `font-lacquer`: the file has only the letters of "Raúl Vieytes", so for any other text subset it again from the full font |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
 **`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
@@ -85,7 +86,7 @@ same name, delete its copies first. Without it the page still works with the ori
 
 ### Rename a menu item
 `_data/navigation.yaml`, and the `title:` of the page itself. The current page is marked by comparing `page.url` with `url:`
-in `_includes/navigation.html`, so keep both equal. `linktree.html` has its own labels.
+in `_includes/navigation.html`, so keep both equal. `/linktree` takes its links from the same file.
 
 ### Change the backgrounds of `/` and `/panoramica/`
 Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho-hd` (3840 px wide) and `alto-hd`
@@ -126,7 +127,8 @@ Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lect
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
 The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
-of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem above from 64rem up; below that width the gap under the cards is a margin above the navigation bar; stories, no gaps on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+of their own. `--aire-pie` is 5rem below 64rem, between the last card and the end of the page or the navigation bar, and 3rem above that.
+The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem above from 64rem up; below that width `.contenido` also leaves room for the navigation bar; stories, no gaps on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
@@ -137,12 +139,21 @@ under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias w
 Panorámica cards take the violet of Libros on hover. The two are styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
 
 ### Navbar
-Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
+Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu, used below 56rem because the five links do not fit there, continues the bar, full width, rows of equal height. Do not give
 `header` or `nav` a background in a page's `<style>`: it covers that one. The small `translateY` values centre
-the letters, which these fonts draw off-centre.
+the letters with the seal, which these fonts draw off-centre: measure the ink again if a font or size changes.
+
+### Linktree
+Same links, names and order as the menu, from `_data/navigation.yaml`. The icon is chosen by address inside `linktree.html` (Lucide, ISC licence); an address it does not know
+gets an arrow. The page is opened mostly on phones, from Instagram: everything must fit without scrolling, also at 320x568, and stay light. Sizes are whole pixels and the labels have a
+`translateY` in em, so that the letters are centred with the icons: measure again if the font changes. The portrait (`avatar-raul.svg`) is adapted
+from a free Unsplash illustration by Alvaro Montoro (https://unsplash.com/illustrations/a-cartoon-illustration-of-a-man-with-a-mustache-6LiLBPBYQpM, Unsplash License), redrawn to look like the photo of
+Acerca de mí: no RV seal, no border. The gap from the circle to the letters of the name is `--aire`, and from the letters to the first link one and a half times that: the negative margins of the `h1` trim its box to
+the letters, so measure them again if the font or its size changes. The name has no shadow: the `brightness` of the background is what keeps it readable.
+`fondo-linktree.webp`, the background, is one of Raúl's paintings.
 
 ### Change the contact email
-`about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.
+`about.md` (twice on one line) and `email:` in `_config.yml` (still a placeholder, and no page uses it).
 
 ## Traps
 - **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
@@ -161,10 +172,14 @@ Text is justified and hyphenated; stories fill the width on phones. Their painti
 Behind the cards, a small motif repeated (`fondo_imagen` + `mosaico`), never one picture blown up, whose subject the cards would hide: the cover, or a `fondo-*` file
 (Kelper: the lettering of its cover in flat black and red on a transparent background, with the K and the R completed, because the printed cover cuts them; Historias: the eye of its painting, on coloured squares; Fríticos: a chessboard in teal and light blue, with the six pieces; Anotaciones: days of a calendar that fall, cut from the paintings, drawn once and not repeated). There the navbar gets a stronger background.
 The years of Anotaciones are drawn by `_includes/gurullos.html` (`dibujo: 'gurullos'`): the line tangles more each year, and a new year needs only its line in `indice`.
-Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
+Previous and next (`.libro-nav`), nothing else (the catalogue and Panorámica are in the navbar), each keep to their own side, also when the other is missing (then, below 64rem, the link fills the bar), and always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
 column above that, with a fixed height. With a mouse, from 64rem up, a small script in `root.html` changes the page in place, so the button under a still
 cursor stays lit; without it they are ordinary links. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
 taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
+
+Below 64rem that bar is `fixed`, in `barra`, and carries on behind the phone's gesture bar. Do not make it sticky, and keep its `bottom` formula, which Chrome for Android
+follows without jumps (developer.chrome.com/docs/css-ui/edge-to-edge). There `html` is `barra` too, because browsers paint their own strip with the page's background; `--fondo` is painted
+by `body::before`. `--borde` is the height of the gesture bar; the viewport is `viewport-fit=cover`, so anything else fixed to an edge must leave room for it.
 
 Keep a page's `<style>` before its content, and fonts on the site itself (not Google Fonts): either one moved makes the text
 jump while loading.

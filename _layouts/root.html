@@ -2,14 +2,15 @@
 <html lang="{{ site.lang | default: 'es-ES' }}">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- cover: la página llega siempre hasta el borde de la pantalla, también detrás de la barra de gestos. Ver .libro-nav -->
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>{{ site.title }}</title>
         <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" />
 
         <!-- Las fuentes se piden junto con los estilos, no después: así el texto no parpadea -->
-        <link rel="preload" href="{{ '/assets/fonts/literata.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+        {% unless page.url contains '/linktree' %}<link rel="preload" href="{{ '/assets/fonts/literata.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endunless %}
         <link rel="preload" href="{{ '/assets/fonts/special-elite.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="{{ '/assets/fonts/yuji-boku.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="{{ '/assets/fonts/lacquer-nombre.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
         {% if page.url == '/' %}<link rel="preload" href="{{ '/assets/fonts/literata-cursiva.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endif %}
 
         <link
