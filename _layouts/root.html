@@ -10,7 +10,7 @@
         <!-- Las fuentes se piden junto con los estilos, no después: así el texto no parpadea -->
         {% unless page.url contains '/linktree' %}<link rel="preload" href="{{ '/assets/fonts/literata.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endunless %}
         <link rel="preload" href="{{ '/assets/fonts/special-elite.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="{{ '/assets/fonts/lacquer-nombre.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="{{ '/assets/fonts/lacquer.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
         {% if page.url == '/' %}<link rel="preload" href="{{ '/assets/fonts/literata-cursiva.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endif %}
 
         <link

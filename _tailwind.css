@@ -2,13 +2,13 @@
 
 /* Fuentes libres, guardadas en assets/fonts (licencias ahí mismo). root.html precarga las tres
    principales para que el texto no parpadee al cargar. */
-/* Lacquer trae solo las letras de "Raúl Vieytes" */
+/* Lacquer trae solo las letras de "Raúl Vieytes" y de "raúl vieytes" */
 @font-face {
     font-family: "Lacquer";
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url("/assets/fonts/lacquer-nombre.woff2") format("woff2");
+    src: url("/assets/fonts/lacquer.woff2") format("woff2");
 }
 
 @font-face {
@@ -102,7 +102,7 @@
 }
 
 @theme {
-    --font-lacquer: "Lacquer", sans-serif; /* solo el nombre, en la barra y en /linktree */
+    --font-lacquer: "Lacquer", sans-serif; /* solo el nombre, en la barra y en /linktree, en minúsculas (lowercase): así la R y la V son finas como el resto */
     --font-special-elite: "Special Elite", monospace; /* títulos y menú */
     --font-literata: "Literata", serif; /* textos */
     --font-sans: var(--font-literata); /* la clase font-sans también usa Literata */
