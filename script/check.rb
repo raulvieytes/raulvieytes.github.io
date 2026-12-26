@@ -124,6 +124,8 @@ Dir.mktmpdir do |out|
   photos = YAML.safe_load(File.read("_data/imagenes.yaml"))
   used = books.map { |b| b["tapa"] } + chapters.keys.flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("{*.html,about.md,_layouts/*.html,_libros/*.html}").flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("_posts/*.md").map { |f| File.read(f)[/^image: *["']?(.+?)["']?\s*$/, 1] }
   used.compact.uniq.reject { |p| photos[p] }.each { |p| warnings << "#{p}: not in imagenes.yaml, run script/imagenes.mjs" }
+  soft = YAML.safe_load(File.read("_data/fondos.yaml"))
+  Dir.glob("_libros/*.html").each { |f| b = front.(f); warnings << "#{f}: its background is not in fondos.yaml, run script/fondos.mjs" if b["fondo_imagen"] && !soft[b["carpeta"]] }
 end
 
 warnings.each { |w| puts "WARN  #{w}" }

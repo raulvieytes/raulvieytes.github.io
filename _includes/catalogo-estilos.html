@@ -52,7 +52,7 @@
     object-fit: cover;
   }
   .libro-tapa .desde-abajo {
-    object-position: bottom; /* Kelper en el celular: conserva la franja roja de abajo */
+    --lugar: bottom; /* Kelper en el celular: conserva la franja roja de abajo */
   }
   @media (width < 40rem) {
     .libro .ficha-titulo {
@@ -84,10 +84,10 @@
       aspect-ratio: auto;
     }
     .libro-tapa .desde-abajo { /* más ancha que alta: se ve el título de la tapa */
-      object-position: top;
+      --lugar: top;
     }
     .libro-tapa .desde-arriba {
-      object-position: center 25%;
+      --lugar: center 25%;
     }
   }
   @media (width >= 64rem) {

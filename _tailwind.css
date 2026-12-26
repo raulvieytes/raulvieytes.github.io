@@ -302,23 +302,10 @@ html {
   margin-top: calc(var(--simbolos-alto) + 0.75rem); /* deja ver los símbolos entre la frase y las tarjetas */
 }
 
-/* Fotos: mientras cargan, su lugar late con el color de cada una. Ver _includes/imagen.html */
+/* Fotos: mientras cargan se ve su copia mínima (_includes/imagen.html), en el mismo lugar. Si la foto se recorta, qué parte queda lo dice --lugar, para las dos */
 .carga {
-    background-color: var(--tono, var(--color-arena));
-    animation: carga 0.9s ease-in-out infinite alternate;
-}
-.carga.cargada {
-    animation: none;
-}
-@keyframes carga {
-    to {
-        background-color: color-mix(in srgb, var(--tono, var(--color-arena)) 65%, white);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .carga {
-        animation: none;
-    }
+    background: var(--color-arena) var(--previa, none) var(--lugar, center) / cover no-repeat;
+    object-position: var(--lugar, center);
 }
 
 /* Páginas de los libros (_layouts/libro.html). Los cuentos y los capítulos tienen la suya: assets/css/lector.css.

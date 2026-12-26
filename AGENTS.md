@@ -41,7 +41,7 @@ The person who asks may not program: talk to them in plain words, in their langu
 | --- | --- |
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
-| Pictures: reserved space, waiting colour, light copies | `_includes/imagen.html`; see "Pictures" |
+| Pictures: reserved space, soft copy while loading, light copies | `_includes/imagen.html`; see "Pictures" |
 | One book's page: comment, chapter list, colours, background | Front matter and text of `_libros/<book>.html` |
 | Layout of all book pages | `_layouts/libro.html`, with the `.obra` styles in `_tailwind.css` |
 | Reading page of the stories and chapters | `_includes/lector.html`, filled by `_layouts/post.html` and `_layouts/lectura.html`; `assets/css/lector.css`, `assets/js/lector.js`. See "Reading pages" |
@@ -72,12 +72,14 @@ The other pages go through `_layouts/root.html` → `default.html` → `post.htm
 3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`, and then do "Pictures" below.
 
 ### Pictures
-Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), pulses in the
-picture's average colour while loading, and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
+Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), shows a tiny soft
+copy while loading (`previa`, written inside the page), and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
 Bring a new photo in with `node script/foto.mjs "photo.png" new-name`: upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.
 After adding or changing a picture, story image or cover, run `node script/revisar.mjs` (it runs `script/imagenes.mjs` and the check). It keeps existing copies: if you replace a file under the
 same name, delete its copies first. Without it the page still works with the original file, and the check warns.
 The copies are 700, 1080 and up to 1400 px wide (a small picture is copied only if it is heavy). `sizes` must say the width at which the picture is really shown, margins included, or phones download more than they need.
+
+If a style crops a photo, choose the part that shows with `--lugar`, not `object-position`: it places the photo and its soft copy together.
 
 ### Add a story
 `script/cuento.mjs` makes the file from the author's document (steps in the `agregar-cuento` skill). What it writes, in `_posts/YYYY-MM-DD-slug.md`:
@@ -118,8 +120,9 @@ the painting was enlarged and cleaned, and 600 rows of texture from its own top 
   `sharp` or `avifenc`. Then look at the header, the menu and the phrases, which sit directly on the painting.
 
 ### Fast backgrounds
-The big ones (`/`, `/panoramica/`, Mastoraba, Anotaciones) show at once a tiny copy written inside the page (`_data/fondos.yaml`), until the real one covers it. Phones get a lighter file (`-movil`, `fondo_movil` in a book), never narrower than their screen: the painting would grow.
-- After replacing one, run `node script/fondos.mjs <libros|pano|mastoraba|anotaciones>`: it remakes both (Mastoraba has no phone file). Without it, phones or the first instant show the old picture.
+They all show at once a tiny copy written inside the page (`_data/fondos.yaml`), until the real one covers it. On `/`, `/panoramica/` and Anotaciones, phones get a lighter file (`-movil`, `fondo_movil` in a book), never narrower than their screen: the painting would grow.
+- `node script/revisar.mjs` remakes the tiny copies. After replacing one of those three, run also `node script/fondos.mjs <libros|pano|anotaciones>`, for its phone file. Without them, phones or the first instant show the old picture.
+- A background cannot be transparent: its soft copy, underneath, would show through.
 - `root.html` preloads the background. The `media` of the preloads and of the styles must match, or two files are downloaded.
 - Do not give the background `fetchpriority="high"`: it delays the first cover. The covers after the first have `baja` instead (`imagen.html`).
 - A script in `root.html` asks for the background of a page when its link is pointed at with a mouse or the phone menu opens. It reads that page's preloads, so there is no list to keep.

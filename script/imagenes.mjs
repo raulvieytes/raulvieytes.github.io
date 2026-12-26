@@ -1,4 +1,4 @@
-// Prepara las fotos del sitio: medidas, color de espera y copias livianas en assets/img/chicas/ (los originales no se tocan).
+// Prepara las fotos del sitio: medidas, copia mínima (se ve mientras carga) y copias livianas en assets/img/chicas/ (los originales no se tocan).
 // Uso: node script/imagenes.mjs
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { herramientas } from "./comun.mjs";
@@ -30,15 +30,8 @@ const bloques = await Promise.all(
   [...usadas].sort().map(async (src) => {
     const foto = sharp(await sharp(`.${src}`).rotate().toBuffer());
     const { width, height } = await foto.metadata();
-    const { data } = await foto
-      .clone()
-      .resize(1, 1)
-      .removeAlpha()
-      .toColourspace("srgb")
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    const color = "#" + [...data.subarray(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join("");
-    let texto = `"${src}":\n  ancho: ${width}\n  alto: ${height}\n  color: "${color}"\n`;
+    const previa = await foto.clone().resize(64).avif({ quality: 40, effort: 9, chromaSubsampling: "4:4:4" }).toBuffer();
+    let texto = `"${src}":\n  ancho: ${width}\n  alto: ${height}\n  previa: data:image/avif;base64,${previa.toString("base64")}\n`;
     // Una foto chica solo se copia si pesa: con su mismo ancho y mejor calidad
     const chica = width <= 700;
     const anchos = chica ? (statSync(`.${src}`).size > 60_000 ? [width] : []) : [700, ...(width >= 1240 ? [1080] : []), Math.min(1400, width)];

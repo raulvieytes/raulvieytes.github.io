@@ -35,12 +35,6 @@
         <!-- Pide de antemano la página anterior o la siguiente cuando el dedo o el mouse va hacia el botón -->
         <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".lector-nav a, .lector-sigue, .libro-nav a"},"eagerness":"moderate"}]}</script>
 
-        <!-- Apaga la espera de cada foto cuando termina de cargar (o falla) -->
-        <script>
-            for (const fin of ["load", "error"])
-                document.addEventListener(fin, (e) => e.target.classList?.contains("carga") && e.target.classList.add("cargada"), true);
-        </script>
-
         <!-- Al abrir el menú, o al apuntar un enlace con el mouse, ya se pide el fondo de esa página -->
         <script>
             const pedidas = new Set([location.pathname]);
