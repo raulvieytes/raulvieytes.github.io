@@ -13,7 +13,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 ```
 
 - `script/check.rb` must end with `0 error(s)`. It finds broken links, images and anchors (also wrong case),
-  stories that are skipped or lack a title or image, incomplete books, chapters that do not match their book's `indice`, and pictures without measures.
+  stories that are skipped or lack a title or image, incomplete books, chapters that do not match their book's `indice`, pictures without measures, pages without the preview of shared links, and material without an origin.
   Three `WARN` lines are expected (Antágono and Pobreza, "Próximamente", and the origins to confirm): fix any other. If the build fails, the reason is above the `from …` lines.
 - A YAML error in a page stops the build (`strict_front_matter` in `_config.yml`), and so does a Tailwind error: the deploy fails and the old site stays up.
 - Two workflows: `jekyll.yml` deploys, and stops only if the build fails, the stylesheet is empty or some material has no origin ("Assets"); `control.yml` runs the
@@ -44,6 +44,7 @@ The person who asks may not program: talk to them in plain words, in their langu
 | Backgrounds | `cuadro` (`/`, `/panoramica/`, `404.html`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, soft copy while loading, light copies | `_includes/imagen.html`; see "Pictures" |
+| Preview of shared links (WhatsApp, Facebook, X): picture, title, opening words | `_includes/compartir.html`, `script/compartir.mjs`; see "Shared links" |
 | One book's page: comment, chapter list, colours, background | Front matter and text of `_libros/<book>.html` |
 | Layout of all book pages | `_layouts/libro.html`, with the `.obra` styles in `_tailwind.css` |
 | Reading page of the stories and chapters | `_includes/lector.html`, filled by `_layouts/post.html` and `_layouts/lectura.html`; `assets/css/lector.css`, `assets/js/lector.js`; see the `diseno` skill |
@@ -77,11 +78,17 @@ The other pages go through `_layouts/root.html` → `default.html` → `post.htm
 Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), shows a tiny soft
 copy while loading (`previa`, written inside the page), and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
 Bring a new photo in with `node script/foto.mjs "photo.png" new-name --origen 'Pintura de Raúl Vieytes'` (where it comes from, and its licence if it is not the author's; see "Assets"): upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.
-After adding or changing a picture, story image or cover, run `node script/revisar.mjs` (it runs `script/imagenes.mjs` and the check). It keeps existing copies: if you replace a file under the
+After adding or changing a picture, story image or cover, run `node script/revisar.mjs` (it runs `script/imagenes.mjs`, `script/fondos.mjs`, `script/compartir.mjs` and the check). It keeps existing copies: if you replace a file under the
 same name, delete its copies first. Without it the page still works with the original file, and the check warns.
 The copies are 700, 1080 and up to 1400 px wide (a small picture is copied only if it is heavy). `sizes` must say the width at which the picture is really shown, margins included, or phones download more than they need.
 
 If a style crops a photo, choose the part that shows with `--lugar`, not `object-position`: it places the photo and its soft copy together.
+
+### Shared links
+`_includes/compartir.html` writes the preview tags of every page except `404.html`. The words are always the author's, never written for the preview: the first 200 letters of a story or chapter
+(without headings or epigraph), the blurb of a book, the phrase of `/` and `/panoramica/`. The picture is the story's `image`, the book's `tapa`, or `compartir:` in the front matter of the other pages.
+`script/compartir.mjs`, run by `script/revisar.mjs`, makes its 1200x630 JPG in `assets/img/compartir/`: covers and photos whole, paintings filling it. So a new story, book or cover needs no extra step, and the check fails if the JPG is missing.
+It keeps the ones that exist: if you replace a picture under the same name, delete its JPG first. The apps remember a preview for days: a link already shared may go on showing the old one.
 
 ### Add a story
 `script/cuento.mjs` makes the file from the author's document (steps in the `agregar-cuento` skill). What it writes, in `_posts/YYYY-MM-DD-slug.md`:

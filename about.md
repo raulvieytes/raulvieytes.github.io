@@ -2,6 +2,7 @@
 layout: about
 estilos: acerca
 permalink: /acerca-de-mi
+compartir: /assets/img/foto-raul.jpeg
 ---
 
 Esta podría ser la autobiografía de quien hace más de diez años expulsó de sí a la primera persona. En el espacio vacante que ha quedado se alojan -más o menos de paso- cantidades de sujetos individuales muy distintos. Algunos pueden manifestarse en público, no la mayoría (tampoco tienen buenas razones para hacerlo).

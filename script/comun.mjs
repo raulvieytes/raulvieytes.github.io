@@ -123,6 +123,7 @@ export function revisar(libro, ...pdfs) {
   const pasos = [
     ["pictures", nodo("script/imagenes.mjs")],
     ["backgrounds", nodo("script/fondos.mjs")],
+    ["pictures of shared links", nodo("script/compartir.mjs")],
   ];
   if (libro) pasos.push(["letters against the PDF", nodo("script/lectura/verificar.mjs", libro, ...pdfs)]);
   const r = correr("bundle", "exec", "ruby", "script/check.rb");

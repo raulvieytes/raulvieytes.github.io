@@ -4,7 +4,8 @@
         <meta charset="utf-8" />
         <!-- cover: la página llega siempre hasta el borde de la pantalla, también detrás de la barra de gestos. Ver .libro-nav -->
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>{% if page.collection == 'capitulos' %}{% include capitulo.html %}{% if capitulo.numero %}{{ capitulo.numero }} {% endif %}{{ capitulo.titulo | escape }} · {{ obra.title | escape }} · {% elsif page.collection == 'posts' %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+        <title>{% if page.collection == 'capitulos' %}{% include capitulo.html %}{% if capitulo.numero %}{{ capitulo.numero }} {% endif %}{{ capitulo.titulo | escape }} · {{ obra.title | escape }} · {% elsif page.collection == 'posts' %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>{% unless page.url == '/404.html' %}
+        {% include compartir.html %}{% endunless %}
         <link rel="icon" href="/favicon.ico" />
 
         <!-- Las fuentes se piden junto con los estilos, no después: así el texto no parpadea -->

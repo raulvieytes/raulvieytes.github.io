@@ -60,6 +60,16 @@ Dir.mktmpdir do |out|
     text.scan(/\ssrcset\s*=\s*(?:"([^"]*)"|'([^']*)')/i).each do |m|
       refs.concat(m.compact.first.split(/,\s+/).map { |c| c.strip.sub(/\s+[\d.]+[wx]\z/, "") })
     end
+    # Preview of shared links (_includes/compartir.html): every page but the 404 and the redirects
+    unless page == "/404.html" || text.include?('http-equiv="refresh"')
+      metas = text.scan(/<meta (?:property|name)="([^"]+)" content="([^"]*)"/).to_h
+      wanted = %w[og:title og:type og:url og:image og:image:alt twitter:card]
+      wanted += %w[description og:description] unless page == "/linktree.html"
+      wanted.each { |k| errors << "#{page}: no #{k} for shared links" if metas[k].to_s.strip.empty? }
+      errors << "#{page}: no canonical" unless text.include?('<link rel="canonical"')
+      image = metas["og:image"].to_s
+      errors << "#{page}: no picture for shared links (#{File.basename(image)}), run node script/revisar.mjs" unless image.empty? || files[norm.(image.sub(OWN, ""))]
+    end
     refs.map { |r| CGI.unescapeHTML(r) }.uniq.each { |r| check.(page, r, true) }
     css_urls.(CGI.unescapeHTML(text)).uniq.each { |r| check.(page, r, false) }
   end

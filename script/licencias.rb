@@ -9,9 +9,9 @@ PENDING = "A confirmar"
 def licencias(out)
   errors = []
   origins = YAML.safe_load(File.read("_data/origenes.yaml"))
-  # Books and the site's own styles are not listed; light copies belong to their original
+  # Books and the site's own styles are not listed; copies belong to their original
   names = Dir.glob("assets/**/*").select { |f| File.file?(f) }.map { |f| f.delete_prefix("assets/").unicode_normalize(:nfc) }
-             .reject { |f| f.match?(%r{\A(?:pdf/|css/|img/chicas/|fonts/LICENCIA-)}) }
+             .reject { |f| f.match?(%r{\A(?:pdf/|css/|img/(?:chicas|compartir)/|fonts/LICENCIA-)}) }
   names.each do |f|
     next if origins.any? { |k, v| File.fnmatch(k, f) && !v.to_s.strip.empty? }
 
