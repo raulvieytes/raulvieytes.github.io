@@ -369,6 +369,9 @@ h1.obra-banda {
     text-align: justify;
     hyphens: auto;
 }
+.obra-autor + .obra-comentario {
+    padding-top: 0.5rem;
+}
 .obra-comentario img {
     width: 100%;
     margin-top: 1.25rem;
@@ -522,8 +525,11 @@ h1.obra-banda {
     .obra-comentario {
         padding-block: 1.5rem 1.75rem;
     }
+    .obra-autor {
+        padding-top: 1.5rem;
+    }
     .obra-autor + .obra-comentario {
-        padding-top: 0.75rem;
+        padding-top: 0.5rem;
     }
     .obra-texto {
         padding: 2.5rem;
