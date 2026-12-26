@@ -27,7 +27,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | To change | Edit |
 | --- | --- |
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
-| Previous / catalogue / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
+| Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, waiting colour, light copies | `_includes/imagen.html`; see "Pictures" |
 | One book's page: comment, chapter list, colours, background | Front matter and text of `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
 | Layout of all book pages; of all story pages | `_layouts/libro.html`; `_layouts/post.html`. Both use the `.obra` styles in `_tailwind.css` |
@@ -172,7 +172,7 @@ Text is justified and hyphenated; stories fill the width on phones. Their painti
 Behind the cards, a small motif repeated (`fondo_imagen` + `mosaico`), never one picture blown up, whose subject the cards would hide: the cover, or a `fondo-*` file
 (Kelper: the lettering of its cover in flat black and red on a transparent background, with the K and the R completed, because the printed cover cuts them; Historias: the eye of its painting, on coloured squares; Fríticos: a chessboard in teal and light blue, with the six pieces; Anotaciones: days of a calendar that fall, cut from the paintings, drawn once and not repeated). There the navbar gets a stronger background.
 The years of Anotaciones are drawn by `_includes/gurullos.html` (`dibujo: 'gurullos'`): the line tangles more each year, and a new year needs only its line in `indice`.
-Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
+Previous and next (`.libro-nav`), nothing else (the catalogue and Panorámica are in the navbar), each keep to their own side, also when the other is missing (then, below 64rem, the link fills the bar), and always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
 column above that, with a fixed height. With a mouse, from 64rem up, a small script in `root.html` changes the page in place, so the button under a still
 cursor stays lit; without it they are ordinary links. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
 taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
