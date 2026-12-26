@@ -24,8 +24,8 @@ them, from `cuadro` and `cuadro_color` in the front matter of the page. They are
 the painting was enlarged and cleaned, and 600 rows of texture from its own top strip were added above, so that the painted symbols fall **below** the phrase instead of behind it. The original `cuadro-*` files are untouched.
 
 - `.fondo-cuadro` in `_tailwind.css` places the image; its numbers (892, 1076, 3079 x 3080, at the scale of the original painting) are the position of the symbols in it.
-- `404.html` shares the background of `/` (`cuadro: libros`).
-- Each page sets `--simbolos` (`assets/css/inicio.css`, `panoramica.css`, `no-encontrada.css`), the height where the symbols start. If a phrase, its size or the navbar changes, adjust it.
+- `404.html` has no background picture: a plain wall colour and one whole painting (`assets/css/no-encontrada.css`).
+- Each page sets `--simbolos` (`assets/css/inicio.css`, `panoramica.css`), the height where the symbols start. If a phrase, its size or the navbar changes, adjust it.
 - `.bajo-simbolos` leaves the gap for the symbols above the first card.
 - For a new image: AVIF with 4:4:4 colour, quality 50 to 60 (WebP and ordinary JPEG smear the purple lettering), under about
   1 MB. The names come from `cuadro` in the front matter (`fondo-<cuadro>-ancho-hd` and `-alto-hd`, each `.avif` and `.webp`). For a new name: change `cuadro` and `cuadro_color` (its main colour), rename the entry in `script/fondos.mjs`, run it with that name and delete the old files. `sips` cannot make AVIF 4:4:4; use

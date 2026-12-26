@@ -41,7 +41,7 @@ The person who asks may not program: talk to them in plain words, in their langu
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
 | Phrases at the top of `/` and `/panoramica/` | `index.html`, `panoramica.html` |
 | Styles of one page | `assets/css/<name>.css`, chosen with `estilos:` in its front matter |
-| Backgrounds | `cuadro` (`/`, `/panoramica/`, `404.html`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
+| Backgrounds | `cuadro` (`/`, `/panoramica/`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, soft copy while loading, light copies | `_includes/imagen.html`; see "Pictures" |
 | Preview of shared links (WhatsApp, Facebook, X): picture, title, opening words | `_includes/compartir.html`, `script/compartir.mjs`; see "Shared links" |

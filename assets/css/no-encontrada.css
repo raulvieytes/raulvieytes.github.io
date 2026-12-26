@@ -1,73 +1,58 @@
-/* Página no encontrada (404.html): el fondo de Inicio y una tarjeta violeta como las de los libros */
-:root {
-  --simbolos: 6.25rem; /* justo debajo del menú: acá no hay frase */
-}
-@media (width >= 48rem) {
-  :root {
-    --simbolos: 7.5rem;
-  }
+/* Página no encontrada (404.html): un cuadro entero colgado en una pared lisa, con el texto al lado, como en un museo */
+body {
+  background-color: #c9c2cf; /* la pared: un lila gris del mismo cuadro */
+  color: var(--color-tinta);
 }
 .perdida {
   display: flex;
-  flex-direction: column-reverse; /* en el celular, el cuadro arriba */
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--color-violeta);
-  box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
-  color: white;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+  margin-block: auto;
+}
+.perdida img { /* entero, y con el texto a la vista sin bajar */
+  width: auto;
+  height: clamp(11rem, min(47svh, 100svh - 21.5rem), 30rem);
+  box-shadow: 0 14px 28px rgb(36 26 43 / 0.35);
 }
 .perdida-texto {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  display: grid;
   gap: 0.75rem;
-  padding: 1.5rem;
 }
-.perdida .ficha-texto { /* son dos renglones: sin justificar ni cortar palabras */
-  text-align: start;
-  hyphens: manual;
+.perdida h2,
+.perdida-enlaces {
+  font-family: var(--font-special-elite);
+  font-weight: 700;
+}
+.perdida h2 {
+  font-size: clamp(2.25rem, 5.4vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .perdida-enlaces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin-block: auto -0.5rem; /* al pie de la tarjeta, sin contar el aire para tocarlos */
-  color: var(--color-amarillo);
+  font-size: 1.25rem;
 }
 .perdida-enlaces a {
+  display: inline-block;
   padding-block: 0.5rem;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+.perdida-enlaces a:hover {
+  color: var(--color-violeta);
 }
 .perdida-enlaces a:focus-visible {
   outline: 3px solid;
   outline-offset: 2px;
 }
-.perdida img {
-  --lugar: center 68%; /* el ojo */
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-@media (width < 40rem) and (height < 40rem) { /* celular chico: los enlaces se ven sin bajar */
-  .perdida img {
-    aspect-ratio: 5 / 2;
-  }
-}
 @media (width >= 40rem) {
   .perdida {
     flex-direction: row;
-  }
-  .perdida-texto {
-    padding: 2rem 1.75rem;
+    align-items: flex-end; /* el texto, al pie del cuadro */
+    gap: clamp(2rem, 4.5vw, 4rem);
   }
   .perdida img {
-    width: 45%;
-  }
-}
-@media (width >= 64rem) {
-  .perdida-texto {
-    padding: 2.5rem;
-  }
-  .perdida .ficha-titulo {
-    font-size: 2.5rem;
+    height: min(72svh, 100svh - 9.5rem, 56vw, 44rem);
   }
 }

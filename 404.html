@@ -2,18 +2,12 @@
 permalink: /404.html
 layout: default
 estilos: no-encontrada
-cuadro: libros
-cuadro_color: '#7fa3c6'
 ---
-<div class="fondo-cuadro"></div>
-<div class="perdida bajo-simbolos">
+<div class="perdida">
+  {% include imagen.html src="/assets/img/cuadro 14.jpg" alt="Cuadro: el rostro de una persona de pelo oscuro que mira de costado" sizes="(min-width: 40rem) min(33rem, 42vw, 54vh), min(22.5rem, 36vh)" %}
   <div class="perdida-texto">
-    <h2 class="ficha-titulo">Página no encontrada</h2>
-    <p class="ficha-texto">La página que buscás no está en esta dirección. Fijate si está bien escrita o volvé a los libros.</p>
-    <div class="perdida-enlaces">
-      <a href="/" class="ficha-enlace hover:underline">Ver los libros →</a>
-      <a href="/panoramica/" class="ficha-enlace hover:underline">Panorámica →</a>
-    </div>
+    <h2>Página no encontrada</h2>
+    <p>La página que buscás no está en esta dirección.</p>
+    <p class="perdida-enlaces"><a href="/">Libros</a> o <a href="/panoramica/">Panorámica</a></p>
   </div>
-  {% include imagen.html src="/assets/img/cuadro-24.jpg" alt="Cuadro: un ojo de trazos azules sobre amarillo" sizes="(min-width: 72rem) 31rem, (min-width: 40rem) 45vw, calc(100vw - 3rem)" %}
 </div>

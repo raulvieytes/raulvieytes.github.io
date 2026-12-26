@@ -26,6 +26,14 @@
     - { src: /assets/img/chicas/lafinur-14-1-700.webp, ancho: 700 }
     - { src: /assets/img/chicas/lafinur-14-1-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/lafinur-14-1-1400.webp, ancho: 1400 }
+"/assets/img/cuadro 14.jpg":
+  ancho: 3024
+  alto: 4032
+  previa: data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAAiYAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAEAAAABVAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAIubWRhdBIACgk4Fb+o2gIaDSAylgQVYTFycU8wmKBQIODenojgBwWX752i+yx5H4gIn1FmS6lMv/0AWQuhh8ABorHBeLmouCYYNd9YUa2o4C/BQ+s5j3FXhq5mvwPCYuRQgK3fyueU490hdv8AVNLO7/NACAo6XZdMbw01gsSc/pGiZPF0Crunhsw0cv6RtlTEm8ur2VDNpAbMrkjWlnK/w5LOBEhT2nOmNheJIGxiGIkc2WY14zH4GBffiZZ5/vHXRKucJHlpmb+76/ZCNXR01sJokDnjhZju0PlztX2KMrh8HF2dPheV2iism5tqmWWezOhWK1WjpMxp67uPP7+D5Ompy1t4Bsu4fubViMPsd6wFN5HyN2K7Hi46LbUPnVOb7+CrrGS/PCme93Yl+x65zqz5oE0Tg6XhCBv9REAuEs0cbLp1E1f/I63stQcDsMuV6fUvUUNi3j9YKyYgQQtZUnjf7JnYKvt8zLZz/Z5WBMhqUUc0uPimAHhOlAvpfFmOAaD6VC1mGiMGNh41vQTSBTV9M5I5UwNaCKqT+IMZVhMNH7WDseHdKhHRKv9UmUidy6hSl4HHN3LnfJ/xKA76rNgLB0iDXgQzgglFOESwcJs/TmeuSCEY1fb0YHRopPIg/LCEdmnUoDJDd/quwZ5SpWE841sTu+B21Xvg7XnU1bpTNhbzWymeYKfjDhXU+kaxInUonQLSEjtH2xwQLeNu5yjHuIF8IDslS3A=
+  copias:
+    - { src: /assets/img/chicas/cuadro-14-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-14-1080.webp, ancho: 1080 }
+    - { src: /assets/img/chicas/cuadro-14-1400.webp, ancho: 1400 }
 "/assets/img/cuadro 15.jpg":
   ancho: 3024
   alto: 4032
