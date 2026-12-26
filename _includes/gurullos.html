@@ -1,0 +1,37 @@
+{%- comment -%}
+  Índice de años dibujado con un solo trazo: empieza como un renglón derecho y cada año se enreda más.
+  El dibujo sale del lugar del año en la lista: agregar un año agrega un enredo más grande.
+{%- endcomment -%}
+{%- assign cosenos = '100,71,0,-71,-100,-71,0,71' | split: ',' -%}
+{%- assign senos = '0,71,100,71,0,-71,-100,-71' | split: ',' -%}
+{%- assign azar = 7 -%}
+<ul class="obra-anios">
+  {%- for c in parte.capitulos %}
+  {%- assign n = forloop.index0 -%}
+  {%- assign vueltas = n | times: n | times: 2 | divided_by: 3 | plus: n | at_most: 90 -%}
+  {%- assign rx = n | times: 6 | plus: 12 | at_most: 74 -%}
+  {%- assign ry = n | times: 4 | plus: 2 | at_most: 43 -%}
+  {%- assign corre = n | times: 5 | modulo: 7 | minus: 3 | times: n | divided_by: 3 -%}
+  {%- capture trazo -%}
+    M0 84
+    {%- if n == 0 %} L200 84
+    {%- else %} C20 84 40 84 50 {{ n | times: -2 | plus: 84 }}
+      {%- for k in (1..vueltas) -%}
+        {%- assign azar = azar | times: 73 | plus: 41 | modulo: 997 -%}
+        {%- assign giro = azar | modulo: 2 | plus: k | plus: k | plus: k | modulo: 8 -%}
+        {%- assign radio = azar | modulo: 60 | plus: 41 -%}
+        {%- assign escapa = k | modulo: 9 -%}
+        {%- if escapa == 4 -%}{%- assign radio = radio | at_least: 80 | plus: 32 -%}{%- endif -%}
+        {%- assign px = cosenos[giro] | times: rx | times: radio | divided_by: 10000 | plus: 100 | plus: corre -%}
+        {%- assign py = senos[giro] | times: ry | times: radio | divided_by: 10000 | plus: 84 -%}
+        {%- assign py = n | times: -7 | divided_by: 2 | at_least: -34 | plus: py -%}
+        {%- assign qx = senos[giro] | times: rx | times: radio | divided_by: 12000 | plus: px -%}
+        {%- assign qy = cosenos[giro] | times: ry | times: radio | divided_by: -12000 | plus: py -%}
+        {{- ' S' }}{{ qx }} {{ qy }} {{ px }} {{ py -}}
+      {%- endfor %} S170 84 200 84
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign giro = n | modulo: 2 | times: 2 | minus: 1 | times: n | times: n | times: 0.06 %}
+  <li><a href="/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ trazo | strip_newlines }}"/></svg><span style="rotate: {{ giro }}deg">{{ c.titulo }}</span></a></li>
+  {%- endfor %}
+</ul>

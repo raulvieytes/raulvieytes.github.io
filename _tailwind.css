@@ -360,15 +360,17 @@ h1.obra-banda {
 }
 .obra-autor {
     padding: 1rem 1.25rem 0;
-    font-style: italic;
+    font-family: var(--font-special-elite);
 }
 .obra-comentario {
     padding: 1rem 1.25rem 1.25rem;
     font-size: 1.0625rem;
-    font-style: italic;
     line-height: 1.65;
     text-align: justify;
     hyphens: auto;
+}
+.obra-autor + .obra-comentario {
+    padding-top: 0.5rem;
 }
 .obra-comentario img {
     width: 100%;
@@ -402,14 +404,84 @@ h1.obra-banda {
     font-variant-numeric: tabular-nums;
 }
 
-/* Cuentos: el cuadro siempre entero */
-.obra-cuadro {
-    width: min(100%, var(--cuadro-alto) * var(--proporcion, 1));
-    height: auto;
-    margin-inline: auto;
+/* Índice de años (_includes/gurullos.html): un trazo que se va enredando */
+.obra-anios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(6rem, 1fr);
+    padding-block: 0.5rem;
+    overflow: hidden;
 }
-.obra-cuento {
-    --cuadro-alto: 65svh;
+.obra-anios a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--color-tinta);
+    font-family: var(--font-special-elite);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.obra-anios svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--banda);
+    stroke-width: 1.25;
+}
+.obra-anios path {
+    vector-effect: non-scaling-stroke;
+}
+.obra-anios span {
+    position: relative;
+    z-index: 1; /* el trazo de un año nunca tapa el número de otro */
+    -webkit-text-stroke: 0.4em white; /* borde blanco: el número se lee aunque el trazo pase por detrás */
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+}
+.obra-anios a:is(:hover, :focus-visible) span { /* el año se acerca y toma el color del trazo */
+    color: var(--banda);
+    scale: 1.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .obra-anios span {
+        transition: scale 0.15s ease-out;
+    }
+}
+@media (width >= 40rem) {
+    .obra-anios a {
+        font-size: 1.875rem;
+    }
+}
+@media (width >= 64rem) { /* los años se reparten el alto de la tarjeta */
+    .obra-cuerpo:has(.obra-anios) {
+        display: flex;
+        flex-direction: column;
+    }
+    .obra-cuerpo:has(.obra-anios) > * {
+        flex: none;
+    }
+    .obra-cuerpo > .obra-anios {
+        flex: 1 0 auto;
+        grid-auto-rows: minmax(3.25rem, 1fr);
+    }
+    @media (height >= 50rem) {
+        .obra-anios a {
+            font-size: 2.25rem;
+        }
+    }
+}
+
+/* Cuentos: el cuadro llena la tarjeta; se recorta lo que sobra. Entero se ve en Panorámica */
+.obra-cuadro {
+    width: 100%;
+    height: auto;
+    max-height: 80svh;
+    object-fit: cover;
 }
 .obra-texto {
     padding: 1.5rem var(--margen) 2rem;
@@ -469,7 +541,7 @@ h1.obra-banda {
     grid-area: 1 / 2;
     display: block;
     height: auto;
-    padding-inline: 0.25rem;
+    padding: 1rem 0.25rem 0.8rem; /* alto para el dedo */
     text-align: center;
 }
 @media (width < 64rem) {
@@ -482,6 +554,7 @@ h1.obra-banda {
     }
     .obra-cuerpo {
         align-self: start;
+        margin-bottom: 1.5rem; /* con la separación de la grilla, 3rem hasta la navegación */
     }
     .libro-nav-titulo,
     .libro-nav-catalogo span { /* solo para lectores de pantalla */
@@ -506,8 +579,12 @@ h1.obra-banda {
     }
     .obra-cuento :is(.obra-ficha, .obra-cuerpo) {
         margin-inline: calc(-1 * var(--margen));
+        margin-bottom: 0;
         border-radius: 0;
         box-shadow: none;
+    }
+    .obra-texto {
+        padding-bottom: 3.5rem;
     }
 }
 @media (width >= 40rem) {
@@ -520,8 +597,11 @@ h1.obra-banda {
     .obra-comentario {
         padding-block: 1.5rem 1.75rem;
     }
+    .obra-autor {
+        padding-top: 1.5rem;
+    }
     .obra-autor + .obra-comentario {
-        padding-top: 0.75rem;
+        padding-top: 0.5rem;
     }
     .obra-texto {
         padding: 2.5rem;
@@ -532,18 +612,14 @@ h1.obra-banda {
 @media (width >= 64rem) {
     :root:has(.obra) {
         --aire-menu: 1.5rem;
-        --aire-pie: 1.5rem;
     }
     .obra {
-        --alto: max(26rem, 100dvh - 8.3rem); /* la pantalla menos el menú y el aire */
+        --alto: max(26rem, 100dvh - 9.8rem); /* la pantalla menos el menú y el aire */
         grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr) 7.6rem; /* 7.6rem: la navegación, siempre del mismo alto */
         gap: 1.5rem 2rem;
         height: var(--alto);
         max-width: none;
-    }
-    .obra-cuento {
-        --cuadro-alto: calc(var(--alto) - 8.2rem); /* 8.2rem: título de dos renglones y margen del cuadro */
     }
     .obra-lado {
         grid-area: 1 / 1 / 3 / 2;
@@ -564,10 +640,15 @@ h1.obra-banda {
     }
     .obra-cuerpo {
         grid-area: 1 / 2;
+        scroll-padding-block: 4.5rem 3rem; /* con el teclado, el capítulo elegido no queda debajo del título ni del desvanecido */
     }
-    .obra-cuadro { /* centrado en lo que queda de la tarjeta, como en un marco */
-        max-width: calc(100% - 2rem);
-        margin-block: auto;
+    .obra-lista:last-of-type li:last-child { /* si el índice es corto, la lista también termina con una línea */
+        border-bottom: 1px solid rgb(36 26 43 / 0.12);
+    }
+    .obra-ficha > .obra-cuadro { /* todo lo que queda de la tarjeta */
+        flex: 1 1 0;
+        min-height: 0;
+        max-height: none;
     }
     .obra-comentario,
     .obra-cuerpo {
@@ -625,19 +706,21 @@ h1.obra-banda {
     }
     .libro-nav a {
         justify-content: start;
-        padding: 0.8rem 1.5rem 0.4rem;
+        padding: 0.8rem 1.75rem 0.4rem;
         font-size: 0.9375rem;
     }
     .libro-nav small {
+        margin-bottom: 0.15rem;
         color: #5d5563;
-        font-size: 0.8rem;
+        font-family: var(--font-literata); /* distinta de la del título que lleva debajo */
+        font-size: 0.8125rem;
     }
     .libro-nav [rel="next"] {
         grid-area: 1 / 2;
     }
     .libro-nav .libro-nav-catalogo {
         grid-area: 2 / 1 / 3 / 3;
-        padding: 0.75rem 1.5rem 0.55rem;
+        padding: 0.75rem 1.75rem 0.55rem;
         font-size: 0.9375rem;
         border-top: 1px solid rgb(36 26 43 / 0.12);
     }

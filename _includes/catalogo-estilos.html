@@ -21,13 +21,20 @@
     }
   }
 
-  /* Cada libro. En el celular, una sola tarjeta violeta, armada como las de Panorámica: la tapa arriba y el texto abajo */
+  /* Cada libro es una sola tarjeta violeta, armada como las de Panorámica: en el celular, la tapa arriba y el texto abajo;
+     desde tableta, el texto a la izquierda y la tapa a la derecha, de borde a borde */
   .libros {
     padding-top: 1rem;
   }
   .libro {
+    position: relative;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-violeta);
+    box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
+    color: white;
   }
   .libro + .libro {
     margin-top: 1.5rem;
@@ -37,11 +44,15 @@
     flex-direction: column;
     gap: 0.75rem;
     padding: 1.5rem;
-    background: var(--color-violeta);
-    color: white;
   }
-  .libro-texto .ficha-enlace {
+  .libro .ficha-enlace {
     color: var(--color-amarillo);
+  }
+  .libro a.ficha-enlace::after { /* se puede tocar toda la tarjeta */
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* también encima de la tapa */
   }
   .libro-tapa {
     order: -1;
@@ -52,61 +63,51 @@
     object-fit: cover;
   }
   .libro-tapa .desde-abajo {
-    object-position: bottom; /* Kelper: conserva la franja roja de abajo */
+    object-position: bottom; /* Kelper en el celular: conserva la franja roja de abajo */
   }
   @media (width < 40rem) {
-    .libro {
-      position: relative;
-      overflow: hidden;
-      border-radius: 4px;
-      background: var(--color-violeta);
-      box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
-    }
     .libro .ficha-titulo {
       font-size: 1.8rem;
     }
-    .libro .ficha-enlace:not([href='#'])::after { /* se puede tocar toda la tarjeta */
-      content: '';
-      position: absolute;
-      inset: 0;
-    }
   }
-  /* Desde tableta: tarjeta violeta y tapa al lado, del mismo alto en escritorio */
   @media (width >= 40rem) {
     .libro {
       flex-direction: row;
-      gap: 1.5rem;
-    }
-    .libro + .libro {
-      margin-top: 3.5rem;
     }
     .libro-texto {
       flex: 1;
       padding: 2rem 1.75rem;
-      border-radius: 4px;
     }
     .libro-texto > :last-child {
       margin-top: auto; /* el enlace, siempre al pie de la tarjeta */
     }
     .libro-tapa {
+      position: relative;
       flex: none;
       order: 0;
-      align-self: flex-start;
-      width: 11.375rem;
-      padding: 8px; /* borde blanco de la tapa; en el celular va sin borde */
-      background: white;
-      box-shadow: 0 4px 14px rgb(36 26 43 / 0.3);
+      width: 32%;
+      min-height: 19rem;
+    }
+    .libro-tapa img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .libro-tapa .desde-abajo { /* más ancha que alta: se ve el título de la tapa */
+      object-position: top;
+    }
+    .libro-tapa .desde-arriba {
+      object-position: center 25%;
     }
   }
   @media (width >= 64rem) {
-    .libro {
-      gap: 2rem;
-    }
-    .libro + .libro {
-      margin-top: 3rem;
-    }
     .libro-texto {
       padding: 2.5rem;
+    }
+    .libro-tapa {
+      width: 16rem;
+      min-height: 18.75rem; /* el alto del texto más largo: así miden todas lo mismo */
     }
   }
 </style>

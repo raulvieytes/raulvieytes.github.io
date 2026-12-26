@@ -40,7 +40,8 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
 **`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
-previous/next. `libros.html` only redirects the old address `/libros` to `/`; its older versions of some blurbs are in the git history.
+previous/next. Antágono and Pobreza have placeholder covers
+(`tapa-provisoria-*.webp`): when the real cover arrives, change `tapa` and delete them. `libros.html` only redirects the old address `/libros` to `/`; its older versions of some blurbs are in the git history.
 Everything else goes through `_layouts/root.html` → `default.html` → `post.html`, `libro.html` or `about.html`.
 
 ## Recipes
@@ -125,16 +126,15 @@ Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lect
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
 The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
-of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem from 64rem up; stories, no top gap on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem above from 64rem up; below that width the gap under the cards is a margin above the navigation bar; stories, no gaps on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
-both pages stay alike. Covers are all shown at 2:3. On desktop card and cover have the same height
-as long as the blurb stays under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias were shortened for
-that on 2026-12-25 and are in the git history. Panorámica cards have no
-border; on hover they take the violet of Libros.
-On phones (below 40rem) Libros uses the layout of the Panorámica card (one piece, cover on top, the whole card tappable) but keeps its own violet. The two are
-styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
+both pages stay alike. Libros uses the layout of the Panorámica card (one piece, picture to the edge without a border, 1.5rem between cards, the
+whole card tappable) but keeps its own violet: cover on top on phones (below 40rem), at the right of the text above that. On phones covers are shown at 2:3; above
+that they are wider and zoomed in, so they lose top or bottom (`recorte: desde-arriba` in `books.yaml` keeps the top). On desktop all cards are equally high as long as the blurb stays
+under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias were shortened for that on 2026-12-25 and are in the git history.
+Panorámica cards take the violet of Libros on hover. The two are styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
 
 ### Navbar
 Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
@@ -155,11 +155,15 @@ the letters, which these fonts draw off-centre.
 Books and stories share one design (`.obra`): title in a coloured band. From 64rem up the page fits the screen and does not scroll (`--alto`): title and
 comment (or painting) on the left, chapters (or text) on the right with previous/next under them, and long content scrolls inside its card.
 Below 64rem everything is stacked and the page scrolls.
-Text is justified and hyphenated; stories fill the width on phones and their painting is never cropped. Chapter PDFs open in the same tab.
-A book's cover fills the whole page behind the cards (`fondo_imagen`): repeated if it is a small portrait (`mosaico`), or a `fondo-*.webp`
-made from the cover (Kelper: only the lettering; Anotaciones: the part without lettering). There the navbar gets a stronger background.
+Same labels in every book: chapters are numbered `1.` (never "Capítulo 1:"; introductions, epilogues and bibliographies have no number), and the index opens with a
+heading in sentence case, without a colon (`Índice de capítulos`). Headings and titles taken from the book keep its own capitals.
+Text is justified and hyphenated; stories fill the width on phones. Their painting fills its card (cropped as needed; whole on `/panoramica/`). Chapter PDFs open in the same tab.
+Behind the cards, a small motif repeated (`fondo_imagen` + `mosaico`), never one picture blown up, whose subject the cards would hide: the cover, or a `fondo-*` file
+(Kelper: the lettering of its cover, with the K and the R completed, because the printed cover cuts them; Historias: the eye of its painting, on coloured squares; Fríticos: a chessboard in teal and light blue, with the six pieces; Anotaciones: days of a calendar that fall, cut from the paintings, drawn once and not repeated). There the navbar gets a stronger background.
+The years of Anotaciones are drawn by `_includes/gurullos.html` (`dibujo: 'gurullos'`): the line tangles more each year, and a new year needs only its line in `indice`.
 Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
-column above that, with a fixed height. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
+column above that, with a fixed height. With a mouse, from 64rem up, a small script in `root.html` changes the page in place, so the button under a still
+cursor stays lit; without it they are ordinary links. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
 taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
 
 Keep a page's `<style>` before its content, and fonts on the site itself (not Google Fonts): either one moved makes the text

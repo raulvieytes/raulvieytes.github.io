@@ -14,7 +14,7 @@ layout: default
   <div class="obra-lado">
     <section class="obra-ficha">
       <h1 class="obra-banda">{{ page.title }}</h1>
-      {% include imagen.html src=page.image alt=page.title clase="obra-cuadro" sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 30rem, 100vw" %}
+      {% include imagen.html src=page.image alt=page.title clase="obra-cuadro" sizes="(min-width: 64rem) 48rem, (min-width: 48rem) 45rem, 100vw" %}
     </section>
   </div>
   <!-- tabindex: para bajar el texto también con el teclado -->
@@ -22,8 +22,9 @@ layout: default
     {{ content }}
   </div>
   <nav class="libro-nav" aria-label="Otros cuentos">
-    {% if page.previous %}<a href="{{ page.previous.url }}" rel="prev"><small>← Anterior</small><span class="libro-nav-titulo">{{ page.previous.title }}</span></a>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url }}" rel="next"><small>Siguiente →</small><span class="libro-nav-titulo">{{ page.next.title }}</span></a>{% endif %}
+    {% comment %}En el orden de las tarjetas de Panorámica, del más nuevo al más viejo: el siguiente es el que Jekyll llama previous{% endcomment %}
+    {% if page.next %}<a href="{{ page.next.url }}" rel="prev"><small>← Anterior</small><span class="libro-nav-titulo">{{ page.next.title }}</span></a>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url }}" rel="next"><small>Siguiente →</small><span class="libro-nav-titulo">{{ page.previous.title }}</span></a>{% endif %}
     <a href="/panoramica/" class="libro-nav-catalogo"><span>Volver a</span> Panorámica</a>
   </nav>
 </article>

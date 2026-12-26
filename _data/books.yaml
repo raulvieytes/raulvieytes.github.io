@@ -4,7 +4,7 @@
 - titulo: 'Kelper'
   url: /libros/kelper/
   tapa: '/assets/img/kelper_tapita.jpg'
-  recorte: desde-abajo # conserva la franja roja de abajo
+  recorte: desde-abajo # en el celular conserva la franja roja de abajo; en pantallas anchas, el título
   resena: '“El” libro de Vieytes, por el cual se hizo conocido -si acaso lo fuese en absoluto. Quien lo escribió no idolatra el fetiche de la autoría y los derechos de autor, lo presenta aquí para leerlo y/o copiarlo, en todo o en parte, sin pagar nada ni pedirle permiso a nadie (<i>Nota bene</i>: se les ruega a todos los editores del mundo que disculpen la herejía).'
 
 - titulo: 'Hotel Mastoraba'
@@ -20,6 +20,7 @@
 - titulo: 'Lafinur'
   url: /lafinur/
   tapa: '/assets/img/lafinur_retrato.jpg'
+  recorte: desde-arriba # en pantallas anchas la tapa se recorta: que se vea el nombre
   resena: '¿Cómo se fabrica un prócer? Esta investigación revela cómo la biografía oficial de Juan Crisóstomo Lafinur está rellena de sucesos inventados y su biógrafo -Juan W. Gez- falseó audazmente buena parte de los datos. Como daño colateral, el investigador no descarta la presunción de que entre Lafinur y Belgrano podría haber existido cierta relación amorosa, en la forma como sería pensable para su tiempo.'
 
 - titulo: 'Historias exquisitas + 2 relatos de relleno'
@@ -35,12 +36,13 @@
 - titulo: 'Los fríticos de Krankfurt'
   url: /fritikos/
   tapa: '/assets/img/swapo-volker.jpg'
+  recorte: desde-arriba
   resena: 'Primer capítulo de <i>Die Krankfurter Fritikern</i> (“Los fríticos de Krankfurt”), del pensador namibio Swapo Völker (foto), titulado <i>Die einzigen Privilegierten sind wir Schwarzen</i> (“Los únicos privilegiados somos los negros”). Ensayo cínico honda y sentidamente paródico. Traducción directa del alemán realizada por Raúl Vieytes, amigo personal del autor.'
 
 - titulo: 'Antágono'
-  tapa: '/assets/img/cuadro 15.jpg'
+  tapa: '/assets/img/tapa-provisoria-antagono.webp'
   resena: 'Bajada ficticia para Antágono. La contraposición de fuerzas, el diseño de las tensiones narrativas y el desarrollo de un estilo que dialoga constantemente con las estructuras tradicionales de la literatura de ficción.'
 
 - titulo: 'Pobreza de las naciones'
-  tapa: '/assets/img/cuadro-24.jpg'
+  tapa: '/assets/img/tapa-provisoria-pobreza.webp'
   resena: 'Texto de cierre para rellenar la última bajada del catálogo provisional. Una reflexión o entramado ficcional que juega con los conceptos del título para redondear el panorama de publicaciones presentadas en la plataforma.'

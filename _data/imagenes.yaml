@@ -95,3 +95,17 @@
   ancho: 307
   alto: 459
   color: "#533f2e"
+"/assets/img/tapa-provisoria-antagono.webp":
+  ancho: 1000
+  alto: 1500
+  color: "#b76b47"
+  copias:
+    - { src: /assets/img/chicas/tapa-provisoria-antagono-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/tapa-provisoria-antagono-1000.webp, ancho: 1000 }
+"/assets/img/tapa-provisoria-pobreza.webp":
+  ancho: 1000
+  alto: 1500
+  color: "#86a791"
+  copias:
+    - { src: /assets/img/chicas/tapa-provisoria-pobreza-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/tapa-provisoria-pobreza-1000.webp, ancho: 1000 }
