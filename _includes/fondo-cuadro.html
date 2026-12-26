@@ -1,5 +1,5 @@
 {% comment %}
-  Cuadro de fondo de / y /panoramica/, según `cuadro` y `cuadro_color` del encabezado de la página. Tamaño y posición: .fondo-cuadro (_tailwind.css).
+  Cuadro de fondo de /, /panoramica/ y 404.html, según `cuadro` y `cuadro_color` del encabezado de la página. Tamaño y posición: .fondo-cuadro (_tailwind.css).
   Tres recortes: celular, vertical y ancho. Las condiciones media de los preload y las de los estilos tienen que ser iguales: si no, se bajan dos archivos.
 {% endcomment %}{% assign f = '/assets/img/fondo-' | append: page.cuadro %}{% assign previa = site.data.fondos[page.cuadro] %}
 {% capture movil %}(max-width: 480px) and (orientation: portrait){% endcapture %}

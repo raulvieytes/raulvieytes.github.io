@@ -41,7 +41,7 @@ The person who asks may not program: talk to them in plain words, in their langu
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
 | Phrases at the top of `/` and `/panoramica/` | `index.html`, `panoramica.html` |
 | Styles of one page | `assets/css/<name>.css`, chosen with `estilos:` in its front matter |
-| Backgrounds | `cuadro` (`/`, `/panoramica/`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
+| Backgrounds | `cuadro` (`/`, `/panoramica/`, `404.html`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, soft copy while loading, light copies | `_includes/imagen.html`; see "Pictures" |
 | One book's page: comment, chapter list, colours, background | Front matter and text of `_libros/<book>.html` |
@@ -165,4 +165,4 @@ Merge pull requests into `main` with a squash merge.
 
 ## Assets
 Use only free material: the author's own work, or fonts, images and code under a free licence. Nothing paid, and nothing
-of unknown origin. Not the author's: `avatar-raul.svg` (see `/linktree` in the `diseno` skill) and `no-encontrada.jpg`, the dog of `404.html`, from Unsplash (photo 1583334506575-bd01c6b92e57, Unsplash License).
+of unknown origin. Not the author's: `avatar-raul.svg` (see `/linktree` in the `diseno` skill).

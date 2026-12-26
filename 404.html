@@ -1,21 +1,19 @@
 ---
 permalink: /404.html
 layout: default
+estilos: no-encontrada
+cuadro: libros
+cuadro_color: '#7fa3c6'
 ---
-
-<div
-    class="flex-1 flex flex-col items-center justify-center py-6 sm:py-0"
->
-    <div class="overflow-hidden rounded-md border max-w-md">
-        {% include imagen.html src="/assets/img/no-encontrada.jpg" clase="w-full" sizes="(min-width: 32rem) 28rem, calc(100vw - 3rem)" %}
-        <div class="mt-1 space-y-2 px-5 py-4">
-            <h2 class="font-special-elite text-xl leading-none font-bold">
-                Página no encontrada :(
-            </h2>
-            <div class="sm:text-sm">
-                La página solicitada no pudo ser encontrada. Intentá verificar
-                la URL o regresá a la página de inicio.
-            </div>
-        </div>
+<div class="fondo-cuadro"></div>
+<div class="perdida bajo-simbolos">
+  <div class="perdida-texto">
+    <h2 class="ficha-titulo">Página no encontrada</h2>
+    <p class="ficha-texto">La página que buscás no está en esta dirección. Fijate si está bien escrita o volvé a los libros.</p>
+    <div class="perdida-enlaces">
+      <a href="/" class="ficha-enlace hover:underline">Ver los libros →</a>
+      <a href="/panoramica/" class="ficha-enlace hover:underline">Panorámica →</a>
     </div>
+  </div>
+  {% include imagen.html src="/assets/img/cuadro-24.jpg" alt="Cuadro: un ojo de trazos azules sobre amarillo" sizes="(min-width: 72rem) 31rem, (min-width: 40rem) 45vw, calc(100vw - 3rem)" %}
 </div>
