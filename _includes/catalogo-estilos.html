@@ -1,23 +1,12 @@
 <!-- Fondo y tarjetas de la página de inicio -->
 <style>
-  /* Fondo: cuadro 25. Tamaño y posición, en .fondo-cuadro (_tailwind.css) */
+  /* Fondo: cuadro 25. Ver _includes/fondo-cuadro.html */
   :root {
     --simbolos: 15.75rem; /* donde termina la línea amarilla de Inicio */
   }
   @media (width >= 48rem) {
     :root {
       --simbolos: 15.25rem;
-    }
-  }
-  .fondo-cuadro {
-    background-color: #7fa3c6;
-    background-image: url('/assets/img/fondo-libros-ancho-hd.webp');
-    background-image: image-set(url('/assets/img/fondo-libros-ancho-hd.avif') type('image/avif'), url('/assets/img/fondo-libros-ancho-hd.webp') type('image/webp'));
-  }
-  @media (max-aspect-ratio: 3/4) {
-    .fondo-cuadro {
-      background-image: url('/assets/img/fondo-libros-alto-hd.webp');
-      background-image: image-set(url('/assets/img/fondo-libros-alto-hd.avif') type('image/avif'), url('/assets/img/fondo-libros-alto-hd.webp') type('image/webp'));
     }
   }
 

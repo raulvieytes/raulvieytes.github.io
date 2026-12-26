@@ -15,7 +15,15 @@ layout: default
     --banda-texto: {{ page.banda_texto | default: 'white' }};
   }
 </style>
-{% if page.fondo_imagen %}<div class="obra-fondo" style="background: {{ page.fondo_lugar | default: 'center' }} / {{ page.mosaico | default: 'cover' }} url('{{ page.fondo_imagen }}')"></div>{% endif %}
+{% if page.fondo_imagen %}
+{% assign previa = site.data.fondos[page.carpeta] %}{% capture donde %}{{ page.fondo_lugar | default: 'center' }} / {{ page.mosaico | default: 'cover' }}{% endcapture %}
+<style>
+  .obra-fondo { background: {{ donde }} url('{{ page.fondo_imagen }}'){% if previa %}, {{ donde }} url('{{ previa }}'){% endif %}; }
+  {% if page.fondo_movil %}@media (max-width: 480px) and (orientation: portrait) {
+    .obra-fondo { background: {{ donde }} url('{{ page.fondo_movil }}'){% if previa %}, {{ donde }} url('{{ previa }}'){% endif %}; }
+  }{% endif %}
+</style>
+<div class="obra-fondo"></div>{% endif %}
 {% assign comentario = content | strip %}
 <article class="obra"{% if page.ancho_numero %} style="--num: {{ page.ancho_numero }}"{% endif %}>
   <div class="obra-lado">
