@@ -1,6 +1,6 @@
 // Prepara las fotos del sitio: medidas, color de espera y copias livianas en assets/img/chicas/ (los originales no se tocan).
 // Uso: node script/imagenes.mjs
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { herramientas } from "./comun.mjs";
 
 herramientas();
@@ -39,7 +39,9 @@ const bloques = await Promise.all(
       .toBuffer({ resolveWithObject: true });
     const color = "#" + [...data.subarray(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join("");
     let texto = `"${src}":\n  ancho: ${width}\n  alto: ${height}\n  color: "${color}"\n`;
-    const anchos = width > 700 ? [700, Math.min(1400, width)] : [];
+    // Una foto chica solo se copia si pesa: con su mismo ancho y mejor calidad
+    const chica = width <= 700;
+    const anchos = chica ? (statSync(`.${src}`).size > 60_000 ? [width] : []) : [700, ...(width >= 1240 ? [1080] : []), Math.min(1400, width)];
     if (anchos.length) texto += "  copias:\n";
     for (const ancho of anchos) {
       const nombre = src
@@ -49,7 +51,7 @@ const bloques = await Promise.all(
         .replace(/ /g, "-");
       const copia = `/assets/img/chicas/${nombre}-${ancho}.webp`;
       if (!existsSync(`.${copia}`))
-        await foto.clone().resize(ancho).webp({ quality: 80, smartSubsample: true }).toFile(`.${copia}`);
+        await foto.clone().resize(ancho).webp({ quality: chica ? 90 : 80, smartSubsample: true }).toFile(`.${copia}`);
       texto += `    - { src: ${copia}, ancho: ${ancho} }\n`;
     }
     return texto;

@@ -12,6 +12,7 @@
   color: "#8e7e79"
   copias:
     - { src: /assets/img/chicas/anotaciones-2015-2-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/anotaciones-2015-2-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/anotaciones-2015-2-1400.webp, ancho: 1400 }
 "/assets/img/capitulos/anotaciones-2025-1.webp":
   ancho: 693
@@ -23,6 +24,7 @@
   color: "#595c4f"
   copias:
     - { src: /assets/img/chicas/lafinur-14-1-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/lafinur-14-1-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/lafinur-14-1-1400.webp, ancho: 1400 }
 "/assets/img/cuadro 15.jpg":
   ancho: 3024
@@ -30,6 +32,7 @@
   color: "#897869"
   copias:
     - { src: /assets/img/chicas/cuadro-15-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-15-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/cuadro-15-1400.webp, ancho: 1400 }
 "/assets/img/cuadro 18.jpg":
   ancho: 1187
@@ -51,6 +54,7 @@
   color: "#af827c"
   copias:
     - { src: /assets/img/chicas/cuadro-20-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-20-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/cuadro-20-1351.webp, ancho: 1351 }
 "/assets/img/cuadro-21.jpg":
   ancho: 1173
@@ -65,6 +69,7 @@
   color: "#aa9888"
   copias:
     - { src: /assets/img/chicas/cuadro-22-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-22-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/cuadro-22-1400.webp, ancho: 1400 }
 "/assets/img/cuadro-23.jpg":
   ancho: 2401
@@ -72,6 +77,7 @@
   color: "#a99b9c"
   copias:
     - { src: /assets/img/chicas/cuadro-23-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-23-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/cuadro-23-1400.webp, ancho: 1400 }
 "/assets/img/cuadro-24.jpg":
   ancho: 1240
@@ -79,6 +85,7 @@
   color: "#9f7f52"
   copias:
     - { src: /assets/img/chicas/cuadro-24-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-24-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/cuadro-24-1240.webp, ancho: 1240 }
 "/assets/img/foto-raul.jpeg":
   ancho: 1104
@@ -93,11 +100,14 @@
   color: "#efc091"
   copias:
     - { src: /assets/img/chicas/kelper_contratapa-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/kelper_contratapa-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/kelper_contratapa-1400.webp, ancho: 1400 }
 "/assets/img/kelper_tapita.jpg":
   ancho: 350
   alto: 568
   color: "#f09887"
+  copias:
+    - { src: /assets/img/chicas/kelper_tapita-350.webp, ancho: 350 }
 "/assets/img/lafinur_retrato.jpg":
   ancho: 1181
   alto: 1760
@@ -109,17 +119,22 @@
   ancho: 555
   alto: 827
   color: "#eb97b3"
+  copias:
+    - { src: /assets/img/chicas/manuel_belgrano-555.webp, ancho: 555 }
 "/assets/img/mastoraba_tapa.jpg":
   ancho: 1536
   alto: 2303
   color: "#8b8684"
   copias:
     - { src: /assets/img/chicas/mastoraba_tapa-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/mastoraba_tapa-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/mastoraba_tapa-1400.webp, ancho: 1400 }
 "/assets/img/swapo-volker.jpg":
   ancho: 307
   alto: 459
   color: "#533f2e"
+  copias:
+    - { src: /assets/img/chicas/swapo-volker-307.webp, ancho: 307 }
 "/assets/img/tapa-provisoria-antagono.webp":
   ancho: 1000
   alto: 1500

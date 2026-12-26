@@ -34,7 +34,7 @@
       </ol>
     </div>
     {% else %}
-    <div class="lector-imagen">{% include imagen.html src=page.image sizes="(min-width: 64rem) 45vw, 100vw" %}</div>
+    <div class="lector-imagen">{% include imagen.html src=page.image sizes="(min-width: 64rem) 45vw, 92vw" %}</div>
     {% endif %}
   </header>
   <div class="lector-cuerpo">
@@ -50,7 +50,7 @@
   {% assign largo = '' %}{% if final_largo.size > 44 %}{% assign largo = 'muy-largo' %}{% elsif final_largo.size > 22 %}{% assign largo = 'largo' %}{% endif %}
   <a class="lector-sigue" href="{{ final_url }}"{% if cierre %} style="--banda: {{ cierre.banda | default: 'var(--color-violeta)' }}; --banda-texto: {{ cierre.banda_texto | default: 'white' }}"{% endif %}>
     <span class="lector-sigue-letra"><small>{% if siguiente_url %}Siguiente{% else %}Anterior{% endif %}</small><b{% if largo != '' %} class="{{ largo }}"{% endif %}>{{ final_titulo | escape }}</b></span>
-    {% if cierre %}<span class="lector-imagen">{% include imagen.html src=cierre.image sizes="(min-width: 64rem) 45vw, 100vw" lazy=true %}</span>{% endif %}
+    {% if cierre %}<span class="lector-imagen">{% include imagen.html src=cierre.image sizes="(min-width: 64rem) 45vw, 92vw" lazy=true %}</span>{% endif %}
   </a>
   {% endif %}
   {% if capitulo and siguiente_url == nil %}<p class="lector-volver"><a href="{{ volver }}"><span>Volver al índice del libro</span></a></p>{% endif %}

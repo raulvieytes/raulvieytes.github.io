@@ -26,6 +26,9 @@
         <script src="/assets/js/lector.js" defer></script>
         {% endif %}
 
+        <!-- Pide de antemano la página anterior o la siguiente cuando el dedo o el mouse va hacia el botón -->
+        <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".lector-nav a, .lector-sigue, .libro-nav a"},"eagerness":"moderate"}]}</script>
+
         <!-- Apaga la espera de cada foto cuando termina de cargar (o falla) -->
         <script>
             for (const fin of ["load", "error"])
