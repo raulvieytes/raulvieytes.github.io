@@ -17,7 +17,7 @@ layout: root
   .linktree {
     /* todo entra sin bajar: el retrato y el aire acompañan el alto de la pantalla */
     --alto-retrato: clamp(8.5rem, 34svh - 2.75rem, 15rem);
-    --alto-aire: clamp(1.5rem, 4svh, 2rem); /* del círculo a las letras y de las letras al primer enlace */
+    --alto-aire: clamp(1.5rem, 4svh, 2rem); /* del círculo a las letras; de las letras al primer enlace, vez y media */
     --retrato: var(--alto-retrato);
     --aire: var(--alto-aire);
     --hueco: 1rem;
@@ -25,7 +25,7 @@ layout: root
     flex: 1;
     flex-direction: column;
     justify-content: center;
-    gap: var(--aire);
+    gap: calc(var(--aire) * 1.5);
     width: 100%;
     max-width: 27rem;
     margin-inline: auto;
