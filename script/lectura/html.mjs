@@ -2,7 +2,7 @@
 // the PDF; the characters are never changed. Numbers are points: they were set by looking at the 132 chapters.
 import { isSp, mode } from "./modelo.mjs";
 
-const esc = (s) =>
+export const esc = (s) =>
   s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

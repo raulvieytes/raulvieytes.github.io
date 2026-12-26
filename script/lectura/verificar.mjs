@@ -1,4 +1,4 @@
-// Compares every letter of the reading pages with their PDF, in order. From the root, with the packages of convertir.mjs:
+// Compares every letter of the reading pages with their PDF, in order:
 //   node script/lectura/verificar.mjs [libro [a.pdf …]] [--sitio _site]   --sitio: also the pages already built in that folder
 //   node script/lectura/verificar.mjs --cambios [libro [a.pdf …]]         also the lines corrected by hand (- converter, + page)
 import { readFileSync } from "node:fs";
@@ -61,10 +61,11 @@ for (const l of libro ? [libro] : libros()) {
     const enPagina = junto(items.map((x) => texto(x[2])).join(" ")),
       enPdf = letras(m.notes.flatMap((n) => n.g));
     if (enPagina !== enPdf) problemas.push(`notes: ${donde(enPagina, enPdf)}`);
-    const numeros = m.notes.map((_, i) => i + 1).join();
-    if (items.map((x) => x[1]).join() !== numeros) problemas.push("the notes are not 1, 2, 3…");
+    const primera = +m.notes[0]?.n || 1; // a chapter cut from a whole book may start at 37
+    const numeros = m.notes.map((_, i) => primera + i).join();
+    if (items.map((x) => x[1]).join() !== numeros) problemas.push("the notes are not in order");
     const llamadas = [...cuerpo.matchAll(/<sup class="llamada"><a href="#nota-(\d+)"/g)].map((x) => x[1]).join();
-    if (llamadas !== numeros) problemas.push("the note marks are not 1, 2, 3…");
+    if (llamadas !== numeros) problemas.push("the note marks are not in order");
 
     if (sitio) {
       const publicada = junto(texto(readFileSync(`${sitio}${c.permalink}index.html`, "utf8")));

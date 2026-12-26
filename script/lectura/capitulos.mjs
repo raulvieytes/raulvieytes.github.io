@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const encabezado = (texto) => texto.split(/^---\s*$/m)[1] ?? "";
-const campo = (y, k) =>
+export const campo = (y, k) =>
   y
     .match(new RegExp(`(?:^|[{,]) *${k}: *(?:'((?:[^']|'')*)'|"([^"]*)"|([^,}\\n]*))`, "m"))
     ?.slice(1)
@@ -14,11 +14,17 @@ const campo = (y, k) =>
 export function indice(libro) {
   const paginas = readdirSync(".")
     .filter((f) => f.endsWith(".html"))
-    .map((f) => encabezado(readFileSync(f, "utf8")));
-  const y = paginas.find((y) => campo(y, "carpeta") === libro);
-  if (!y) throw Error(`no page with carpeta: '${libro}'`);
+    .map((f) => ({ archivo: f, y: encabezado(readFileSync(f, "utf8")) }));
+  const { archivo, y } = paginas.find(({ y }) => campo(y, "carpeta") === libro) ?? {};
+  if (!y)
+    throw Error(
+      `there is no book "${libro}". Books: ${paginas
+        .map(({ y }) => campo(y, "carpeta"))
+        .filter(Boolean)
+        .join(", ")}`,
+    );
   const capitulos = [...y.matchAll(/^ *- (\{.*\}) *$/gm)].map(([, c]) => ({ titulo: campo(c, "titulo"), pdf: campo(c, "pdf") }));
-  return { permalink: campo(y, "permalink"), capitulos: capitulos.filter((c) => c.pdf) };
+  return { archivo, permalink: campo(y, "permalink"), capitulos: capitulos.filter((c) => c.pdf) };
 }
 
 // The reading pages of a book

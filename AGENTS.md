@@ -22,6 +22,20 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 - **macOS:** `bundle install` adds `arm64-darwin` lines to `Gemfile.lock`; leave them out of an unrelated commit.
   If it stops with "Your bundle only supports platforms…", run `bundle lock --add-platform arm64-darwin`.
 
+- The Node commands of `script/` install what they need the first time, in `node_modules` (ignored by git). Never run `npm install` by hand here: it removes packages.
+
+## Skills
+Step-by-step guides for what the author asks most, in `.claude/skills/`. Claude Code loads them by itself; **any other agent: read the matching file before starting.**
+
+| Request | File |
+| --- | --- |
+| Add or replace a chapter, publish a new book, from PDFs | `.claude/skills/libros-y-capitulos/SKILL.md` |
+| Add a story | `.claude/skills/agregar-cuento/SKILL.md` |
+| Correct a phrase; change a blurb, comment, cover, picture, menu link or email | `.claude/skills/corregir-y-cambiar/SKILL.md` |
+| Show how it looks; publish | `.claude/skills/ver-y-publicar/SKILL.md` |
+
+The person who asks may not program: talk to them in plain words, in their language, and run the commands yourself.
+
 ## Where things are
 
 | To change | Edit |
@@ -60,46 +74,39 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
 ### Pictures
 Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), pulses in the
 picture's average colour while loading, and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
-After adding or changing a picture, story image or cover, run (Node needed only here):
-`npm install --no-save --no-package-lock sharp && node script/imagenes.mjs`. It keeps existing copies: if you replace a file under the
+Bring a new photo in with `node script/foto.mjs "photo.png" new-name`: upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.
+After adding or changing a picture, story image or cover, run `node script/revisar.mjs` (it runs `script/imagenes.mjs` and the check). It keeps existing copies: if you replace a file under the
 same name, delete its copies first. Without it the page still works with the original file, and the check warns.
 
 ### Add a story
-1. Create `_posts/YYYY-MM-DD-slug.md`, lower case, no accents, not a future date:
-   ```yaml
-   ---
-   title: "Título del cuento"
-   layout: post
-   author: Raúl Vieytes
-   image: /assets/img/nombre.jpg
-   banda: '#d0246f'   # title colour, from the painting; optional
-   ---
-   ```
-2. Quote the title (a `:` breaks YAML otherwise). `image` is required. The first paragraph is the grid card's text.
-   Nothing else to edit: the story appears in the grid, newest first, at `/YYYY/MM/DD/slug.html`.
-3. Dialogue: `-Hola` is a paragraph, `- Hola` turns into a bullet list. Separate paragraphs with a blank line.
-4. Renaming the file of a published story breaks its links. Same-date stories sort by file name.
+`script/cuento.mjs` makes the file from the author's document (steps in the `agregar-cuento` skill). What it writes, in `_posts/YYYY-MM-DD-slug.md`:
+```yaml
+---
+title: "Título del cuento"
+layout: post
+author: Raúl Vieytes
+image: /assets/img/nombre.jpg
+banda: '#d0246f'   # title colour, from the painting; optional
+---
+```
+- The title is quoted (a `:` breaks YAML otherwise). `image` is required. The first paragraph is the grid card's text.
+  Nothing else to edit: the story appears in the grid, newest first, at `/YYYY/MM/DD/slug.html`. A future date is not published.
+- Each paragraph is a `<p>` with a blank line around it, with the classes of the chapters (`centro`, `derecha`, `aire`). Older stories use Markdown, where `-Hola` is a paragraph and `- Hola` turns into a bullet list.
+- Renaming the file of a published story breaks its links. Same-date stories sort by file name.
 
 ### Add a book
-1. PDFs in `assets/pdf/<slug>/`, cover (portrait) in `assets/img/`.
-2. Copy `anotaciones.html` to `<slug>.html` and change its front matter (fields explained in `_layouts/libro.html`) and the text below it,
-   which is the author's comment (may be empty). Never put HTML layout or `<style>` in a book page: change the layout for all of them.
-3. Add the book to `_data/books.yaml`, with `url` equal to the permalink. If you were not told where, put it before Antágono, the
-   first of the two unfinished books. Then do "Pictures" for the cover.
-
-4. Make its reading pages, below. Until then its chapters open the PDFs.
+`node script/libro.mjs nuevo` makes `<slug>.html` and its entry in `_data/books.yaml`, before the unfinished books or in place of one with the same title; `agregar` adds the chapters (steps in the
+`libros-y-capitulos` skill). The fields of the page are explained in `_layouts/libro.html`; the text below them is the author's comment (may be empty). Never put HTML layout or `<style>` in a book page: change the layout for all of them.
 
 ### Reading pages of the chapters
 Each chapter is a page of the site, made from its PDF. The file in `_capitulos/` is the source from then on: **correct it by hand, there**.
 Its front matter is only `libro` (key in `books.yaml`), `pdf` (as in the book's `indice`) and `permalink`. Title, number and order come from `indice`. The lists open
 the reading page if there is one, otherwise the PDF.
 
-- **Tools** (Node): `npm install --no-save --no-package-lock pdfjs-dist@4.10.38 sharp`.
-- **Add a chapter:** add the PDF and its line in `indice`, run `node script/lectura/convertir.mjs <book>`. It only creates missing chapters, never touches existing ones.
-- **Replace a chapter:** first `node script/lectura/verificar.mjs <book> chapter.pdf --cambios` lists what was corrected by hand, and commit it. Then
-  `node script/lectura/convertir.mjs <book> chapter.pdf --reemplazar` rewrites the file, **losing those corrections**, and keeps its address. Put back the ones that still apply.
-- **Then:** write the `alt` of new pictures, run `node script/imagenes.mjs`, `node script/lectura/verificar.mjs <book>` (every letter against the PDF; must end with
-  `0 differ`) and the check, and look at the page beside the PDF: alignment, verse and italics are not verified.
+- **Add, replace, cut a book into chapters:** `script/libro.mjs`; steps in the `libros-y-capitulos` skill. Only PDFs downloaded from Google Docs work: the paragraphs are read from their raw objects.
+- **Replacing keeps the corrections made by hand:** it joins the page, a fresh conversion of the old PDF and the new PDF (`git merge-file`, word by word), and lists the clashes. So never change a PDF in `assets/pdf/` directly.
+- **`node script/lectura/verificar.mjs <book>`** compares every letter with the PDF, and `--cambios` lists what was corrected by hand. It ends with `0 differ`, unless a word was corrected only on the page:
+  that difference stays until the author sends a new PDF. Alignment, verse and italics are not verified: look at the page beside the PDF.
 - A `permalink` never changes once published, even if the title does.
 - The text carries only what the PDF shows: `p` and `h2` with `centro`, `derecha`, `verso` (`--x`: its indent), `cita`, `sangrada`, `sin-sangria`, `francesa`, `aire` (blank line
   before), `grande`; `span.versalita`; `small` (letters the PDF prints smaller); `img.signo` (a drawn sign inside a line); notes in one final `<section class="notas">`. No other styling in these files.
@@ -174,14 +181,13 @@ the letters, so measure them again if the font or its size changes. The name has
 `fondo-linktree.webp`, the background, is one of Raúl's paintings.
 
 ### Change the contact email
-`about.md` (twice on one line) and `email:` in `_config.yml` (still a placeholder, and no page uses it).
+`about.md` (twice on one line) and `Correo` in `_data/navigation.yaml` (menu and `/linktree`). `email:` in `_config.yml` is a placeholder that no page uses.
 
 ## Traps
 - **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
 - Any new file in the root is published unless it starts with `_` or `.`, or is in `exclude:` in `_config.yml`. That list
   replaces Jekyll's defaults, so keep `Gemfile`, `Gemfile.lock`, `node_modules` and `vendor` in it.
-- Git keeps every version of an image or PDF for ever. Shrink images over 1600 px first (macOS):
-  `sips -Z 1600 -s formatOptions 75 in.jpg --out assets/img/nombre.jpg`. No spaces or capitals in new names.
+- Git keeps every version of an image or PDF for ever. Bring photos in with `script/foto.mjs` ("Pictures"). No spaces or capitals in new names.
 
 ## Reading pages
 Stories and chapters share the reader (`_includes/lector.html`); `root.html` loads its styles and scripts only there (pages with `page.collection`). A coloured header with the title and, up to the right edge
@@ -219,6 +225,8 @@ jump while loading.
   a suspected typo instead of fixing it, and ask for a missing blurb instead of writing one.
 
 ## Before you push
+Never edit on `main`: one branch per change, from an up-to-date `main`. The commands here and in the skills are plain `git` and `gh`; the user's own rules come first (another tool, such as GitButler, or when to push).
+The repository is public: a pushed branch can already be read, and a merge publishes the site. Wait for a clear yes before pushing new texts or pictures, and always before merging.
 Run the check, then look at each page you touched in a browser at phone and desktop width, and follow the previous/next links if you touched a book.
 Merge pull requests into `main` with a squash merge.
 
