@@ -37,7 +37,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Navbar, phone menu (the site has no footer) | `_includes/header.html`, `navigation.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
 | `/linktree`, the page linked from Instagram | `linktree.html`; see "Linktree" |
 | Colours | `@theme static` in `_tailwind.css`; see "Colours" |
-| Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata` |
+| Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata`. The name (navbar, `/linktree`) is in Lacquer, `font-lacquer`: the file has only the letters of "Raúl Vieytes", so for any other text subset it again from the full font |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
 **`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
@@ -140,7 +140,7 @@ Panorámica cards take the violet of Libros on hover. The two are styled separat
 ### Navbar
 Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
 `header` or `nav` a background in a page's `<style>`: it covers that one. The small `translateY` values centre
-the letters, which these fonts draw off-centre.
+the letters with the seal, which these fonts draw off-centre: measure the ink again if a font or size changes.
 
 ### Linktree
 Same links, names and order as the menu, from `_data/navigation.yaml`. The icon is chosen by address inside `linktree.html` (Lucide, ISC licence); an address it does not know

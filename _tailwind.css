@@ -2,13 +2,13 @@
 
 /* Fuentes libres, guardadas en assets/fonts (licencias ahí mismo). root.html precarga las tres
    principales para que el texto no parpadee al cargar. */
+/* Lacquer trae solo las letras de "Raúl Vieytes" */
 @font-face {
-    font-family: "Yuji Boku";
+    font-family: "Lacquer";
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url("/assets/fonts/yuji-boku.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    src: url("/assets/fonts/lacquer-nombre.woff2") format("woff2");
 }
 
 @font-face {
@@ -84,7 +84,7 @@
 }
 
 @theme {
-    --font-yuji-boku: "Yuji Boku", sans-serif;
+    --font-lacquer: "Lacquer", sans-serif; /* solo el nombre, en la barra y en /linktree */
     --font-special-elite: "Special Elite", monospace; /* títulos y menú */
     --font-literata: "Literata", serif; /* textos */
     --font-sans: var(--font-literata); /* la clase font-sans también usa Literata */
@@ -197,10 +197,9 @@ html {
     height: 34px;
 }
 .barra h1 {
-    margin-top: -0.1rem;
-    font-size: 1.75rem;
-    line-height: 1.111;
-    transform: translateY(-2.5px); /* centra las letras: la fuente deja más aire abajo */
+    font-size: 1.84rem;
+    line-height: 1.1;
+    transform: translateY(-1.5px); /* centra las letras con el sello y el menú */
 }
 .barra nav ul {
     display: flex;
@@ -252,7 +251,8 @@ html {
         height: 40px;
     }
     .barra h1 {
-        font-size: 2.1rem;
+        font-size: 2.2rem;
+        transform: translateY(-2.5px);
     }
 }
 
