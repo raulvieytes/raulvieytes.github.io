@@ -12,7 +12,7 @@ Work from the root of the repository, on a branch of its own ("Before you push" 
 - `assets/css/<name>.css`: one page's own styles. The page asks for it with `estilos: <name>` in its front matter (`inicio`, `panoramica`, `linktree`, `acerca`, `no-encontrada`). These files do not go through Tailwind: plain CSS, no `@apply`.
 - `assets/css/lector.css`, `ajustes.css`: the reading pages.
 - `<style>` inside a layout only for values that come from the front matter (`libro.html`, `lector.html`, `fondo-cuadro.html`). Keep it before the content, or the page jumps while loading.
-- `assets/js/navegacion.js`, on every page: previous/next without reloading, and backgrounds asked for in advance.
+- `assets/js/navegacion.js`, on every page: previous/next without reloading and with the ← → keys (any link with `rel="prev"` or `rel="next"` in `.libro-nav` or `.lector-nav`), and backgrounds asked for in advance.
 
 ## Fonts
 Files and licences are in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `literata.woff2` and its italic are cut to optical sizes 12 to 72 and weights 400 to 800 (`subset-font` from npm, `variationAxes`): lighter, and almost nothing here is smaller than 12 px. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata`. The name (navbar, `/linktree`) is in Lacquer, `font-lacquer`: shown in lower case with CSS, and the file has only the letters of the name, so for any other text subset it again from the full font.
