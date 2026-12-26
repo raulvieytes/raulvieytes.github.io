@@ -19,23 +19,24 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Raúl Vieytes
-email: your-email@example.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+description: "" # shown in feed.xml. Keep the key: without it the build asks GitHub for one and can fail
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://raulvieytes.github.io" # the base hostname & protocol for your site
 instagram: raul.vieytes
 
 # Build settings
+theme: null # github-pages would add its own theme and publish an unused style.css
 timezone: America/Argentina/Buenos_Aires
 
-# Chapters to read on the site: one file each in _capitulos/<libro>/. See AGENTS.md
+# Books: one page each in _libros/. Their chapters to read on the site: one file each in _capitulos/<libro>/. See AGENTS.md
 collections:
+  libros:
+    output: true
   capitulos:
     output: true
 defaults:
+  - scope: { path: "", type: libros }
+    values: { layout: libro }
   - scope: { path: "", type: capitulos }
     values: { layout: lectura }
 

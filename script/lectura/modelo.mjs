@@ -23,7 +23,6 @@ export function modelo(d) {
         w: g[3],
         s: g[4],
         f: p.fonts[g[5]],
-        col: g[6],
         mc: g[7],
         p: pi,
         fate: null,
@@ -198,9 +197,9 @@ export function modelo(d) {
     const ls = [];
     for (const g of low) {
       if (isSp(g.c) && !ls.length) continue;
-      let l = ls.find((l) => Math.abs(l.y - g.y) < 0.8 && l.num == (g.s < 7.05 && g.s > 5.9 && /\d/.test(g.c) && l.num));
+      let l = ls.find((l) => Math.abs(l.y - g.y) < 0.8);
       if (!l) {
-        l = { y: g.y, p: pi, g: [], num: false };
+        l = { y: g.y, g: [] };
         ls.push(l);
       }
       l.g.push(g);

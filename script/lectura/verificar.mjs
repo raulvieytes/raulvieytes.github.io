@@ -1,4 +1,4 @@
-// Compares every letter of the reading pages with their PDF, in order. From the root, with the packages of convertir.mjs:
+// Compares every letter of the reading pages with their PDF, in order:
 //   node script/lectura/verificar.mjs [libro [a.pdf …]] [--sitio _site]   --sitio: also the pages already built in that folder
 //   node script/lectura/verificar.mjs --cambios [libro [a.pdf …]]         also the lines corrected by hand (- converter, + page)
 import { readFileSync } from "node:fs";
@@ -54,17 +54,23 @@ for (const l of libro ? [libro] : libros()) {
     let largo = 0;
     if (!pdf.startsWith(pagina.slice(0, 20)))
       while (largo < 250 && !(norm(pdf.slice(0, largo)) === norm(titulo) && pdf.startsWith(pagina.slice(0, 5), largo))) largo++;
-    if (largo === 250) largo = 0;
+    // A title changed only on the site: the PDF still opens with the old one
+    if (largo === 250) {
+      largo = pdf.length - pagina.length;
+      if (largo < 250 && pdf.endsWith(pagina)) console.log(`${c.archivo}: the PDF opens with "${pdf.slice(0, largo)}", not with the title of the index`);
+      else largo = 0;
+    }
     if (pdf.slice(largo) !== pagina) problemas.push(`text: ${donde(pagina, pdf.slice(largo))}`);
 
     const items = [...notas.matchAll(/<li id="nota-(\d+)" value="\1">([^]*?)<\/li>/g)];
     const enPagina = junto(items.map((x) => texto(x[2])).join(" ")),
       enPdf = letras(m.notes.flatMap((n) => n.g));
     if (enPagina !== enPdf) problemas.push(`notes: ${donde(enPagina, enPdf)}`);
-    const numeros = m.notes.map((_, i) => i + 1).join();
-    if (items.map((x) => x[1]).join() !== numeros) problemas.push("the notes are not 1, 2, 3…");
+    const primera = +m.notes[0]?.n || 1; // a chapter cut from a whole book may start at 37
+    const numeros = m.notes.map((_, i) => primera + i).join();
+    if (items.map((x) => x[1]).join() !== numeros) problemas.push("the notes are not in order");
     const llamadas = [...cuerpo.matchAll(/<sup class="llamada"><a href="#nota-(\d+)"/g)].map((x) => x[1]).join();
-    if (llamadas !== numeros) problemas.push("the note marks are not 1, 2, 3…");
+    if (llamadas !== numeros) problemas.push("the note marks are not in order");
 
     if (sitio) {
       const publicada = junto(texto(readFileSync(`${sitio}${c.permalink}index.html`, "utf8")));

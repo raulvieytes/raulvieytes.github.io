@@ -20,7 +20,7 @@
             e.preventDefault();
             let c = $(".nota-suelta");
             if (!c) {
-                c = Object.assign(document.createElement("aside"), { className: "nota-suelta", popover: "auto" });
+                c = Object.assign(document.createElement("aside"), { className: "nota-suelta", popover: "auto", role: "dialog", ariaLabel: "Nota", tabIndex: -1, autofocus: true });
                 document.body.append(c);
             }
             const nota = $(n.hash).cloneNode(true);
@@ -31,7 +31,7 @@
             c.scrollTop = 0;
         }
     });
-    let pausa;
+    let pausa, clave; // clave: la de la lectura que se ve, que con Atrás no siempre es la de la dirección
     const mover = () => {
         const x = $(".lector-texto"),
             nav = $(".lector-nav");
@@ -43,7 +43,7 @@
         pausa = setTimeout(() => {
             if (scrollY < 300) return;
             const p = [...x.children].findIndex((e) => e.getBoundingClientRect().bottom > 110);
-            guardar("lector:" + location.pathname, { p, a });
+            guardar(clave, { p, a });
         }, 300);
     };
     addEventListener("scroll", mover, { passive: true });
@@ -58,14 +58,14 @@
         const l = $(".lector");
         if (!l || l.dataset.listo) return;
         l.dataset.listo = 1;
-        const v = leer("lector:" + location.pathname);
+        clave = "lector:" + location.pathname;
+        const v = leer(clave);
         centrar();
         if (v && v.p > 2 && v.a < 0.97 && !location.hash) {
             const b = Object.assign(document.createElement("button"), { type: "button", textContent: `Seguir donde quedaste (${Math.round(v.a * 100)} %)` });
             b.onclick = () => $(".lector-texto").children[v.p]?.scrollIntoView();
             $(".lector-datos").append(b);
         }
-        dispatchEvent(new Event("lector"));
     };
     document.addEventListener("DOMContentLoaded", () => {
         abrir();

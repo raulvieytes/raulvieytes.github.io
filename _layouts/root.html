@@ -10,7 +10,7 @@
         <!-- Las fuentes se piden junto con los estilos, no después: así el texto no parpadea -->
         {% unless page.url contains '/linktree' %}<link rel="preload" href="{{ '/assets/fonts/literata.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endunless %}
         <link rel="preload" href="{{ '/assets/fonts/special-elite.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="{{ '/assets/fonts/lacquer-nombre.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="{{ '/assets/fonts/lacquer.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
         {% if page.url == '/' %}<link rel="preload" href="{{ '/assets/fonts/literata-cursiva.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endif %}
 
         <link
@@ -18,13 +18,16 @@
             href="{{ '/assets/css/styles.css' | relative_url }}"
         />
 
-        {% if page.collection %}
+        {% if page.collection == 'posts' or page.collection == 'capitulos' %}
         <!-- Páginas de lectura: cuentos y capítulos. ajustes.js va sin defer: pone la letra y el color elegidos antes de que se vea el texto -->
         <link rel="stylesheet" href="/assets/css/lector.css" />
         <link rel="stylesheet" href="/assets/css/ajustes.css" />
         <script src="/assets/js/ajustes.js" data-fuentes="/assets/fonts/"></script>
         <script src="/assets/js/lector.js" defer></script>
         {% endif %}
+
+        <!-- Pide de antemano la página anterior o la siguiente cuando el dedo o el mouse va hacia el botón -->
+        <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".lector-nav a, .lector-sigue, .libro-nav a"},"eagerness":"moderate"}]}</script>
 
         <!-- Apaga la espera de cada foto cuando termina de cargar (o falla) -->
         <script>
@@ -35,7 +38,7 @@
         <!-- Anterior y siguiente con mouse: cambia la página sin recargar, así el botón que queda bajo el cursor sigue marcado -->
         <script>
             let visible = location.pathname, pedido = 0;
-            async function pasar(url, nueva) {
+            async function pasar(url, nueva, y) {
                 const este = ++pedido;
                 try {
                     const r = await fetch(url);
@@ -43,11 +46,15 @@
                     const pagina = new DOMParser().parseFromString(await r.text(), "text/html");
                     if (este !== pedido) return;
                     const boton = document.activeElement.closest(":is(.libro-nav, .lector-nav) [rel]")?.rel;
-                    if (nueva) history.pushState(null, "", url);
+                    if (nueva) {
+                        history.replaceState({ y: scrollY }, ""); // para que Atrás vuelva al mismo renglón
+                        history.pushState(null, "", url);
+                    }
                     visible = location.pathname;
                     document.title = pagina.title;
                     document.body.replaceWith(pagina.body);
-                    scrollTo(0, 0);
+                    const ancla = !nueva && y == null && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                    ancla ? ancla.scrollIntoView() : scrollTo(0, y ?? 0);
                     if (boton) document.querySelector(`:is(.libro-nav, .lector-nav) [rel="${boton}"]`)?.focus({ focusVisible: false });
                 } catch {
                     location.href = url;
@@ -60,7 +67,8 @@
                 e.preventDefault();
                 pasar(a.href, true);
             });
-            addEventListener("popstate", () => location.pathname !== visible && pasar(location.href));
+            // Si ya se ve esa página, solo se cancela el pedido que esté en camino
+            addEventListener("popstate", (e) => (location.pathname === visible ? pedido++ : pasar(location.href, false, e.state?.y)));
         </script>
     </head>
 

@@ -1,7 +1,10 @@
 // PDF -> every glyph drawn, with position, size, font, colour and the tagged paragraph (MCID) it belongs to; plus the document's own
 // paragraph tree, read from the raw PDF objects, because Google Docs writes one entry per paragraph even when it crosses pages.
 import { readFileSync } from "node:fs";
-import { getDocument, OPS as O } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { herramientas } from "../comun.mjs";
+
+herramientas();
+const { getDocument, OPS: O } = await import("pdfjs-dist/legacy/build/pdf.mjs");
 
 const fuentes = new URL("standard_fonts/", import.meta.resolve("pdfjs-dist/package.json")).pathname;
 const mul = (a, b) => [
@@ -219,7 +222,6 @@ export async function glifos(archivo) {
       }
     });
     out.pages.push({
-      w: p.view[2],
       h: p.view[3],
       fonts,
       gl,

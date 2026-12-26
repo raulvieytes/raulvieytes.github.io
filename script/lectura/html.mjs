@@ -2,7 +2,7 @@
 // the PDF; the characters are never changed. Numbers are points: they were set by looking at the 132 chapters.
 import { isSp, mode } from "./modelo.mjs";
 
-const esc = (s) =>
+export const esc = (s) =>
   s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -220,8 +220,7 @@ function blocks(m) {
     const ls = n.lines.filter((l) => !l.empty);
     if (!ls.length) return { n: n.n, paras: [] };
     const rr = Math.max(R, ...ls.map((l) => l.x1));
-    const paras = [[ls[0]]],
-      brs = [[0]];
+    const paras = [[ls[0]]];
     ls.slice(1).forEach((l, i) => {
       const a = ls[i];
       let w = 0;
@@ -230,15 +229,10 @@ function blocks(m) {
         w += g.w;
         if (/[-–\/?]/.test(g.c) && w > g.w * 1.5) break;
       }
-      if (rr - a.x1 - w - 2.8 > 3) {
-        paras.push([l]);
-        brs.push([0]);
-      } else {
-        paras[paras.length - 1].push(l);
-        brs[brs.length - 1].push(0);
-      }
+      if (rr - a.x1 - w - 2.8 > 3) paras.push([l]);
+      else paras[paras.length - 1].push(l);
     });
-    return { n: n.n, paras, brs };
+    return { n: n.n, paras };
   });
   return { blocks: out, notes: N };
 }
@@ -416,7 +410,7 @@ export function html(m, title, nombre) {
       B.notes
         .map(
           (n) =>
-            `<li id="nota-${n.n}" value="${n.n}">${n.paras.map((p, i) => "<p>" + inline(p, n.brs[i], [], { ref }) + (i == n.paras.length - 1 ? ` <a class="volver" href="#llamada-${n.n}" aria-label="Volver al texto">↩</a>` : "") + "</p>").join("")}</li>`,
+            `<li id="nota-${n.n}" value="${n.n}">${n.paras.map((p, i) => "<p>" + inline(p, [], [], { ref }) + (i == n.paras.length - 1 ? ` <a class="volver" href="#llamada-${n.n}" aria-label="Volver al texto">↩</a>` : "") + "</p>").join("")}</li>`,
         )
         .join("\n") +
       "\n</ol>\n</section>\n";
