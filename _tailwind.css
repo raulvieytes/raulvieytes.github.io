@@ -636,8 +636,10 @@ h1.obra-banda {
         font-size: 0.9375rem;
     }
     .libro-nav small {
+        margin-bottom: 0.15rem;
         color: #5d5563;
-        font-size: 0.8rem;
+        font-family: var(--font-literata); /* distinta de la del título que lleva debajo */
+        font-size: 0.8125rem;
     }
     .libro-nav [rel="next"] {
         grid-area: 1 / 2;
