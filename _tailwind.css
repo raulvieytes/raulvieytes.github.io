@@ -404,6 +404,85 @@ h1.obra-banda {
     font-variant-numeric: tabular-nums;
 }
 
+/* Índice de años (_includes/gurullos.html): un trazo que se va enredando */
+.obra-anios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(6rem, 1fr);
+    padding-block: 0.5rem;
+    overflow: hidden;
+}
+.obra-anios a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--color-tinta);
+    font-family: var(--font-special-elite);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.obra-anios svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--banda);
+    stroke-width: 1.25;
+}
+.obra-anios path {
+    vector-effect: non-scaling-stroke;
+}
+.obra-anios span {
+    position: relative;
+    z-index: 1; /* el trazo de un año nunca tapa el número de otro */
+    -webkit-text-stroke: 0.4em white; /* borde blanco: el número se lee aunque el trazo pase por detrás */
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+}
+.obra-anios a:hover {
+    color: var(--acento);
+}
+.obra-anios a:hover svg {
+    stroke: var(--acento);
+    stroke-width: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .obra-anios a:hover svg {
+        animation: trazo 0.9s ease-out;
+    }
+}
+@keyframes trazo {
+    from { clip-path: inset(-30% 100% -30% 0); }
+    to { clip-path: inset(-30% -10% -30% 0); }
+}
+@media (width >= 40rem) {
+    .obra-anios a {
+        font-size: 1.875rem;
+    }
+}
+@media (width >= 64rem) { /* los años se reparten el alto de la tarjeta */
+    .obra-cuerpo:has(.obra-anios) {
+        display: flex;
+        flex-direction: column;
+    }
+    .obra-cuerpo:has(.obra-anios) > * {
+        flex: none;
+    }
+    .obra-cuerpo > .obra-anios {
+        flex: 1 0 auto;
+        grid-auto-rows: minmax(3.25rem, 1fr);
+    }
+    @media (height >= 50rem) {
+        .obra-anios a {
+            font-size: 2.25rem;
+        }
+    }
+}
+
 /* Cuentos: el cuadro llena la tarjeta; se recorta lo que sobra. Entero se ve en Panorámica */
 .obra-cuadro {
     width: 100%;
