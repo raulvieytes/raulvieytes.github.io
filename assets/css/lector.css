@@ -1,5 +1,5 @@
 /* Página de lectura, igual para los cuentos (_layouts/post.html) y los capítulos (_layouts/lectura.html). Solo la cargan esas páginas (root.html), después de styles.css.
-   Clases que trae el texto de los capítulos: ver AGENTS.md. Lo común a cuentos y capítulos (texto, notas, barra de abajo). Colores de cada lectura: --fondo --acento --banda --banda-texto.
+   Clases que trae el texto de los capítulos: ver AGENTS.md. Colores de cada lectura: --acento --banda --banda-texto.
    Los ajustes de lectura cambian, en .lector o en :root: --papel-lectura --tinta-lectura --enlace-lectura --letra-lectura --cuerpo-lectura
    --interlinea-lectura --medida-lectura. Sin ellos vale lo que está acá.
    --cola y --borde: la barra de gestos del teléfono; la de abajo sigue por detrás de ella, igual que .libro-nav */
@@ -371,7 +371,7 @@ body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
 
 /* Special Elite deja .297em abajo del renglón y nada arriba de las mayúsculas, por eso se ve subida. En la barra, los botones y el afiche del
    final la caja de cada letrero se recorta a la tinta. (Arriba es "text" y no "cap": la fuente declara mal el alto de sus mayúsculas.)
-   Firefox no tiene text-box: el mismo recorte, con márgenes */
+   Los Firefox viejos no tienen text-box: el mismo recorte, con márgenes */
 :is(.lector-nav, .lector-volver) span:not(.flecha),
 .lector-sigue :is(small, b),
 .lector-indice-libro {

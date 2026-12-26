@@ -56,7 +56,7 @@ The last lines must say `0 error(s)` and `OK`. Do what each `LOOK:` asks:
 - "begins with a heading": if it is the title, the `--titulo` was not the same. Undo this chapter's new files and its line in `indice:`, and add it again with the right one.
 - "letters against the PDF" failing with only words the author had corrected on the page is expected. Anything else is not: do not publish it.
 
-After editing by hand: `node script/revisar.mjs <book>`. Then compare the page with the PDF, beginning to end: verse, centred lines, italics and notes. Correct only the shape, with the classes listed in "Reading pages of the chapters" in AGENTS.md.
+After editing by hand: `node script/revisar.mjs <book>`. Then compare the page with the PDF, beginning to end: verse, centred lines, italics and notes. Correct only the shape, with the classes listed in "Text of the chapters" in AGENTS.md.
 
 Go on with the `ver-y-publicar` skill: show it, and publish only after a clear yes.
 
