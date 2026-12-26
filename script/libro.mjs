@@ -1,7 +1,7 @@
 // Books and chapters from PDFs, one command per task (see .claude/skills/libros-y-capitulos/SKILL.md):
 //   node script/libro.mjs mirar    file.pdf                       can it be converted? Pages, first line of each, bookmarks
 //   node script/libro.mjs partir   book.pdf 1,9,20 folder         one PDF per chapter, given the page where each one starts
-//   node script/libro.mjs nuevo    <libro> --titulo T --tapa photo --resena blurb.txt [--comentario text.txt] [--banda "#…"] [--acento "#…"] [--fondo "#…"]
+//   node script/libro.mjs nuevo    <libro> --titulo T --tapa photo [--origen "…"] --resena blurb.txt [--comentario text.txt] [--banda "#…"] [--acento "#…"] [--fondo "#…"]
 //   node script/libro.mjs agregar  <libro> a.pdf --titulo A [b.pdf --titulo B …] [--numero "7."|no] [--parte "Parte 2"] [--despues-de x.pdf]
 //   node script/libro.mjs reemplazar <libro> x.pdf new.pdf [--titulo T]      keeps the address and the corrections made by hand
 import { spawnSync } from "node:child_process";
@@ -139,12 +139,12 @@ const tareas = {
   },
 
   async nuevo() {
-    const { opciones: o, resto } = argumentos(["titulo", "tapa", "resena", "comentario", "banda", "acento", "fondo"]);
+    const { opciones: o, resto } = argumentos(["titulo", "tapa", "origen", "resena", "comentario", "banda", "acento", "fondo"]);
     const libro = resto[1],
       [titulo] = o.titulo ?? [],
       leerTexto = (f) => readFileSync(entrada(f), "utf8").trim();
     if (!titulo || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(libro ?? ""))
-      throw Error("usage: libro.mjs nuevo <libro, in lower case, no accents> --titulo T --tapa photo --resena blurb.txt");
+      throw Error("usage: libro.mjs nuevo <libro, in lower case, no accents> --titulo T --tapa photo [--origen "…"] --resena blurb.txt");
     const url = `/${libro}/`;
     if ([`_libros/${libro}.html`, `${libro}.html`, `${libro}.md`, libro].some((f) => existsSync(f)) || existsSync(`assets/pdf/${libro}`))
       throw Error(`${libro} exists: choose another name`);
@@ -170,7 +170,7 @@ const tareas = {
     for (const c of ["banda", "acento", "fondo"])
       if (o[c] && !/^#[0-9a-f]{6}$/i.test(o[c][0])) throw Error(`--${c} must be like "#5a55c8"`);
 
-    const tapa = await guardarFoto(o.tapa[0], `${libro}-tapa`);
+    const tapa = await guardarFoto(o.tapa[0], `${libro}-tapa`, o.origen?.[0]);
     const entradaLibro = `- titulo: ${comillas(titulo)}\n  url: ${url}\n  tapa: '${tapa}'\n  resena: ${comillas(resena)}\n\n`;
     if (ya >= 0) libros[ya] = entradaLibro;
     else {

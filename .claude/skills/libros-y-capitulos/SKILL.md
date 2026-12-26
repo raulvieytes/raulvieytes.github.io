@@ -38,12 +38,12 @@ node script/libro.mjs reemplazar kelper capitulo-3.pdf "/path/to/new.pdf"
 Address, number and corrections made by hand stay. `--titulo '…'` only if the title changed. If it lists clashes, show them to the person and edit the page with what they choose.
 
 ## 2c. A new book
-Ask in one message for what is missing: title, cover image, blurb for the home page (up to about 410 characters), and a comment for the book's page (optional). Never write the blurb or the comment yourself. Save both, exactly as given, in text files outside the repository.
+Ask in one message for what is missing: title, cover image and who made it (only their own or with a free licence, "Assets" in AGENTS.md), blurb for the home page (up to about 410 characters), and a comment for the book's page (optional). Never write the blurb or the comment yourself. Save both, exactly as given, in text files outside the repository.
 
 One PDF with the whole book: cut it first, with the pages where chapters start, taken from `mirar` and from the book's own index. Pages before the first number (cover, index) are left out. A chapter that starts in the middle of a page cannot be cut: ask for a page break before each chapter in Google Docs.
 ```bash
 node script/libro.mjs partir "/path/to/book.pdf" 5,19,42 "/tmp/partes"
-node script/libro.mjs nuevo mi-libro --titulo 'Mi libro' --tapa "/path/to/cover.jpg" --resena "/tmp/resena.txt" --comentario "/tmp/comentario.txt" --banda '#5a2a6e' --acento '#5a2a6e' --fondo '#f3ead2'
+node script/libro.mjs nuevo mi-libro --titulo 'Mi libro' --tapa "/path/to/cover.jpg" --origen 'Pintura de Raúl Vieytes' --resena "/tmp/resena.txt" --comentario "/tmp/comentario.txt" --banda '#5a2a6e' --acento '#5a2a6e' --fondo '#f3ead2'
 node script/libro.mjs agregar mi-libro /tmp/partes/01.pdf --titulo 'Uno' /tmp/partes/02.pdf --titulo 'Dos'
 ```
 - `mi-libro` is the address for ever: short, lower case, no accents.
@@ -55,6 +55,7 @@ node script/libro.mjs agregar mi-libro /tmp/partes/01.pdf --titulo 'Uno' /tmp/pa
 
 ## 3. Check
 The last lines must say `0 error(s)` and `OK`. Do what each `LOOK:` asks:
+- "no origin": the PDF brought pictures. Ask where they come from and write it in `_data/origenes.yaml`.
 - Pictures: write their `alt=""` in the page, in Spanish, saying what is seen.
 - "begins with a heading": if it is the title, the `--titulo` was not the same. Undo this chapter's new files and its line in `indice:`, and add it again with the right one.
 - "letters against the PDF" failing with only words the author had corrected on the page is expected; "the PDF opens with…" only says that the title was changed on the site. Anything else is not: do not publish it.

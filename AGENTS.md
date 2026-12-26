@@ -14,9 +14,9 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 
 - `script/check.rb` must end with `0 error(s)`. It finds broken links, images and anchors (also wrong case),
   stories that are skipped or lack a title or image, incomplete books, chapters that do not match their book's `indice`, and pictures without measures.
-  Two `WARN` lines are expected (Antágono and Pobreza, "Próximamente"): fix any other. If the build fails, the reason is above the `from …` lines.
+  Three `WARN` lines are expected (Antágono and Pobreza, "Próximamente", and the origins to confirm): fix any other. If the build fails, the reason is above the `from …` lines.
 - A YAML error in a page stops the build (`strict_front_matter` in `_config.yml`), and so does a Tailwind error: the deploy fails and the old site stays up.
-- Two workflows: `jekyll.yml` deploys, and stops only if the build fails or the stylesheet is empty; `control.yml` runs the
+- Two workflows: `jekyll.yml` deploys, and stops only if the build fails, the stylesheet is empty or some material has no origin ("Assets"); `control.yml` runs the
   check on pull requests and on `main`, and shows red without stopping the deploy.
 - `Gemfile.lock` covers macOS (Apple chip), Linux and Windows. On another system, `bundle lock --add-platform <name>`; leave it out of an unrelated commit.
 - The Node commands of `script/` install what they need the first time, in `node_modules` (ignored by git). Never run `npm install` by hand here: it removes packages.
@@ -76,7 +76,7 @@ The other pages go through `_layouts/root.html` → `default.html` → `post.htm
 ### Pictures
 Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), shows a tiny soft
 copy while loading (`previa`, written inside the page), and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
-Bring a new photo in with `node script/foto.mjs "photo.png" new-name`: upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.
+Bring a new photo in with `node script/foto.mjs "photo.png" new-name --origen 'Pintura de Raúl Vieytes'` (where it comes from, and its licence if it is not the author's; see "Assets"): upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.
 After adding or changing a picture, story image or cover, run `node script/revisar.mjs` (it runs `script/imagenes.mjs` and the check). It keeps existing copies: if you replace a file under the
 same name, delete its copies first. Without it the page still works with the original file, and the check warns.
 The copies are 700, 1080 and up to 1400 px wide (a small picture is copied only if it is heavy). `sizes` must say the width at which the picture is really shown, margins included, or phones download more than they need.
@@ -164,5 +164,8 @@ Run the check, then look at each page you touched in a browser at phone and desk
 Merge pull requests into `main` with a squash merge.
 
 ## Assets
-Use only free material: the author's own work, or fonts, images and code under a free licence. Nothing paid, and nothing
-of unknown origin. Not the author's: `avatar-raul.svg` (see `/linktree` in the `diseno` skill).
+**Everything on the site is free material: the author's own work, or pictures, fonts and code under a free licence. Nothing paid, nothing of unknown origin, nothing copied from the internet because it was there.**
+- `_data/origenes.yaml` says where each picture, font and script comes from. A new one without its line, or a page that loads something from another site, is an error in the check **and stops the deploy** (`script/licencias.rb`). Never silence it with an invented origin: ask the person, or use something else.
+- Free means that anyone may use it on a public site without paying or asking: public domain, CC0, CC BY, CC BY-SA, OFL, MIT, Apache, Unsplash. Not CC NC or ND, "free for personal use", trials, press photos or pictures from a search.
+- Fonts and code also keep their licence text beside them (`assets/fonts/LICENCIA-*.txt`).
+- "A confirmar" marks what was already here and the author still has to confirm. Do not use it for anything new.

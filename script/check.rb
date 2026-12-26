@@ -6,6 +6,7 @@ require "date"
 require "tmpdir"
 require "uri"
 require "yaml"
+require_relative "licencias"
 
 Encoding.default_external = Encoding::UTF_8
 ROOT = File.expand_path("..", __dir__)
@@ -122,6 +123,11 @@ Dir.mktmpdir do |out|
     end
   end
   (by_pdf.keys - indexed).each { |k| errors << "_capitulos: #{k.join('/')} is not in the index of any book" }
+
+  # Only free material
+  unlicensed, pending = licencias(out)
+  errors.concat(unlicensed)
+  warnings << "origenes.yaml: #{pending.size} origins to confirm with the author" if pending.any?
 
   # Pictures without measures make the page jump while loading
   photos = YAML.safe_load(File.read("_data/imagenes.yaml"))

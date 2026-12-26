@@ -21,7 +21,7 @@ The same text can be in several places (some stories are also chapters of "Histo
 - **Blurb or comment**: "Change a blurb or replace a cover" in AGENTS.md. The blurb is on `/` (`_data/books.yaml`), the comment in the book's page.
 - **Cover or picture**:
   ```bash
-  node script/foto.mjs "/path/to/photo.jpg" nombre-nuevo    # prints the address to use
+  node script/foto.mjs "/path/to/photo.jpg" nombre-nuevo --origen 'Pintura de Raúl Vieytes'    # who made it, and its licence if it is not theirs: ask. Prints the address to use
   # put that address in `tapa` (_data/books.yaml) or `image` (the story)
   node script/revisar.mjs
   ```

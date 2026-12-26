@@ -44,6 +44,9 @@ jobs:
       - name: Check that the stylesheet is not empty
         # By then the site would be published without styles
         run: test -s _site/assets/css/styles.css
+      - name: Check that all the material is free
+        # See "Assets" in AGENTS.md
+        run: bundle exec ruby script/licencias.rb _site
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5
