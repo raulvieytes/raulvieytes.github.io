@@ -1,0 +1,20 @@
+{%- comment -%}
+  Datos de la página de un capítulo, que en su encabezado solo tiene libro, pdf y permalink. Lo demás sale del índice de su libro.
+  Deja listos: obra (la página del libro), parte y capitulo (su lugar en el índice: numero, titulo, pdf),
+  anterior y siguiente (igual que capitulo) con anterior_url y siguiente_url; saltean los capítulos sin página de lectura.
+{%- endcomment -%}
+{%- assign obra = site.pages | where: 'carpeta', page.libro | first -%}
+{%- assign textos = site.capitulos | where: 'libro', page.libro -%}
+{%- assign parte = nil -%}{%- assign capitulo = nil -%}{%- assign anterior = nil -%}{%- assign siguiente = nil -%}
+{%- for p in obra.indice -%}
+  {%- for c in p.capitulos -%}
+    {%- assign texto = textos | where: 'pdf', c.pdf | first -%}
+    {%- if c.pdf == page.pdf -%}
+      {%- assign parte = p -%}{%- assign capitulo = c -%}
+    {%- elsif texto and capitulo == nil -%}
+      {%- assign anterior = c -%}{%- assign anterior_url = texto.url -%}
+    {%- elsif texto and siguiente == nil -%}
+      {%- assign siguiente = c -%}{%- assign siguiente_url = texto.url -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}

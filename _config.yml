@@ -31,6 +31,14 @@ instagram: raul.vieytes
 # Build settings
 timezone: America/Argentina/Buenos_Aires
 
+# Chapters to read on the site: one file each in _capitulos/<libro>/. See AGENTS.md
+collections:
+  capitulos:
+    output: true
+defaults:
+  - scope: { path: "", type: capitulos }
+    values: { layout: lectura }
+
 # Files that must not be published. This list replaces Jekyll's defaults,
 # so keep the Gemfiles, node_modules and vendor in it.
 exclude:
