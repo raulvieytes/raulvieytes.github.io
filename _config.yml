@@ -1,56 +1,28 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-#
-# If you need help with YAML syntax, here are some quick references for you:
-# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
-# https://learnxinyminutes.com/docs/yaml/
-#
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
-
+# Jekyll no relee este archivo solo: después de cambiarlo hay que volver a arrancar "jekyll serve"
 title: Raúl Vieytes
-description: "" # shown in feed.xml. Keep the key: without it the build asks GitHub for one and can fail
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://raulvieytes.github.io" # the base hostname & protocol for your site
-instagram: raul.vieytes
-
-# Build settings
-theme: null # github-pages would add its own theme and publish an unused style.css
+url: "https://raulvieytes.github.io"
+lang: es-ES
 timezone: America/Argentina/Buenos_Aires
+strict_front_matter: true # un error en el encabezado de una página detiene la construcción
+redirect_from: { json: false }
 
-# Books: one page each in _libros/. Their chapters to read on the site: one file each in _capitulos/<libro>/. See AGENTS.md
+# Libros: una página cada uno en _libros/. Sus capítulos para leer en el sitio: un archivo cada uno en _capitulos/<libro>/. Ver AGENTS.md
 collections:
   libros:
     output: true
   capitulos:
     output: true
 defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, author: Raúl Vieytes }
   - scope: { path: "", type: libros }
     values: { layout: libro }
   - scope: { path: "", type: capitulos }
     values: { layout: lectura }
 
-# Files that must not be published. This list replaces Jekyll's defaults,
-# so keep the Gemfiles, node_modules and vendor in it.
+# Lo que no se publica, además de lo que Jekyll ya deja afuera (Gemfile, node_modules, vendor)
 exclude:
   - AGENTS.md
   - CLAUDE.md
   - README.md
   - script
-  - desktop.ini
-  - assets/desktop.ini
-  - assets/img/desktop.ini
-  - Gemfile
-  - Gemfile.lock
-  - node_modules
-  - vendor

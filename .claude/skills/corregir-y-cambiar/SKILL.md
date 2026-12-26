@@ -25,8 +25,9 @@ The same text can be in several places (some stories are also chapters of "Histo
   # put that address in `tapa` (_data/books.yaml) or `image` (the story)
   node script/revisar.mjs
   ```
+  After changing a cover, look at `/` and at a chapter on a phone: `recorte` and `foco` in `_data/books.yaml` say which part shows. Belgrano and Lafinur also use a copy of their cover as background (`fondo_imagen`). The photo of Acerca de mí is in `_layouts/about.html`.
   For a story, offer to change `banda`, the title's colour, to one from the new picture. If the old file was `tapa-provisoria-*`, delete it; leave any other.
-- **Email, menu link**: "Change the contact email" and "Rename a menu item" in AGENTS.md. Test that a new link opens.
+- **Email, menu link**: "Change the contact email or the Instagram account" and "Rename a menu item" in AGENTS.md. Test that a new link opens.
 - **Quotes in YAML**: inside `'…'` write `'` as `''`.
 - **Remove something**: its address stops working for whoever has it. Say so, and wait for a clear yes.
 

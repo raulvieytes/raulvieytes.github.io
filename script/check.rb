@@ -20,9 +20,8 @@ css_urls = ->(s) { s.scan(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^'")\s]+))\s*\)/).ma
 
 Dir.chdir(ROOT)
 Dir.mktmpdir do |out|
-  # strict_front_matter: without it a YAML error in a post is only a log line and the exit code is 0
   built = system({ "JEKYLL_ENV" => "production", "LC_ALL" => "en_US.UTF-8" }, "bundle", "exec", "jekyll", "build",
-                 "--quiet", "--strict_front_matter", "-d", out)
+                 "--quiet", "-d", out)
   abort "ERROR: the build failed; the reason is the first line above that is not a \"from …\" line" unless built
 
   files = Dir.glob("#{out}/**/*").select { |f| File.file?(f) }.to_h { |f| [norm.(f.delete_prefix(out)), f] }
@@ -30,13 +29,13 @@ Dir.mktmpdir do |out|
               .transform_values { |f| File.read(f).gsub(/<!--.*?-->/m, "") }
   ids = html.transform_values { |h| h.scan(/\s(?:id|name)\s*=\s*["']([^"']+)["']/).flatten }
 
-  # A Tailwind error leaves an empty stylesheet and exit code 0
+  # An empty stylesheet would publish the site without styles
   errors << "styles.css is empty: Tailwind failed" unless File.size?("#{out}/assets/css/styles.css")
 
   check = lambda do |page, raw, anchors|
     ref = raw.strip.sub(OWN, "")
     ref = "/" if ref.empty? && !raw.strip.empty?
-    next errors << "#{page}: empty href/src (a story without image?)" if ref.empty?
+    next errors << "#{page}: empty href/src (a story without image, or a background missing in fondos.yaml?)" if ref.empty?
     next warnings << "#{page}: link to \"#\"" if ref == "#" && anchors
     next if ref.match?(%r{\A(?:[a-z][a-z0-9+.-]*:|//)}i)
 
@@ -67,13 +66,13 @@ Dir.mktmpdir do |out|
 
   Dir.glob("_posts/**/*").select { |f| File.file?(f) }.each do |f|
     post = norm.(f)
-    next if File.basename(post).start_with?(".") || post.end_with?("desktop.ini")
+    next if File.basename(post).start_with?(".")
 
     y, m, d, slug = File.basename(post).match(/\A(\d{4})-(\d\d)-(\d\d)-(.+)\.\w+\z/)&.captures
     next errors << "#{post}: skipped, the name is not YYYY-MM-DD-slug.md" unless slug
 
     front = YAML.safe_load(File.read(f)[/\A---\s*\n(.*?)^---\s*$/m, 1].to_s, permitted_classes: [Date, Time]) || {}
-    %w[title image layout].each { |k| errors << "#{post}: no #{k}" if front[k].to_s.strip.empty? }
+    %w[title image].each { |k| errors << "#{post}: no #{k}" if front[k].to_s.strip.empty? }
     next if front["published"] == false || front["permalink"] || front["date"]
 
     errors << "#{post}: not published (future date?)" unless files["/#{y}/#{m}/#{d}/#{slug}.html"]
@@ -99,6 +98,10 @@ Dir.mktmpdir do |out|
     missing = %w[title permalink carpeta indice].select { |k| book[k].to_s.empty? }
     next errors << "#{file}: no #{missing.join(', ')}" if missing.any?
 
+    entry = books.find { |b| b["url"] == book["permalink"] }
+    next errors << "#{file}: #{book['permalink']} is not the url of any book in books.yaml" unless entry
+    errors << "#{file}: its title is \"#{book['title']}\", in books.yaml \"#{entry['titulo']}\"" if entry["titulo"] != book["title"]
+
     book["indice"].flat_map { |part| part["capitulos"] }.each do |c|
       next warnings << "#{file}: \"#{c['titulo']}\" has no pdf" unless c["pdf"]
 
@@ -123,9 +126,9 @@ Dir.mktmpdir do |out|
   # Pictures without measures make the page jump while loading
   photos = YAML.safe_load(File.read("_data/imagenes.yaml"))
   used = books.map { |b| b["tapa"] } + chapters.keys.flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("{*.html,about.md,_layouts/*.html,_libros/*.html}").flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("_posts/*.md").map { |f| File.read(f)[/^image: *["']?(.+?)["']?\s*$/, 1] }
-  used.compact.uniq.reject { |p| photos[p] }.each { |p| warnings << "#{p}: not in imagenes.yaml, run script/imagenes.mjs" }
+  used.compact.uniq.reject { |p| photos[p] }.each { |p| warnings << "#{p}: not in imagenes.yaml, run node script/revisar.mjs" }
   soft = YAML.safe_load(File.read("_data/fondos.yaml"))
-  Dir.glob("_libros/*.html").each { |f| b = front.(f); warnings << "#{f}: its background is not in fondos.yaml, run script/fondos.mjs" if b["fondo_imagen"] && !soft[b["carpeta"]] }
+  Dir.glob("_libros/*.html").each { |f| b = front.(f); warnings << "#{f}: its background is not in fondos.yaml, run node script/revisar.mjs" if b["fondo_imagen"] && !soft[b["carpeta"]] }
 end
 
 warnings.each { |w| puts "WARN  #{w}" }

@@ -1,5 +1,6 @@
 ---
 layout: about
+estilos: acerca
 permalink: /acerca-de-mi
 ---
 

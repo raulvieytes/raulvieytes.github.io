@@ -1,4 +1,4 @@
-// A PDF chapter -> the HTML of its reading page and its pictures, in memory. Used by script/libro.mjs
+// A PDF chapter -> the HTML of its reading page and its pictures, in memory. Used by script/libro.mjs and script/cuento.mjs
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { inflateSync } from "node:zlib";

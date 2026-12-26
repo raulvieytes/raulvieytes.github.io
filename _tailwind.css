@@ -122,7 +122,7 @@
     --color-barra: #efe8d0; /* menú */
 }
 
-/* Anchos del sitio: uno para todo (menú y contenido) y uno para leer. Ver AGENTS.md */
+/* Anchos del sitio: uno para todo (menú y contenido) y uno para leer. Ver .claude/skills/diseno/SKILL.md */
 :root {
     --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
     --margen: max(1.5rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* margen a cada costado; más si la cámara del teléfono, de costado, lo pide */

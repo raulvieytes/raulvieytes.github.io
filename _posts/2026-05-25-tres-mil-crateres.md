@@ -1,7 +1,5 @@
 ---
 title: Tres mil cráteres 
-layout: post
-author: Raúl Vieytes
 image: /assets/img/cuadro-21.jpg
 banda: '#5fd3b4'
 banda_texto: '#241a2b'

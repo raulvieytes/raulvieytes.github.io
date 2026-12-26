@@ -10,9 +10,9 @@ const leer = (f) => readFileSync(f, "utf8");
 const capitulos = readdirSync("_capitulos", { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => `_capitulos/${d.name}/`);
-const paginas = ["", "_layouts/", "_includes/", "_libros/", ...capitulos].flatMap((d) =>
+const paginas = ["", "_layouts/", "_includes/", "_libros/", "_posts/", ...capitulos].flatMap((d) =>
   readdirSync(d || ".")
-    .filter((f) => f.endsWith(".html"))
+    .filter((f) => /\.(html|md)$/.test(f) && !/^[A-Z]+\.md$/.test(f))
     .map((f) => d + f),
 );
 const usadas = new Set(

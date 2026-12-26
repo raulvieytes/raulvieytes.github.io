@@ -1,22 +1,24 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'es-ES' }}">
+<html lang="{{ site.lang }}">
     <head>
         <meta charset="utf-8" />
         <!-- cover: la página llega siempre hasta el borde de la pantalla, también detrás de la barra de gestos. Ver .libro-nav -->
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>{% if page.collection == 'capitulos' %}{% include capitulo.html %}{% if capitulo.numero %}{{ capitulo.numero }} {% endif %}{{ capitulo.titulo | escape }} · {{ obra.title | escape }} · {% elsif page.collection == 'posts' %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
-        <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" />
+        <link rel="icon" href="/favicon.ico" />
 
         <!-- Las fuentes se piden junto con los estilos, no después: así el texto no parpadea -->
-        {% unless page.url contains '/linktree' %}<link rel="preload" href="{{ '/assets/fonts/literata.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endunless %}
-        <link rel="preload" href="{{ '/assets/fonts/special-elite.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="{{ '/assets/fonts/lacquer.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
-        {% if page.url == '/' %}<link rel="preload" href="{{ '/assets/fonts/literata-cursiva.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endif %}
+        {% unless page.url contains '/linktree' %}<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin />{% endunless %}
+        <link rel="preload" href="/assets/fonts/special-elite.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/assets/fonts/lacquer.woff2" as="font" type="font/woff2" crossorigin />
+        {% if page.url == '/' %}<link rel="preload" href="/assets/fonts/literata-cursiva.woff2" as="font" type="font/woff2" crossorigin />{% endif %}
 
         <link
             rel="stylesheet"
-            href="{{ '/assets/css/styles.css' | relative_url }}"
+            href="/assets/css/styles.css"
         />
+
+        {% if page.estilos %}<link rel="stylesheet" href="/assets/css/{{ page.estilos }}.css" />{% endif %}
 
         <!-- Fondo de la página: se pide al empezar, no cuando los estilos lo nombran -->
         {% if page.cuadro %}{% include fondo-cuadro.html %}{% endif -%}
@@ -35,62 +37,9 @@
         <!-- Pide de antemano la página anterior o la siguiente cuando el dedo o el mouse va hacia el botón -->
         <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".lector-nav a, .lector-sigue, .libro-nav a"},"eagerness":"moderate"}]}</script>
 
-        <!-- Al abrir el menú, o al apuntar un enlace con el mouse, ya se pide el fondo de esa página -->
-        <script>
-            const pedidas = new Set([location.pathname]);
-            async function adelantar(a) {
-                if (!a || a.origin !== location.origin || /\.pdf$/.test(a.pathname) || pedidas.has(a.pathname) || navigator.connection?.saveData) return;
-                pedidas.add(a.pathname);
-                try {
-                    const pagina = new DOMParser().parseFromString(await (await fetch(a.href)).text(), "text/html");
-                    document.head.append(...pagina.querySelectorAll('link[rel="preload"][as="image"]'));
-                } catch {}
-            }
-            // Con el dedo no: al bajar por la página se tocan muchas tarjetas, y serían datos gastados
-            document.addEventListener("pointerover", (e) => {
-                const a = e.pointerType === "mouse" && e.target.closest("a[href]");
-                if (a) setTimeout(() => a.matches(":hover") && adelantar(a), a.closest(".barra") ? 0 : 80);
-            });
-            document.addEventListener("click", (e) => {
-                if (e.target.closest("[aria-controls='mobile-menu']")) document.querySelectorAll("#mobile-menu a").forEach(adelantar);
-            });
-        </script>
-
-        <!-- Anterior y siguiente con mouse: cambia la página sin recargar, así el botón que queda bajo el cursor sigue marcado -->
-        <script>
-            let visible = location.pathname, pedido = 0;
-            async function pasar(url, nueva, y) {
-                const este = ++pedido;
-                try {
-                    const r = await fetch(url);
-                    if (!r.ok) throw r.status;
-                    const pagina = new DOMParser().parseFromString(await r.text(), "text/html");
-                    if (este !== pedido) return;
-                    const boton = document.activeElement.closest(":is(.libro-nav, .lector-nav) [rel]")?.rel;
-                    if (nueva) {
-                        history.replaceState({ y: scrollY }, ""); // para que Atrás vuelva al mismo renglón
-                        history.pushState(null, "", url);
-                    }
-                    visible = location.pathname;
-                    document.title = pagina.title;
-                    document.body.replaceWith(pagina.body);
-                    const ancla = !nueva && y == null && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-                    ancla ? ancla.scrollIntoView() : scrollTo(0, y ?? 0);
-                    if (boton) document.querySelector(`:is(.libro-nav, .lector-nav) [rel="${boton}"]`)?.focus({ focusVisible: false });
-                } catch {
-                    location.href = url;
-                }
-            }
-            document.addEventListener("click", (e) => {
-                const a = e.target.closest(":is(.libro-nav, .lector-nav) [rel]");
-                if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-                if (!matchMedia("(hover: hover) and (width >= 64rem)").matches) return;
-                e.preventDefault();
-                pasar(a.href, true);
-            });
-            // Si ya se ve esa página, solo se cancela el pedido que esté en camino
-            addEventListener("popstate", (e) => (location.pathname === visible ? pedido++ : pasar(location.href, false, e.state?.y)));
-        </script>
+        <!-- Fondos pedidos de antemano, y anterior y siguiente sin recargar -->
+        <script src="/assets/js/navegacion.js" defer></script>
+        {% feed_meta %}
     </head>
 
     <body class="columna min-h-dvh flex flex-col font-literata">

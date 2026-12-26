@@ -1,0 +1,105 @@
+/* Panorámica: fondo, frase y tarjetas de los cuentos */
+/* Fondo: cuadro 9. Ver _includes/fondo-cuadro.html */
+:root {
+  --simbolos: 11.75rem; /* donde termina la frase */
+}
+@media (width >= 48rem) {
+  :root {
+    --simbolos: 11.5rem;
+  }
+}
+.frase-panoramica {
+  padding-bottom: 2.5rem;
+  color: var(--color-crema);
+  font-size: 1.35rem;
+  font-weight: bold;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Columnas de tarjetas: el cuadro entero arriba y el texto abajo */
+.cuentos {
+  margin-bottom: -1.5rem; /* descuenta el margen de la última tarjeta */
+  columns: 1;
+  column-gap: 1.5rem;
+}
+.cuento {
+  display: block;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  break-inside: avoid;
+  border-radius: 4px;
+  background: var(--color-papel);
+  box-shadow: 0 4px 14px rgb(36 26 43 / 0.2);
+  transition: background-color 0.25s, color 0.25s;
+}
+.cuento-cuadro {
+  overflow: hidden;
+}
+.cuento-cuadro img {
+  width: 100%;
+  transition: scale 0.5s;
+}
+.cuento-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+.cuento .ficha-titulo {
+  color: var(--color-violeta);
+  font-size: 1.5rem;
+  transition: color 0.25s;
+}
+.cuento .ficha-enlace {
+  color: var(--color-ocre);
+  transition: color 0.25s;
+}
+
+/* Al pasar el cursor o llegar con el teclado, la tarjeta toma los colores de las de Libros */
+.cuento:is(:hover, :focus-visible) {
+  background: var(--color-violeta);
+  color: white;
+  .ficha-titulo {
+    color: white;
+  }
+  .ficha-enlace {
+    color: var(--color-amarillo);
+    text-decoration: underline;
+  }
+  img {
+    scale: 1.04;
+  }
+}
+.cuento:focus-visible {
+  outline: 3px solid var(--color-noche);
+  outline-offset: 3px;
+}
+
+@media (width < 40rem) {
+  .frase-panoramica {
+    padding-bottom: 1.5rem;
+    font-size: 1.1rem;
+  }
+  .cuento .ficha-titulo {
+    font-size: 1.8rem; /* igual que en Libros */
+  }
+}
+@media (width >= 40rem) {
+  .cuentos {
+    margin-bottom: 0; /* en columnas, el navegador ya descuenta ese margen */
+    columns: 2;
+  }
+}
+@media (width >= 64rem) {
+  .cuentos {
+    columns: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuento-cuadro img {
+    transition: none;
+    scale: none !important;
+  }
+}

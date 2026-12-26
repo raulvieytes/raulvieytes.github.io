@@ -1,7 +1,5 @@
 ---
 title: "Tus ojos calientes" 
-layout: post
-author: Raúl Vieytes
 image: /assets/img/cuadro-22.jpg
 banda: '#5a55c8'
 ---

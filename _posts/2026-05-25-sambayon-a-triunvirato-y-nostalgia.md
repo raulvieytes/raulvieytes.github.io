@@ -1,7 +1,5 @@
 ---
 title: Sambayón, triunvirato y nostalgia 
-layout: post
-author: Raúl Vieytes
 image: /assets/img/cuadro-20.jpg
 banda: '#7a2fb5'
 ---

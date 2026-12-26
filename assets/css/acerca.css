@@ -1,0 +1,111 @@
+/* Acerca de mí: la foto y el texto */
+body {
+  background-color: var(--color-arena);
+  color: var(--color-tinta);
+}
+.acerca {
+  font-size: 1.125rem;
+}
+.acerca p {
+  margin-bottom: 0.5em;
+  line-height: 1.7;
+  text-indent: 2.5em;
+}
+.acerca-texto > :last-child {
+  margin-bottom: 0;
+}
+.acerca a {
+  color: #1d4ed8;
+  font-weight: 500;
+}
+.acerca a:hover {
+  text-decoration: underline;
+}
+.datos-contacto {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.5rem;
+  margin-block: 1.5rem;
+}
+.datos-contacto a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.75rem;
+}
+.datos-contacto svg { /* el de Instagram es de Simple Icons (CC0); el sobre, propio */
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--color-violeta);
+  transform: translateY(2px); /* a la altura de las letras, que Literata dibuja más abajo */
+}
+.acerca-texto {
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.08);
+}
+/* Celular: la foto y la tarjeta van de borde a borde, y el texto pasa con la página */
+@media (width < 48rem) {
+  :root { /* de arriba a abajo */
+    --aire-menu: 0rem;
+    --aire-pie: 0rem;
+  }
+  .acerca {
+    margin-inline: calc(-1 * var(--margen));
+  }
+  .acerca-texto {
+    padding: 2rem var(--margen) 3.5rem;
+    border-radius: 0;
+  }
+}
+/* Desde tablet: foto y tarjeta quietas, del mismo alto en escritorio; el texto pasa adentro de la tarjeta */
+@media (width >= 48rem) {
+  :root { /* menos aire arriba que en las otras páginas, para que foto y texto sean más grandes */
+    --aire-menu: 1.5rem;
+    --aire-pie: 3rem;
+  }
+  .acerca {
+    --alto: clamp(24rem, 100dvh - 9.8rem, 48rem); /* la pantalla menos el menú y el aire */
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    gap: 2rem;
+  }
+  .acerca-foto {
+    border-radius: 4px;
+  }
+  .acerca-texto {
+    height: var(--alto);
+    padding: 2rem 2rem 0;
+    overflow-y: auto;
+    scrollbar-color: var(--color-violeta) transparent;
+    scrollbar-width: thin;
+  }
+  /* El texto se desvanece abajo mientras quede por leer; al final, esta franja es el margen de la tarjeta,
+     igual al de arriba */
+  .acerca-texto::after {
+    content: "";
+    display: block;
+    position: sticky;
+    bottom: 0;
+    height: 2rem;
+    background: linear-gradient(rgb(255 255 255 / 0), white 85%);
+    pointer-events: none;
+  }
+  .acerca-texto:focus-visible {
+    outline: 3px solid var(--color-violeta);
+    outline-offset: 3px;
+  }
+}
+@media (width >= 64rem) {
+  .acerca {
+    grid-template-columns: min(36rem, var(--alto) * 0.75) minmax(0, 1fr);
+  }
+  .acerca-texto {
+    padding: 2.5rem 2.5rem 0;
+  }
+  .acerca-texto::after {
+    height: 2.5rem;
+  }
+}

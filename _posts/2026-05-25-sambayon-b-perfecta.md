@@ -1,7 +1,5 @@
 ---
 title: Perfecta
-layout: post
-author: Raúl Vieytes
 image: /assets/img/cuadro 19.jpg
 banda: '#00799e'
 ---

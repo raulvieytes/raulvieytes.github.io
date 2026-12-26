@@ -182,7 +182,7 @@ if (existsSync(salida)) throw Error(`${salida} exists`);
 const extra = (k, v) => (v ? `${k}: '${v[0]}'\n` : "");
 writeFileSync(
   salida,
-  `---\ntitle: ${JSON.stringify(titulo)}\nlayout: post\nauthor: Raúl Vieytes\nimage: ${imagen}\n${extra("banda", o.banda)}${extra("banda_texto", o["banda-texto"])}---\n\n${bloques.join("\n\n")}\n`,
+  `---\ntitle: ${JSON.stringify(titulo)}\nimage: ${imagen}\n${extra("banda", o.banda)}${extra("banda_texto", o["banda-texto"])}---\n\n${bloques.join("\n\n")}\n`,
 );
 console.log(`${salida}: ${bloques.length} paragraphs\n  address /${fecha.replace(/-/g, "/")}/${s}.html\n  picture ${imagen}`);
 console.log(`  begins: ${plano(bloques[0]).slice(0, 100)}\n  ends: ${plano(bloques.at(-1)).slice(-100)}`);
