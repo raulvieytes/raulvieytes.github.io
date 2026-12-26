@@ -158,7 +158,7 @@ Same labels in every book: chapters are numbered `1.` (never "Capítulo 1:"; int
 heading in sentence case, without a colon (`Índice de capítulos`). Headings and titles taken from the book keep its own capitals.
 Text is justified and hyphenated; stories fill the width on phones. Their painting fills its card (cropped as needed; whole on `/panoramica/`). Chapter PDFs open in the same tab.
 Behind the cards, a small motif repeated (`fondo_imagen` + `mosaico`), never one picture blown up, whose subject the cards would hide: the cover, or a `fondo-*` file
-(Kelper: the lettering of its cover; Historias: the eye of its painting, on coloured squares; Fríticos: quotation marks; Anotaciones: days of a calendar that fall, drawn once and not repeated). There the navbar gets a stronger background.
+(Kelper: the lettering of its cover; Historias: the eye of its painting, on coloured squares; Fríticos: quotation marks; Anotaciones: days of a calendar that fall, cut from the paintings, drawn once and not repeated). There the navbar gets a stronger background.
 The years of Anotaciones are drawn by `_includes/gurullos.html` (`dibujo: 'gurullos'`): the line tangles more each year, and a new year needs only its line in `indice`.
 Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
 column above that, with a fixed height. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
