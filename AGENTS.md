@@ -127,7 +127,7 @@ Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lect
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
 The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
-of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem above from 64rem up; below that width the gap under the cards is a margin above the navigation bar; stories, no gaps on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem above from 64rem up; below that width `.contenido` also leaves room for the navigation bar; stories, no gaps on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
@@ -175,6 +175,10 @@ Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar 
 column above that, with a fixed height. With a mouse, from 64rem up, a small script in `root.html` changes the page in place, so the button under a still
 cursor stays lit; without it they are ordinary links. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
 taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
+
+Below 64rem that bar is `fixed`, in `barra`, and carries on behind the phone's gesture bar. Do not make it sticky, and keep its `bottom` formula, which Chrome for Android
+follows without jumps (developer.chrome.com/docs/css-ui/edge-to-edge). There `html` is `barra` too, because browsers paint their own strip with the page's background; `--fondo` is painted
+by `body::before`. `--borde` is the height of the gesture bar; the viewport is `viewport-fit=cover`, so anything else fixed to an edge must leave room for it.
 
 Keep a page's `<style>` before its content, and fonts on the site itself (not Google Fonts): either one moved makes the text
 jump while loading.
