@@ -32,8 +32,10 @@ body .fondo-cuadro { /* el cuadro entero y su copia mínima, en el mismo lugar: 
 .contenido {
   padding-bottom: calc(2.5rem + var(--borde));
 }
-.perdida > div {
+.perdida p {
   max-width: 20rem;
+  line-height: 1.7;
+  text-wrap: balance;
 }
 .perdida h2,
 .perdida a {
@@ -47,8 +49,7 @@ body .fondo-cuadro { /* el cuadro entero y su copia mínima, en el mismo lugar: 
 }
 .perdida a {
   color: var(--color-amarillo);
-  display: inline-block;
-  padding-block: 0.5rem;
+  padding-block: 0.5rem; /* más lugar para tocarlos, sin separar los renglones */
   text-decoration: underline 2px;
   text-underline-offset: 0.25em;
 }
