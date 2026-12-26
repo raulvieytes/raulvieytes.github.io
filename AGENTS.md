@@ -125,7 +125,7 @@ Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lect
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
 The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
-of their own. The exceptions: Acerca de mí (0 on phones, 1.5rem from tablet up) and the book and story pages (1.5rem from 64rem up; stories, no top gap on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem from 64rem up; stories, no top gap on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so

@@ -63,18 +63,18 @@ layout: default
       width: 100%;
     }
     .acerca-texto {
-      padding: 2rem var(--margen);
+      padding: 2rem var(--margen) 3.5rem;
       border-radius: 0;
     }
   }
   /* Desde tablet: foto y tarjeta quietas, del mismo alto en escritorio; el texto pasa adentro de la tarjeta */
   @media (width >= 48rem) {
-    :root { /* menos aire que en las otras páginas, para que foto y texto sean más grandes */
+    :root { /* menos aire arriba que en las otras páginas, para que foto y texto sean más grandes */
       --aire-menu: 1.5rem;
-      --aire-pie: 1.5rem;
+      --aire-pie: 3rem;
     }
     .acerca {
-      --alto: clamp(24rem, 100dvh - 8.3rem, 48rem); /* la pantalla menos el menú y el aire */
+      --alto: clamp(24rem, 100dvh - 9.8rem, 48rem); /* la pantalla menos el menú y el aire */
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
       gap: 2rem;
