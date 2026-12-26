@@ -22,7 +22,7 @@ body .fondo-cuadro { /* el cuadro entero y su copia mínima, en el mismo lugar: 
 .perdida {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: last baseline; /* las dos últimas líneas apoyan a la misma altura */
   justify-content: space-between;
   gap: 1.25rem 2rem;
   margin-top: auto;
