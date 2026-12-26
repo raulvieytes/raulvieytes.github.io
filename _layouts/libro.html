@@ -5,7 +5,7 @@ layout: default
   Página de un libro. Todo sale del encabezado de cada página:
   title (o titulo, si se escribe distinto), autor, carpeta (de los PDF), ancho_numero,
   indice (lista de titulo + capitulos: numero, titulo, pdf) y colores: fondo; fondo_imagen, si lleva (con mosaico, si se repite), fondo_lugar,
-  acento, banda, banda_texto. Con dibujo: 'gurullos' el índice va dibujado (_includes/gurullos.html). El comentario es el texto de la página. Los estilos .obra están en _tailwind.css.
+  acento, banda, banda_texto. Con dibujo: 'gurullos' el índice va dibujado (_includes/gurullos.html). Cada capítulo abre su página de lectura (_capitulos/) o, si no tiene, su PDF. El comentario es el texto de la página. Los estilos .obra están en _tailwind.css.
 {% endcomment %}
 <style>
   :root {
@@ -26,12 +26,14 @@ layout: default
     </section>
   </div>
   <section class="obra-cuerpo" aria-label="Índice">
+    {% assign textos = site.capitulos | where: 'libro', page.carpeta %}
     {% for parte in page.indice %}
     {% if parte.titulo %}<h2 class="obra-banda">{{ parte.titulo }}</h2>{% endif %}
     {% if page.dibujo == 'gurullos' %}{% include gurullos.html %}{% else %}
     <ul class="obra-lista">
       {% for c in parte.capitulos %}
-      <li><a href="/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}">{% if c.numero %}<span class="obra-num">{{ c.numero }}</span> {% endif %}<span>{{ c.titulo }}</span></a></li>
+      {% assign texto = textos | where: 'pdf', c.pdf | first %}
+      <li><a href="{% if texto %}{{ texto.url }}{% else %}/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}{% endif %}">{% if c.numero %}<span class="obra-num">{{ c.numero }}</span> {% endif %}<span>{{ c.titulo }}</span></a></li>
       {% endfor %}
     </ul>
     {% endif %}

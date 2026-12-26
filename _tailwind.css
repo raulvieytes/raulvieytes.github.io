@@ -34,6 +34,24 @@
     font-style: italic;
     font-weight: 400 800;
     font-display: block;
+    src: url("/assets/fonts/literata-cursiva-greek-ext.woff2") format("woff2");
+    unicode-range: U+1F00-1FFF;
+}
+
+@font-face {
+    font-family: "Literata";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: block;
+    src: url("/assets/fonts/literata-greek-ext.woff2") format("woff2");
+    unicode-range: U+1F00-1FFF;
+}
+
+@font-face {
+    font-family: "Literata";
+    font-style: italic;
+    font-weight: 400 800;
+    font-display: block;
     src: url("/assets/fonts/literata-cursiva-greek.woff2") format("woff2");
     unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
@@ -745,5 +763,336 @@ h1.obra-banda {
 @media (width < 22.5rem) {
     .libro-nav a {
         padding-inline: 0.7rem;
+    }
+}
+
+/* ==== LECTOR: página de lectura de un capítulo (_layouts/lectura.html). Aspecto provisorio: este bloque, hasta el final, se cambia entero ====
+   Usa .obra, .obra-banda y .libro-nav. Clases que trae el texto de los capítulos: ver AGENTS.md */
+body:has(.lector) {
+    background-color: var(--color-papel);
+    background-color: color-mix(in srgb, var(--fondo) 24%, var(--color-papel)); /* el color del libro, más calmo para leer */
+}
+.obra.lector {
+    display: block;
+    height: auto;
+    max-width: 46rem;
+}
+.lector-banda {
+    border-radius: 4px 4px 0 0;
+}
+.lector-banda a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+.lector-banda h1 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+.lector-hoja {
+    padding: 1rem var(--margen) 3rem;
+    background: white;
+}
+.lector-datos {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    color: #5d5563;
+    font-size: 0.875rem;
+}
+.lector-datos a,
+.lector-texto a,
+.notas a {
+    color: var(--acento);
+}
+.lector a {
+    hyphens: none;
+    overflow-wrap: anywhere;
+}
+.lector-datos a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+/* Texto */
+.lector-texto {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    text-align: justify;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+.lector-texto p {
+    text-indent: 1.75em;
+    scroll-margin-top: 6rem;
+}
+.lector-texto .aire {
+    margin-top: 1.5em;
+}
+.lector-texto > :first-child {
+    margin-top: 0;
+}
+.lector-texto :is(.sin-sangria, .centro, .derecha, .verso, .cita) {
+    text-indent: 0;
+}
+.lector-texto .cita {
+    margin-left: 1.75em;
+    font-size: 0.95em;
+}
+.lector-texto .cita.sangrada {
+    text-indent: 1.75em;
+}
+.lector-texto :is(.centro, .derecha, .verso, h2) {
+    hyphens: none;
+    text-wrap: pretty;
+}
+.lector-texto .centro {
+    text-align: center;
+}
+.lector-texto .derecha {
+    padding-left: 15%;
+    text-align: right;
+}
+.lector-texto .verso {
+    margin-left: min(var(--x, 0%), 8vw);
+    padding-left: 1.5em; /* si un verso no entra, sigue más adentro */
+    text-align: left;
+    text-indent: -1.5em;
+}
+.lector-texto .francesa {
+    padding-left: 1.75em;
+    text-indent: -1.75em;
+}
+.lector-texto h2 {
+    font-weight: 700;
+    text-align: left;
+}
+.lector-texto h2.centro {
+    text-align: center;
+}
+.lector-texto h2.grande {
+    font-family: var(--font-special-elite);
+    font-size: 1.5rem;
+}
+.versalita {
+    font-size: 0.84em;
+    letter-spacing: 0.02em;
+}
+.lector :is(sup, sub) {
+    font-size: 0.72em;
+    line-height: 0;
+}
+.lector-texto u {
+    text-underline-offset: 0.15em;
+}
+.lector-texto figure {
+    margin-block: 1.5rem;
+}
+.lector-texto figure img {
+    height: auto;
+    max-height: 85svh;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+}
+.lector-texto .signo {
+    display: inline-block;
+    width: auto;
+    height: 1.4em;
+    vertical-align: -0.3em;
+}
+
+/* Notas: el número se toca con el dedo; la nota sube desde abajo sin perder el renglón */
+.llamada a {
+    padding: 0.7em 0.35em;
+    margin-inline: -0.2em;
+    font-weight: 600;
+    text-indent: 0;
+}
+.notas {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(36 26 43 / 0.2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.notas h2 {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-special-elite);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+.notas ol {
+    padding-left: 2.25rem;
+    list-style: decimal;
+}
+.notas li {
+    margin-bottom: 0.6rem;
+    scroll-margin-top: 6rem;
+}
+.notas li::marker {
+    color: #5d5563;
+    font-variant-numeric: tabular-nums;
+}
+.volver {
+    padding: 0.4em;
+}
+.nota-suelta {
+    position: fixed;
+    inset: auto 0 0;
+    width: min(100%, 46rem);
+    max-height: 60dvh;
+    margin: 0 auto;
+    padding: 1.25rem var(--margen) max(1.5rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border-top: 4px solid var(--acento);
+    background: white;
+    box-shadow: 0 -4px 30px rgb(36 26 43 / 0.3);
+    color: var(--color-tinta);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.nota-suelta b {
+    color: var(--acento);
+}
+.nota-suelta a {
+    color: var(--acento);
+}
+
+/* Final: el capítulo que sigue, con su título (en escritorio ya lo dice la navegación) */
+.lector-sigue {
+    display: block;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(36 26 43 / 0.2);
+    color: var(--acento);
+    font-family: var(--font-special-elite);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    text-wrap: balance;
+}
+.lector-sigue small {
+    display: block;
+    color: #5d5563;
+    font-family: var(--font-literata);
+    font-size: 0.8125rem;
+}
+
+/* Cuánto falta: una línea fina arriba de todo */
+.lector-avance {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--acento);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+.lector-seguir {
+    position: fixed;
+    bottom: 4.5rem;
+    left: 50%;
+    z-index: 5;
+    padding: 0.8rem 1.25rem 0.65rem;
+    border-radius: 4px;
+    background: var(--color-noche);
+    box-shadow: 0 4px 20px rgb(36 26 43 / 0.35);
+    color: var(--color-papel);
+    font-family: var(--font-special-elite);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    cursor: pointer;
+}
+.lector-aca {
+    margin-left: 0.6rem;
+    color: #5d5563;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Al bajar, el menú y la navegación se corren; al subir, vuelven */
+body:has(.lector) .barra,
+.lector .libro-nav {
+    transition: transform 0.25s;
+}
+.leyendo body:has(.lector) .barra:not(:focus-within) {
+    transform: translateY(-110%);
+}
+@media (width < 64rem) {
+    .leyendo .lector .libro-nav:not(:focus-within) {
+        transform: translateY(110%);
+    }
+}
+@media (width < 40rem) {
+    :root:has(.lector) {
+        --aire-menu: 0rem;
+    }
+    .lector-banda,
+    .lector-hoja {
+        margin-inline: calc(-1 * var(--margen));
+        border-radius: 0;
+    }
+}
+@media (width >= 40rem) {
+    .lector-banda {
+        padding: 1.75rem 4rem 1.4rem;
+    }
+    .lector-banda h1 {
+        font-size: 1.75rem;
+    }
+    .lector-hoja {
+        padding: 1.25rem 4rem 4rem;
+        border-radius: 0 0 4px 4px;
+        box-shadow: 0 4px 20px rgb(36 26 43 / 0.15);
+    }
+    .lector-datos {
+        margin-bottom: 2.5rem;
+    }
+    .lector-texto {
+        font-size: 1.1875rem;
+        line-height: 1.75;
+    }
+    .lector-texto .verso {
+        margin-left: min(var(--x, 0%), 45%);
+    }
+    .nota-suelta {
+        padding-inline: 4rem;
+    }
+}
+@media (width >= 64rem) {
+    :root:has(.lector) {
+        --aire-pie: 3rem;
+    }
+    .lector-sigue {
+        display: none;
+    }
+    .obra.lector .libro-nav {
+        grid-template-rows: auto auto;
+        margin-top: 1.5rem;
+    }
+    .lector-seguir {
+        bottom: 2rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body:has(.lector) .barra,
+    .lector .libro-nav {
+        transition: none;
+    }
+}
+@media (width < 40rem) {
+    .lector-texto .cita {
+        margin-left: 1rem;
+        text-align: left;
     }
 }

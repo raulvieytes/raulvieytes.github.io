@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{{ site.title }}</title>
+        <title>{% if page.collection == 'capitulos' %}{% include capitulo.html %}{% if capitulo.numero %}{{ capitulo.numero }} {% endif %}{{ capitulo.titulo | escape }} · {{ obra.title | escape }} · {% endif %}{{ site.title }}</title>
         <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" />
 
         <!-- Las fuentes se piden junto con los estilos, no después: así el texto no parpadea -->
@@ -44,7 +44,7 @@
                 }
             }
             document.addEventListener("click", (e) => {
-                const a = e.target.closest(".libro-nav [rel]");
+                const a = e.target.closest(".libro-nav:not([data-recarga]) [rel]"); // los capítulos se abren desde arriba
                 if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                 if (!matchMedia("(hover: hover) and (width >= 64rem)").matches) return;
                 e.preventDefault();

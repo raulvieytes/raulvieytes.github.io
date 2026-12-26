@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% comment %}
+  Página de lectura de un capítulo (_capitulos/). Aspecto provisorio: se cambia entero con el bloque LECTOR de _tailwind.css y assets/js/lector.js.
+  Los datos salen de _includes/capitulo.html; el texto es content, que termina con sus notas, si tiene.
+{% endcomment %}
+{% include capitulo.html %}
+{% assign partes = content | split: '<section class="notas"' %}
+{% assign palabras = partes[0] | strip_html | number_of_words %}
+<style>
+  :root {
+    --fondo: {{ obra.fondo }};
+    --acento: {{ obra.acento }};
+    --banda: {{ obra.banda }};
+    --banda-texto: {{ obra.banda_texto | default: 'white' }};
+  }
+</style>
+<article class="obra lector">
+  <header class="obra-banda lector-banda">
+    <a href="{{ obra.url }}">{{ obra.titulo | default: obra.title }}</a>
+    <h1>{% if capitulo.numero %}{{ capitulo.numero }} {% endif %}{{ capitulo.titulo }}</h1>
+  </header>
+  <div class="lector-hoja">
+    <p class="lector-datos"><span>{{ palabras | plus: 110 | divided_by: 220 | at_least: 1 }} min de lectura</span><a href="/assets/pdf/{{ page.libro }}/{{ page.pdf }}" download>Descargar PDF</a></p>
+    <div class="lector-texto">
+{{ partes[0] }}
+    </div>
+    {% if partes[1] %}<section class="notas"{{ partes[1] }}{% endif %}
+    {% if siguiente %}<a class="lector-sigue" href="{{ siguiente_url }}"><small>Sigue</small>{% if siguiente.numero %}{{ siguiente.numero }} {% endif %}{{ siguiente.titulo }}</a>{% endif %}
+  </div>
+  <nav class="libro-nav" data-recarga aria-label="Otros capítulos">
+    {% if anterior %}<a href="{{ anterior_url }}" rel="prev"><small>← Anterior</small><span class="libro-nav-titulo">{% if anterior.numero %}{{ anterior.numero }} {% endif %}{{ anterior.titulo }}</span></a>{% endif %}
+    {% if siguiente %}<a href="{{ siguiente_url }}" rel="next"><small>Siguiente →</small><span class="libro-nav-titulo">{% if siguiente.numero %}{{ siguiente.numero }} {% endif %}{{ siguiente.titulo }}</span></a>{% endif %}
+    <a href="{{ obra.url }}" class="libro-nav-catalogo"><span>Volver al</span> índice</a>
+  </nav>
+</article>
+<script src="/assets/js/lector.js" defer></script>
