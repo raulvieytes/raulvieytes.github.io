@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import sharp from "sharp";
 
 const leer = (f) => readFileSync(f, "utf8");
-const paginas = ["", "_layouts/", "_includes/"].flatMap((d) =>
+const capitulos = readdirSync("_capitulos", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `_capitulos/${d.name}/`);
+const paginas = ["", "_layouts/", "_includes/", ...capitulos].flatMap((d) =>
   readdirSync(d || ".").filter((f) => f.endsWith(".html")).map((f) => d + f));
 const usadas = new Set([
   ...readdirSync("_posts").flatMap((f) => leer(`_posts/${f}`).match(/^image: *(.+)$/m)?.[1] ?? []),
