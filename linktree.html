@@ -34,22 +34,10 @@ layout: root
     gap: var(--hueco);
   }
   .linktree-retrato {
-    position: relative;
     width: 11rem;
-  }
-  .linktree-retrato > :first-child {
-    width: 100%;
     height: auto;
     border: 3px solid var(--color-tinta);
     border-radius: 50%;
-  }
-  .linktree-sello {
-    position: absolute;
-    right: -4%;
-    bottom: -2%;
-    width: 27%;
-    height: auto;
-    rotate: 6deg;
   }
   .linktree h1 {
     color: white;
@@ -130,10 +118,7 @@ layout: root
 <img class="fondo-linktree" src="/assets/img/fondo-linktree.webp" alt="" width="1043" height="1508" fetchpriority="high" />
 <main class="linktree">
   <div class="linktree-firma">
-    <div class="linktree-retrato">
-      <img src="/assets/img/avatar-raul.svg" alt="Retrato dibujado de Raúl Vieytes" width="564" height="564" />
-      <img class="linktree-sello" src="/assets/img/sello-rv-chico.png" alt="" width="120" height="160" />
-    </div>
+    <img class="linktree-retrato" src="/assets/img/avatar-raul.svg" alt="Retrato dibujado de Raúl Vieytes" width="400" height="400" />
     <h1>Raúl Vieytes</h1>
   </div>
   <!-- Los mismos enlaces del menú, de _data/navigation.yaml. Íconos de Lucide (licencia ISC), según la dirección -->
