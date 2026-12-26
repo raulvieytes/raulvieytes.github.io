@@ -24,19 +24,19 @@ body .fondo-cuadro { /* el cuadro entero y su copia mínima, en el mismo lugar: 
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.25rem 3rem;
+  gap: 1.25rem 2rem;
   margin-top: auto;
   color: var(--color-papel);
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 4.7vw, 1.125rem);
 }
 .contenido {
   padding-bottom: calc(2.5rem + var(--borde));
 }
 .perdida > div {
-  max-width: 19rem;
+  max-width: 20rem;
 }
 .perdida h2,
-.perdida-enlaces {
+.perdida a {
   font-family: var(--font-special-elite);
   font-weight: 700;
 }
@@ -45,19 +45,17 @@ body .fondo-cuadro { /* el cuadro entero y su copia mínima, en el mismo lugar: 
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
-.perdida-enlaces {
-  font-size: 1.35rem;
-}
-.perdida-enlaces a {
+.perdida a {
+  color: var(--color-amarillo);
   display: inline-block;
   padding-block: 0.5rem;
   text-decoration: underline 2px;
   text-underline-offset: 0.25em;
 }
-.perdida-enlaces a:hover {
-  color: var(--color-amarillo);
+.perdida a:hover {
+  text-decoration-thickness: 3px;
 }
-.perdida-enlaces a:focus-visible {
+.perdida a:focus-visible {
   outline: 3px solid;
   outline-offset: 2px;
 }
