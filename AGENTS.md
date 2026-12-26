@@ -156,7 +156,7 @@ Books and stories share one design (`.obra`): title in a coloured band. From 64r
 comment (or painting) on the left, chapters (or text) on the right with previous/next under them, and long content scrolls inside its card.
 Below 64rem everything is stacked and the page scrolls.
 Same labels in every book: chapters are numbered `1.` (never "Capítulo 1:"; introductions, epilogues and bibliographies have no number), and the index opens with a
-heading in sentence case, without a colon (`Índice de capítulos`). Headings and titles taken from the book keep its own capitals.
+heading in sentence case, without a colon (`Índice de capítulos`). Every title and heading of an index is in sentence case, even when the book prints it in capitals.
 Text is justified and hyphenated; stories fill the width on phones. Their painting fills its card (cropped as needed; whole on `/panoramica/`). Chapter PDFs open in the same tab.
 Behind the cards, a small motif repeated (`fondo_imagen` + `mosaico`), never one picture blown up, whose subject the cards would hide: the cover, or a `fondo-*` file
 (Kelper: the lettering of its cover in flat black and red on a transparent background, with the K and the R completed, because the printed cover cuts them; Historias: the eye of its painting, on coloured squares; Fríticos: a chessboard in teal and light blue, with the six pieces; Anotaciones: days of a calendar that fall, cut from the paintings, drawn once and not repeated). There the navbar gets a stronger background.
