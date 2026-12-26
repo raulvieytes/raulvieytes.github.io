@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% comment %}
+  Página de lectura de un capítulo (_capitulos/). Los datos salen de _includes/capitulo.html; el texto es content, que termina con sus notas, si tiene.
+{% endcomment %}
+{% include capitulo.html %}
+{% assign numero = capitulo.numero %}{% assign titulo = capitulo.titulo %}
+{% assign banda = obra.banda %}{% assign acento = obra.acento %}{% assign banda_texto = obra.banda_texto %}
+{% assign volver = obra.url %}{% assign volver_titulo = obra.titulo | default: obra.title %}
+{% assign libro = site.data.books | where: 'url', obra.url | first %}
+{% assign partes = content | split: '<section class="notas"' %}{% assign texto = partes[0] %}
+{% if anterior %}{% assign anterior_titulo = anterior.titulo %}{% if anterior.numero %}{% assign anterior_titulo = anterior.numero | append: ' ' | append: anterior.titulo %}{% endif %}{% endif %}
+{% if siguiente %}{% assign siguiente_titulo = siguiente.titulo %}{% if siguiente.numero %}{% assign siguiente_titulo = siguiente.numero | append: ' ' | append: siguiente.titulo %}{% endif %}{% endif %}
+{% include lector.html %}

@@ -32,6 +32,7 @@
     {%- endif -%}
   {%- endcapture -%}
   {%- assign giro = n | modulo: 2 | times: 2 | minus: 1 | times: n | times: n | times: 0.06 %}
-  <li><a href="/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ trazo | strip_newlines }}"/></svg><span style="rotate: {{ giro }}deg">{{ c.titulo }}</span></a></li>
+  {%- assign texto = textos | where: 'pdf', c.pdf | first %}
+  <li><a href="{% if texto %}{{ texto.url }}{% else %}/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}{% endif %}"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ trazo | strip_newlines }}"/></svg><span style="rotate: {{ giro }}deg">{{ c.titulo }}</span></a></li>
   {%- endfor %}
 </ul>

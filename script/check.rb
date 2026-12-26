@@ -89,9 +89,37 @@ Dir.mktmpdir do |out|
     errors << "books.yaml: the page #{b['url']} does not include libro-nav.html" if page && !page.include?('class="libro-nav"')
   end
 
+  # Each chapter of an index opens its reading page (_capitulos/) or, if it has none, its PDF
+  front = ->(f) { YAML.safe_load(File.read(f)[/\A---\s*\n(.*?)^---\s*$/m, 1].to_s) || {} }
+  chapters = Dir.glob("_capitulos/*/*.html").to_h { |f| [f, front.(f)] }
+  by_pdf = chapters.group_by { |_, c| c.values_at("libro", "pdf") }
+  by_pdf.each { |k, fs| errors << "#{fs.map(&:first).join(', ')}: same chapter twice (#{k.join('/')})" if fs.size > 1 }
+  indexed = []
+  Dir.glob("*.html").map { |f| [f, front.(f)] }.select { |_, b| b["carpeta"] }.each do |file, book|
+    book["indice"].flat_map { |part| part["capitulos"] }.each do |c|
+      next warnings << "#{file}: \"#{c['titulo']}\" has no pdf" unless c["pdf"]
+
+      indexed << key = [book["carpeta"], c["pdf"]]
+      errors << "#{file}: no assets/pdf/#{key.join('/')}" unless files["/assets/pdf/#{norm.(key.join('/'))}"]
+      path, chapter = by_pdf[key]&.first
+      next warnings << "#{file}: \"#{c['titulo']}\" has no reading page, opens its PDF" unless path
+
+      url = chapter["permalink"].to_s
+      errors << "#{path}: permalink is not #{book['permalink']}…/" unless url.match?(%r{\A#{Regexp.escape(book['permalink'])}[a-z0-9-]+/\z})
+      page = html["#{url}index.html"]
+      next errors << "#{path}: not published at #{url}" unless page
+
+      errors << "#{path}: no text" if File.read(path).sub(/\A---.*?^---$/m, "").gsub(/<[^>]+>|\s/, "").empty?
+      errors << "#{path}: the page has no link to its PDF" unless page.include?(%(href="/assets/pdf/#{key.join('/')}"))
+      errors << "#{file}: does not link to #{url}" unless html["#{book['permalink']}index.html"].to_s.include?(%(href="#{url}"))
+      warnings << "#{path}: a picture without alt" if File.read(path).match?(/imagen\.html [^%]*alt=""/)
+    end
+  end
+  (by_pdf.keys - indexed).each { |k| errors << "_capitulos: #{k.join('/')} is not in the index of any book" }
+
   # Pictures without measures make the page jump while loading
   photos = YAML.safe_load(File.read("_data/imagenes.yaml"))
-  used = books.map { |b| b["tapa"] } + Dir.glob("_posts/*.md").map { |f| File.read(f)[/^image: *["']?(.+?)["']?\s*$/, 1] }
+  used = books.map { |b| b["tapa"] } + chapters.keys.flat_map { |f| File.read(f).scan(/imagen\.html src="([^"]+)"/).flatten } + Dir.glob("_posts/*.md").map { |f| File.read(f)[/^image: *["']?(.+?)["']?\s*$/, 1] }
   used.compact.uniq.reject { |p| photos[p] }.each { |p| warnings << "#{p}: not in imagenes.yaml, run script/imagenes.mjs" }
 end
 

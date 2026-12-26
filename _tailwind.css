@@ -34,6 +34,24 @@
     font-style: italic;
     font-weight: 400 800;
     font-display: block;
+    src: url("/assets/fonts/literata-cursiva-greek-ext.woff2") format("woff2");
+    unicode-range: U+1F00-1FFF;
+}
+
+@font-face {
+    font-family: "Literata";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: block;
+    src: url("/assets/fonts/literata-greek-ext.woff2") format("woff2");
+    unicode-range: U+1F00-1FFF;
+}
+
+@font-face {
+    font-family: "Literata";
+    font-style: italic;
+    font-weight: 400 800;
+    font-display: block;
     src: url("/assets/fonts/literata-cursiva-greek.woff2") format("woff2");
     unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
@@ -316,8 +334,8 @@ html {
     }
 }
 
-/* Páginas de una obra: los libros (_layouts/libro.html) y los cuentos (_layouts/post.html).
-   A la izquierda (.obra-lado) título y comentario, o título y cuadro; a la derecha (.obra-cuerpo) el índice o el texto.
+/* Páginas de los libros (_layouts/libro.html). Los cuentos y los capítulos tienen la suya: assets/css/lector.css.
+   A la izquierda (.obra-lado) título y comentario; a la derecha (.obra-cuerpo) el índice.
    Colores, en cada página: --fondo, --acento (enlaces), --banda y --banda-texto (títulos). */
 body:has(.obra) {
     background-color: var(--fondo);
@@ -495,28 +513,6 @@ h1.obra-banda {
     }
 }
 
-/* Cuentos: el cuadro llena la tarjeta; se recorta lo que sobra. Entero se ve en Panorámica */
-.obra-cuadro {
-    width: 100%;
-    height: auto;
-    max-height: 80svh;
-    object-fit: cover;
-}
-.obra-texto {
-    padding: 1.5rem var(--margen) 2rem;
-    font-size: 1.125rem;
-    text-align: justify;
-    hyphens: auto;
-}
-.obra-texto p {
-    margin-bottom: 0 !important;
-    line-height: 1.7 !important;
-    text-indent: 2.5em !important;
-}
-.obra-texto div {
-    hyphens: none; /* el epígrafe trae sus propios cortes de renglón */
-}
-
 /* Anterior y siguiente, cada uno siempre en su mitad: abajo de la pantalla en el celular, con el título en un renglón;
    abajo de la columna derecha en escritorio, con el título en dos renglones como mucho. Ver _includes/libro-nav.html */
 .libro-nav {
@@ -589,27 +585,6 @@ h1.obra-banda {
     }
 }
 
-@media (width < 40rem) {
-    /* Cuentos en el celular: de borde a borde, como Acerca de mí */
-    :root:has(.obra-cuento) {
-        --aire-menu: 0rem;
-    }
-    .obra-cuento {
-        row-gap: 0;
-    }
-    .obra-cuento :is(.obra-ficha, .obra-cuerpo) {
-        margin-inline: calc(-1 * var(--margen));
-        margin-bottom: 0;
-        border-radius: 0;
-        box-shadow: none;
-    }
-    .obra-texto {
-        padding-bottom: var(--aire-pie);
-    }
-    .contenido:has(.obra-cuento) {
-        padding-bottom: calc(var(--alto-nav) + var(--borde)); /* el aire va adentro del texto */
-    }
-}
 @media (width >= 40rem) {
     .obra-banda,
     .obra-autor,
@@ -626,11 +601,8 @@ h1.obra-banda {
     .obra-autor + .obra-comentario {
         padding-top: 0.5rem;
     }
-    .obra-texto {
-        padding: 2.5rem;
-    }
 }
-/* Escritorio: la página entra en la pantalla y no se desplaza; el comentario, el índice y el texto pasan
+/* Escritorio: la página entra en la pantalla y no se desplaza; el comentario, y el índice pasan
    adentro de su tarjeta. La navegación queda siempre a la vista, debajo de la tarjeta derecha */
 @media (width >= 64rem) {
     :root:has(.obra) {
@@ -668,11 +640,6 @@ h1.obra-banda {
     .obra-lista:last-of-type li:last-child { /* si el índice es corto, la lista también termina con una línea */
         border-bottom: 1px solid rgb(36 26 43 / 0.12);
     }
-    .obra-ficha > .obra-cuadro { /* todo lo que queda de la tarjeta */
-        flex: 1 1 0;
-        min-height: 0;
-        max-height: none;
-    }
     .obra-comentario,
     .obra-cuerpo {
         overflow-y: auto;
@@ -684,12 +651,8 @@ h1.obra-banda {
         top: 0;
         z-index: 1;
     }
-    .obra-texto {
-        padding-bottom: 0;
-    }
     /* El texto se desvanece abajo mientras quede por leer; al final, esta franja es el margen de la tarjeta */
-    .obra-comentario::after,
-    .obra-texto::after {
+    .obra-comentario::after {
         content: "";
         display: block;
         position: sticky;
@@ -699,7 +662,7 @@ h1.obra-banda {
         pointer-events: none;
     }
     /* En el índice no hay margen: el mismo desvanecido va encima de la lista y se va al llegar al último capítulo */
-    .obra-cuerpo:not(.obra-texto)::after {
+    .obra-cuerpo::after {
         content: "";
         display: block;
         position: sticky;

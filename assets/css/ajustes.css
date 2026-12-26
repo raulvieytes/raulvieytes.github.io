@@ -1,0 +1,501 @@
+/* Ajustes de lectura. Va después de los estilos del lector.
+   ajustes.js marca <html> con data-papel, data-fuente, data-cuerpo, data-renglon, data-margen y data-borde; sin marcas, todo queda como siempre. */
+
+/* Atkinson Hyperlegible Next (OFL): se baja solo si alguien la elige. Lo que no tiene (griego) sale en Literata */
+@font-face {
+    font-family: Atkinson;
+    font-weight: 200 800;
+    font-display: block;
+    size-adjust: 103%;
+    src: url("/assets/fonts/atkinson-latin-ext.woff2") format("woff2");
+    unicode-range:
+        U+0100-0107, U+010A-0113, U+0116-011B, U+011E-0123, U+0126-0127, U+012A-012B, U+012E-0130, U+0132-0133, U+0136-0137, U+0139-013E, U+0141-0148,
+        U+0150-0151, U+0154-0155, U+0158-015B, U+015E-0165, U+016A-016B, U+016E-017E, U+0192, U+0218-021B, U+1E80-1E85, U+1E9E, U+2020;
+}
+@font-face {
+    font-family: Atkinson;
+    font-weight: 200 800;
+    font-style: italic;
+    font-display: block;
+    size-adjust: 103%;
+    src: url("/assets/fonts/atkinson-cursiva-latin-ext.woff2") format("woff2");
+    unicode-range:
+        U+0100-0107, U+010A-0113, U+0116-011B, U+011E-0123, U+0126-0127, U+012A-012B, U+012E-0130, U+0132-0133, U+0136-0137, U+0139-013E, U+0141-0148,
+        U+0150-0151, U+0154-0155, U+0158-015B, U+015E-0165, U+016A-016B, U+016E-017E, U+0192, U+0218-021B, U+1E80-1E85, U+1E9E, U+2020;
+}
+@font-face {
+    font-family: Atkinson;
+    font-weight: 200 800;
+    font-display: block;
+    size-adjust: 103%;
+    src: url("/assets/fonts/atkinson.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+    font-family: Atkinson;
+    font-weight: 200 800;
+    font-style: italic;
+    font-display: block;
+    size-adjust: 103%;
+    src: url("/assets/fonts/atkinson-cursiva.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+/* Solo las letras S, a, n, s (1 KB), para la muestra del botón */
+@font-face {
+    font-family: "Atkinson muestra";
+    font-weight: 500;
+    src: url("data:font/woff2;base64,d09GMgABAAAAAARMABAAAAAACJAAAAPxAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgTocKAZgP1NUQVREAEwRCAqDYIM1CwwAATYCJAMUBCAFhWoHIAwHG0MHUVRRisi+OrANMfrRBkdGlAlcyqLrNXBu8kQneb7ABtLt4EfH/+Ph/9dY9/2ZQc0bJA0NWqBEEplEarpp/XSzhTnNxopOgAoAZDEtJ4X0INytRHmer27v7x1aoIFnaVAeSBQINx7YDuhpMigrOMrpbH2gk47HDZ1b/wPAuk4AAcCDy+nfb5D/itcGjvIymFPHtjVpbqMXblJA6QSLAgs4MAiUunCXpE+6va0rClQBkhByIVBhwpbCenz5CG1Hgj60XZoQtCnCg9FxYkJQRRbIJflQJjn56Lj2rKQE4P93igsUAFsoFDIhyYWtPYJABlo4YkLe1wK3UgMBbM+rO74oSG/yBHBsc4kdtpIohsH66+SLwBecScfTvz+yL3r6QCMg/nrRpyCmH6PJRIbabtuRHD7jdOTKhCbFKXSmHAThO8SMLyAhQ5OCQJOiNaBCmSQ5oyFpi/+iGdKmqYAvjP6vtrUAFcKz3uINADkgJCGWvkaISyGoGkVVaX0XCFRD3wKLLmH4EEXBIjqdDtUgiIJ79+YhR/XxOvCFhscBggDf33tUo7u5bprhvk3PnvPDc+VOAIwM8XDAs/dwzdkeCN7fl6+HGCGPnq2zZqqBOBiLhjdpc5puHtUoqkjrQxqvwKJVS3ixMWsLaRX37lM5ewy80hW688PKQQYxYo5WEpHiTYLmVAkpU0qduFSONR4m9brKy1upyktaWqj68mqq+vHZ6hhEiC8PFgiJ3VkLimlP+ZL+AmY0bA1MbXwylYBjSMlR5E1Bz9WqQzKCjVNFS0MmNClA0DLayDoqNDA6WZLJvFozmGic6iol4CjxqKsuHM2WJqckxAyYvnu0WR2MHsoYWCkJ0fQ1Y3gkNssUtA0c7dmAX2jJk89Ukz1QtNVGSkbhW4jvVcYUs2wuEiGrqGXiK6JpkqBa4S96fiEpa8THbZ1phvG2F8lUVNGxDBA3BiCQHDyPWoRS3/paxph9hre33FcAvDOmP0NHf0kz3aFEAsH+DKcth9ZtrTGs5IqqtYCdN1xt+mrWfj7qkENhsYUx2K5KNzIxy/EnQn1xWMqcOKnJgDhz6V+cO/IpLnQgUYk9C2pBlQHIiRYoIyr+y+UqcIqFNOSM0ARchivI5MqEXiCXzSH2CJ+LpBg59SGCEgFkc+kC6Bp6J+bdQ7ZMQJN4hhIpFyNDVixYsmS51c2G6NAQrW/I1dLbtevajWtHduEOh2YPMXKAc5EP1xJaJ+1b0gPzbm7NkMd0wDksw5PcSjAPMoghezLCwRKpIVMcQkRSOxYtsrmEI6NbYGChlAJjdts+q29uIrVIA2TKPIeZR4lphffK6H1r9Q/xX/a8DgA=")
+        format("woff2");
+}
+
+/* ---- Colores: papel, tinta y plano (hojas que se abren encima, barras de noche) ---- */
+:root {
+    --p-original: color-mix(in srgb, var(--acento) 5%, #fffdf8);
+    --p-arena: var(--color-arena, #eae3c9);
+    --p-verde: #d9e6cf;
+    --p-gris: #d6d3da;
+    --p-violeta: var(--color-noche, #3d1440);
+    --p-noche: #17111c;
+}
+:root[data-papel="arena"] {
+    --papel-lectura: var(--p-arena);
+    --plano-lectura: #f7f2e2;
+}
+:root[data-papel="verde"] {
+    --papel-lectura: var(--p-verde);
+    --plano-lectura: #eff6ea;
+}
+:root[data-papel="gris"] {
+    --papel-lectura: var(--p-gris);
+    --plano-lectura: #efedf1;
+}
+:root[data-papel="violeta"] {
+    --papel-lectura: var(--p-violeta);
+    --plano-lectura: #290c2c;
+    --tinta-lectura: var(--color-papel);
+}
+:root[data-papel="noche"] {
+    --papel-lectura: var(--p-noche);
+    --plano-lectura: #2a2032;
+    --tinta-lectura: #e6dfcf;
+}
+:root:is([data-papel="arena"], [data-papel="verde"], [data-papel="gris"]) {
+    --tinta-lectura: var(--color-tinta);
+}
+:root[data-papel] {
+    --enlace-lectura: var(--tinta-lectura);
+}
+/* El color de cada cuento, corrido hasta que se lea sobre el papel elegido */
+@supports (color: oklch(from red l c h)) {
+    :root:is([data-papel="arena"], [data-papel="verde"], [data-papel="gris"]) {
+        --enlace-lectura: oklch(from var(--acento) min(l, 0.4) c h);
+    }
+    :root:is([data-papel="violeta"], [data-papel="noche"]) {
+        --enlace-lectura: oklch(from var(--acento) max(l, 0.82) min(c, 0.12) h);
+    }
+}
+:root[data-papel] body:has(.lector) {
+    background: var(--papel-lectura);
+    color: var(--tinta-lectura);
+}
+:root[data-papel] :is(.lector-cuerpo, .nota-suelta, .lector-indice) {
+    --acento: var(--enlace-lectura);
+    --gris: color-mix(in srgb, var(--tinta-lectura) 78%, var(--papel-lectura));
+    color: var(--tinta-lectura);
+}
+/* Las hojas que se abren encima: la nota y el índice */
+:root[data-papel] :is(.nota-suelta, .lector-indice) {
+    background: var(--plano-lectura);
+}
+:root[data-papel] .lector-indice li a {
+    border-color: color-mix(in srgb, var(--tinta-lectura) 16%, transparent);
+}
+:root[data-papel] .lector-indice li a:hover {
+    background: color-mix(in srgb, var(--acento) 14%, var(--plano-lectura));
+}
+:root[data-papel] .lector-indice li a[aria-current] {
+    background: var(--acento);
+}
+:root[data-papel] .lector-indice li a[aria-current],
+:root[data-papel] .lector-indice li a[aria-current] span {
+    color: var(--plano-lectura);
+}
+/* Dos cuentos traen un gris fijo en su epígrafe o su cierre: con otro papel, usan la tinta */
+:root[data-papel] .lector-texto :is([style*="color"], [class*="text-gray"]) {
+    color: inherit !important;
+}
+/* De noche se apagan las dos barras fijas y lo que el teléfono muestra debajo (gestos); el color del cuento queda en la línea de avance.
+   El afiche no se toca. --orilla: por si el lector pinta con ella el fondo de <html> */
+:root:is([data-papel="violeta"], [data-papel="noche"]) {
+    color-scheme: dark;
+    --orilla: var(--plano-lectura);
+}
+@media (width<64rem) {
+    :root:is([data-papel="violeta"], [data-papel="noche"]):has(.lector) {
+        background: var(--plano-lectura);
+    }
+} /* más ancho, el papel del body cubre toda la ventana */
+:root:is([data-papel="violeta"], [data-papel="noche"]) .lector-nav {
+    background: var(--plano-lectura);
+    color: var(--tinta-lectura);
+}
+:root:is([data-papel="violeta"], [data-papel="noche"]) .lector-nav::before {
+    background: var(--enlace-lectura);
+}
+:root:is([data-papel="violeta"], [data-papel="noche"]) .lector-nav :is(a, button):hover {
+    background: var(--tinta-lectura);
+    color: var(--papel-lectura);
+}
+@media (hover: none) {
+    :root:is([data-papel="violeta"], [data-papel="noche"]) .lector-nav :is(a, button):hover {
+        background: none;
+        color: inherit;
+    }
+}
+:root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) .barra {
+    color: var(--tinta-lectura);
+}
+:root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
+    background: color-mix(in srgb, var(--plano-lectura) 70%, transparent) !important;
+}
+:root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) .barra:has([aria-expanded="true"])::before,
+:root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) #mobile-menu {
+    background: var(--plano-lectura) !important;
+}
+:root:is([data-papel="violeta"], [data-papel="noche"]) body:has(.lector) #mobile-menu li {
+    border-color: color-mix(in srgb, var(--tinta-lectura) 18%, transparent);
+}
+
+/* ---- Letra, tamaño, renglones, márgenes ---- */
+:root {
+    --fondo-panel: env(safe-area-inset-bottom, 0px);
+    --cuerpo-base: 1.125rem;
+    --medida-base: 40rem;
+}
+@media (width>=48rem) {
+    :root {
+        --cuerpo-base: 1.1875rem;
+    }
+}
+:root[data-fuente="atkinson"] {
+    --letra-lectura: Atkinson, Literata, sans-serif;
+}
+:root[data-fuente="maquina"] {
+    --letra-lectura: "Special Elite", Literata, monospace;
+}
+:root[data-cuerpo] {
+    --cuerpo-lectura: calc(var(--cuerpo-base) * var(--escala));
+}
+:root:is([data-cuerpo="5"], [data-cuerpo="6"]) {
+    --interlinea-lectura: 1.5;
+} /* con letra enorme alcanza con menos aire */
+:root[data-renglon="juntos"] {
+    --interlinea-lectura: 1.45;
+}
+:root[data-renglon="sueltos"] {
+    --interlinea-lectura: 2.1;
+}
+/* La columna se ensancha con la letra, así entran más o menos las mismas palabras por renglón */
+:root[data-margen="anchos"] {
+    --medida-base: 32rem;
+    --costado-lectura: 2.75rem;
+}
+:root[data-margen="finos"] {
+    --medida-base: 52rem;
+    --costado-lectura: 0.75rem;
+}
+:root:is([data-margen], [data-cuerpo]) {
+    --medida-lectura: calc(var(--medida-base) * clamp(1, var(--escala, 1), 1.6));
+}
+:root[data-fuente] :is(.lector-texto, .notas, .nota-suelta) {
+    font-family: var(--letra-lectura);
+}
+:root[data-cuerpo] .lector-texto {
+    font-size: var(--cuerpo-lectura);
+}
+:root[data-cuerpo] .notas {
+    font-size: calc(var(--cuerpo-lectura) * 0.83);
+}
+:root[data-cuerpo] .nota-suelta {
+    font-size: calc(var(--cuerpo-lectura) * 0.88);
+}
+:root:is([data-renglon], [data-cuerpo="5"], [data-cuerpo="6"]) .lector-texto {
+    line-height: var(--interlinea-lectura);
+}
+:root[data-renglon] :is(.notas, .nota-suelta) {
+    line-height: calc(var(--interlinea-lectura) - 0.1);
+}
+:root:is([data-margen], [data-cuerpo]) .lector-cuerpo {
+    max-width: calc(var(--medida-lectura) + 3rem);
+}
+:root[data-margen] .lector-cuerpo {
+    padding-inline: var(--costado-lectura);
+}
+:root[data-borde="izquierda"] :is(.lector-texto, .notas, .nota-suelta) {
+    text-align: left;
+}
+
+/* ---- El panel ---- */
+.lector-ajustes {
+    --plano: var(--plano-lectura, #fff);
+    --tinta: var(--tinta-lectura, var(--color-tinta));
+    --suave: color-mix(in srgb, var(--tinta) 9%, transparent);
+    --raya: color-mix(in srgb, var(--tinta) 22%, transparent);
+    --ancho-panel: 20.75rem;
+    color: var(--tinta);
+    font-family: var(--font-literata);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+/* Apoyado en la barra de abajo. --fondo-panel: el mismo bottom que tenga esa barra, si no es 0 */
+.lector-ajustes:popover-open {
+    position: fixed;
+    inset: auto 0 var(--fondo-panel, 0px);
+    width: 100%;
+    max-height: calc(100dvh - var(--nav-alto, 3.5rem) - 9rem);
+    margin: 0 0 var(--nav-alto, 3.5rem);
+    padding: 0.75rem max(1rem, 50% - 12rem) 0.125rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--plano);
+    border-top: 1px solid var(--raya);
+    box-shadow: 0 -4px 30px rgb(0 0 0/0.25);
+}
+.lector-ajustes::backdrop {
+    background: none;
+}
+.aj-fila {
+    display: flex;
+    min-width: 0;
+}
+.aj-fila label {
+    position: relative;
+    flex: 1;
+    min-width: 2.75rem;
+}
+.aj-fila input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+/* Se toca la celda entera (44 px); la marca es un poco más chica, así las de filas vecinas no se pegan */
+.aj-op {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    margin: 0.1875rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.aj-op svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* Solo con mouse, y nunca sobre la elegida: en el teléfono el :hover queda puesto después de tocar */
+@media (hover: hover) {
+    .aj-fila label:hover :enabled:not(:checked) + .aj-op {
+        background: var(--suave);
+    }
+}
+.aj-fila :checked + .aj-op {
+    background: var(--tinta);
+    color: var(--plano);
+}
+.aj-fila :disabled {
+    cursor: default;
+}
+.aj-fila :disabled + .aj-op {
+    opacity: 0.4;
+}
+.lector-ajustes :focus-visible:not(input),
+.aj-fila :focus-visible + .aj-op {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid var(--enlace-lectura, var(--acento));
+    outline-offset: 2px;
+}
+.aj-fuente {
+    font-size: 1rem;
+}
+.aj-fuente-atkinson {
+    font-family: "Atkinson muestra", sans-serif;
+    font-weight: 500;
+}
+.aj-fuente-maquina {
+    padding-top: 0.2em;
+    font-family: var(--font-special-elite);
+    font-size: 0.9375rem;
+}
+/* La misma letra, cada vez más grande, sobre un mismo renglón */
+.aj-cuerpo .aj-op {
+    display: block;
+    height: 2.5rem;
+    font-size: 1rem;
+    line-height: 2.9rem;
+    text-align: center;
+}
+.aj-cuerpo b {
+    font-weight: 500;
+    line-height: 0;
+}
+.aj-cuerpo label:nth-of-type(1) b {
+    font-size: 0.6875rem;
+}
+.aj-cuerpo label:nth-of-type(2) b {
+    font-size: 0.8125rem;
+}
+.aj-cuerpo label:nth-of-type(3) b {
+    font-size: 0.9375rem;
+}
+.aj-cuerpo label:nth-of-type(4) b {
+    font-size: 1.125rem;
+}
+.aj-cuerpo label:nth-of-type(5) b {
+    font-size: 1.3125rem;
+}
+.aj-cuerpo label:nth-of-type(6) b {
+    font-size: 1.5625rem;
+}
+.aj-cuerpo label:nth-of-type(7) b {
+    font-size: 1.875rem;
+}
+/* Muestras de color: papel y tinta de verdad */
+.aj-papel {
+    padding-block: 0;
+}
+.aj-papel .aj-op.aj-op {
+    width: 1.875rem;
+    height: 1.875rem;
+    margin: 0.4375rem auto;
+    border: 1px solid color-mix(in srgb, var(--tinta) 50%, transparent);
+    border-radius: 50%;
+    color: var(--color-tinta);
+    font-size: 1rem;
+    line-height: 1;
+}
+.aj-papel b {
+    font-weight: 600;
+    transform: translateY(-0.06em);
+}
+.aj-papel .aj-papel-original.aj-op {
+    background: var(--p-original);
+}
+.aj-papel .aj-papel-arena.aj-op {
+    background: var(--p-arena);
+}
+.aj-papel .aj-papel-verde.aj-op {
+    background: var(--p-verde);
+}
+.aj-papel .aj-papel-gris.aj-op {
+    background: var(--p-gris);
+}
+.aj-papel .aj-papel-violeta.aj-op.aj-op {
+    background: var(--p-violeta);
+    color: var(--color-papel);
+}
+.aj-papel .aj-papel-noche.aj-op.aj-op {
+    background: var(--p-noche);
+    color: #e6dfcf;
+}
+.aj-papel :checked + .aj-op.aj-op {
+    box-shadow:
+        0 0 0 2px var(--plano),
+        0 0 0 4.5px var(--tinta);
+}
+.aj-papel :focus-visible + .aj-op.aj-op {
+    outline-offset: 6px;
+}
+/* Arriba, la letra y el color; abajo, cómo se acomoda el texto */
+.aj-renglon {
+    margin-top: 0.375rem;
+    padding-top: 0.375rem;
+    border-top: 1px solid var(--raya);
+}
+.aj-pie {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.375rem;
+    border-top: 1px solid var(--raya);
+}
+.aj-pie button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.2rem 0.5rem 0;
+    font-family: var(--font-special-elite);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+}
+.aj-pie [aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+}
+.aj-pie button:not([aria-disabled="true"]):hover {
+    text-decoration-thickness: 3px;
+}
+.aj-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.lector-nav .lector-ajustes-abrir {
+    min-width: 2.75rem;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+@media (width<23rem) {
+    .lector-ajustes:popover-open {
+        padding: 0.25rem 0.375rem 0;
+    }
+    .aj-papel {
+        padding-block: 0;
+    }
+    .aj-renglon {
+        padding-top: 0;
+    }
+}
+/* Más ancho: al costado del texto si entra; si no, contra la orilla. No depende de los márgenes elegidos, para no moverse mientras se usa */
+@media (width>=48rem) {
+    .lector-ajustes:popover-open {
+        right: auto;
+        left: min(100% - var(--ancho-panel), 50% + 27.5rem);
+        width: var(--ancho-panel);
+        padding: 0.875rem 1rem 0.125rem;
+        border-inline: 1px solid var(--raya);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .lector-ajustes {
+        transition: translate 0.18s ease-out;
+    }
+    @starting-style {
+        .lector-ajustes:popover-open {
+            translate: 0 1.5rem;
+        }
+    }
+}
+/* Mientras el panel o el índice está abierto, su botón queda marcado, también en el teléfono */
+.lector-nav .lector-ajustes-abrir[aria-expanded="true"],
+.lector:has(.lector-indice:popover-open) .lector-nav .lector-indice-abrir {
+    background: var(--color-tinta);
+    color: white;
+}
+:root:is([data-papel="violeta"], [data-papel="noche"])
+    :is(.lector-ajustes-abrir[aria-expanded="true"], .lector:has(.lector-indice:popover-open) .lector-indice-abrir) {
+    background: var(--tinta-lectura);
+    color: var(--papel-lectura);
+}

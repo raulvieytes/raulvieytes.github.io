@@ -30,8 +30,11 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, waiting colour, light copies | `_includes/imagen.html`; see "Pictures" |
 | One book's page: comment, chapter list, colours, background | Front matter and text of `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
-| Layout of all book pages; of all story pages | `_layouts/libro.html`; `_layouts/post.html`. Both use the `.obra` styles in `_tailwind.css` |
+| Layout of all book pages | `_layouts/libro.html`, with the `.obra` styles in `_tailwind.css` |
+| Reading page of the stories and chapters | `_includes/lector.html`, filled by `_layouts/post.html` and `_layouts/lectura.html`; `assets/css/lector.css`, `assets/js/lector.js`. See "Reading pages" |
+| "Aa" panel of the reading pages | `_includes/ajustes.html`, `assets/css/ajustes.css`, `assets/js/ajustes.js` |
 | Chapter PDFs | `assets/pdf/<book>/` |
+| Text of a chapter | `_capitulos/<book>/NN-<slug>.html`; see "Reading pages of the chapters" |
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
 | Navbar, phone menu (the site has no footer) | `_includes/header.html`, `navigation.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
@@ -43,7 +46,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 **`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
 previous/next. Antágono and Pobreza have placeholder covers
 (`tapa-provisoria-*.webp`): when the real cover arrives, change `tapa` and delete them. `libros.html` only redirects the old address `/libros` to `/`; its older versions of some blurbs are in the git history.
-Everything else goes through `_layouts/root.html` → `default.html` → `post.html`, `libro.html` or `about.html`.
+Everything else goes through `_layouts/root.html` → `default.html` → `post.html`, `lectura.html`, `libro.html` or `about.html`.
 
 ## Recipes
 
@@ -83,6 +86,24 @@ same name, delete its copies first. Without it the page still works with the ori
    which is the author's comment (may be empty). Never put HTML layout or `<style>` in a book page: change the layout for all of them.
 3. Add the book to `_data/books.yaml`, with `url` equal to the permalink. If you were not told where, put it before Antágono, the
    first of the two unfinished books. Then do "Pictures" for the cover.
+
+4. Make its reading pages, below. Until then its chapters open the PDFs.
+
+### Reading pages of the chapters
+Each chapter is a page of the site, made from its PDF. The file in `_capitulos/` is the source from then on: **correct it by hand, there**.
+Its front matter is only `libro` (key in `books.yaml`), `pdf` (as in the book's `indice`) and `permalink`. Title, number and order come from `indice`. The lists open
+the reading page if there is one, otherwise the PDF.
+
+- **Tools** (Node): `npm install --no-save --no-package-lock pdfjs-dist@4.10.38 sharp`.
+- **Add a chapter:** add the PDF and its line in `indice`, run `node script/lectura/convertir.mjs <book>`. It only creates missing chapters, never touches existing ones.
+- **Replace a chapter:** first `node script/lectura/verificar.mjs <book> chapter.pdf --cambios` lists what was corrected by hand, and commit it. Then
+  `node script/lectura/convertir.mjs <book> chapter.pdf --reemplazar` rewrites the file, **losing those corrections**, and keeps its address. Put back the ones that still apply.
+- **Then:** write the `alt` of new pictures, run `node script/imagenes.mjs`, `node script/lectura/verificar.mjs <book>` (every letter against the PDF; must end with
+  `0 differ`) and the check, and look at the page beside the PDF: alignment, verse and italics are not verified.
+- A `permalink` never changes once published, even if the title does.
+- The text carries only what the PDF shows: `p` and `h2` with `centro`, `derecha`, `verso` (`--x`: its indent), `cita`, `sangrada`, `sin-sangria`, `francesa`, `aire` (blank line
+  before), `grande`; `span.versalita`; `small` (letters the PDF prints smaller); `img.signo` (a drawn sign inside a line); notes in one final `<section class="notas">`. No other styling in these files.
+- Greek with accents needs `literata*-greek-ext.woff2`; a few signs (✮ ♱ ∴ ọ) use the reader's own font.
 
 ### Rename a menu item
 `_data/navigation.yaml`, and the `title:` of the page itself. The current page is marked by comparing `page.url` with `url:`
@@ -163,18 +184,25 @@ the letters, so measure them again if the font or its size changes. The name has
   `sips -Z 1600 -s formatOptions 75 in.jpg --out assets/img/nombre.jpg`. No spaces or capitals in new names.
 
 ## Reading pages
-Books and stories share one design (`.obra`): title in a coloured band. From 64rem up the page fits the screen and does not scroll (`--alto`): title and
-comment (or painting) on the left, chapters (or text) on the right with previous/next under them, and long content scrolls inside its card.
+Stories and chapters share the reader (`_includes/lector.html`); `root.html` loads its styles and scripts only there (pages with `page.collection`). A coloured header with the title and, whole, the painting (stories) or, at full
+height and as far from the right as the title is from the left (`--costado`), the cover (chapters; on phones a long title crops its sides a little); then the text; at the end, a poster with the next one, or the previous one in the last. Fixed bar below, always the same: previous, Índice (chapters), Aa, next, and a line that
+advances while reading. The reader also remembers the place, and shows notes without leaving the line (`popover`). Special Elite leaves space under its letters: `text-box` trims it in the bar, with margins for Firefox.
+The Aa panel (font, size, paper, line spacing, alignment, margins) marks `<html>` with `data-*` and keeps the choice in `localStorage`; nothing chosen, nothing marked. `ajustes.js` is loaded without `defer`, so that the text never shows first in another
+style. Atkinson Hyperlegible (OFL) is downloaded only if chosen. Each of its options has a name for screen readers and a tooltip, no visible label.
+
+## Book pages
+Their design is `.obra`: title in a coloured band. From 64rem up the page fits the screen and does not scroll (`--alto`): title and
+comment on the left, chapters on the right with previous/next under them, and long content scrolls inside its card.
 Below 64rem everything is stacked and the page scrolls.
 Same labels in every book: chapters are numbered `1.` (never "Capítulo 1:"; introductions, epilogues and bibliographies have no number), and the index opens with a
 heading in sentence case, without a colon (`Índice de capítulos`). Every title and heading of an index is in sentence case, even when the book prints it in capitals.
-Text is justified and hyphenated; stories fill the width on phones. Their painting fills its card (cropped as needed; whole on `/panoramica/`). Chapter PDFs open in the same tab.
+Chapters open in the same tab.
 Behind the cards, a small motif repeated (`fondo_imagen` + `mosaico`), never one picture blown up, whose subject the cards would hide: the cover, or a `fondo-*` file
 (Kelper: the lettering of its cover in flat black and red on a transparent background, with the K and the R completed, because the printed cover cuts them; Historias: the eye of its painting, on coloured squares; Fríticos: a chessboard in teal and light blue, with the six pieces; Anotaciones: days of a calendar that fall, cut from the paintings, drawn once and not repeated). There the navbar gets a stronger background.
 The years of Anotaciones are drawn by `_includes/gurullos.html` (`dibujo: 'gurullos'`): the line tangles more each year, and a new year needs only its line in `indice`.
 Previous and next (`.libro-nav`), nothing else (the catalogue and Panorámica are in the navbar), each keep to their own side, also when the other is missing (then, below 64rem, the link fills the bar), and always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
 column above that, with a fixed height. With a mouse, from 64rem up, a small script in `root.html` changes the page in place, so the button under a still
-cursor stays lit; without it they are ordinary links. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
+cursor stays lit; without it they are ordinary links. The reader's bar (`.lector-nav`) does the same. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
 taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
 
 Below 64rem that bar is `fixed`, in `barra`, and carries on behind the phone's gesture bar. Do not make it sticky, and keep its `bottom` formula, which Chrome for Android
