@@ -129,12 +129,11 @@ of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem 
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
-both pages stay alike. Covers are all shown at 2:3. On desktop card and cover have the same height
-as long as the blurb stays under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias were shortened for
-that on 2026-12-25 and are in the git history. Panorámica cards have no
-border; on hover they take the violet of Libros.
-On phones (below 40rem) Libros uses the layout of the Panorámica card (one piece, cover on top, the whole card tappable) but keeps its own violet. The two are
-styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
+both pages stay alike. Libros uses the layout of the Panorámica card (one piece, picture to the edge without a border, 1.5rem between cards, the
+whole card tappable) but keeps its own violet: cover on top on phones (below 40rem), at the right of the text above that. Covers are shown at 2:3;
+if the text is taller, the cover grows with the card and loses some of its sides. On desktop all cards are equally high as long as the blurb stays
+under about 410 characters; the full blurbs of Belgrano, Lafinur and Historias were shortened for that on 2026-12-25 and are in the git history.
+Panorámica cards take the violet of Libros on hover. The two are styled separately (`catalogo-estilos.html`, `panoramica.html`), so change both.
 
 ### Navbar
 Sticky, on every page except `/linktree`, always with its `barra` background (`.barra::before`). Straight edges: the phone menu continues the bar, full width, rows of equal height. Do not give
