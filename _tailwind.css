@@ -439,9 +439,15 @@ h1.obra-banda {
 .obra-anios span {
     position: relative;
     z-index: 1; /* el trazo de un año nunca tapa el número de otro */
-    -webkit-text-stroke: 0.4em white; /* borde blanco: el número se lee aunque el trazo pase por detrás */
-    paint-order: stroke fill;
-    stroke-linejoin: round;
+    /* Borde blanco: el número se lee aunque el trazo pase por detrás. Son copias en círculo y no
+       -webkit-text-stroke, que en estas letras gastadas saca puntas */
+    text-shadow:
+        0.2em 0 white, 0.185em 0.077em white, 0.141em 0.141em white, 0.077em 0.185em white,
+        0 0.2em white, -0.077em 0.185em white, -0.141em 0.141em white, -0.185em 0.077em white,
+        -0.2em 0 white, -0.185em -0.077em white, -0.141em -0.141em white, -0.077em -0.185em white,
+        0 -0.2em white, 0.077em -0.185em white, 0.141em -0.141em white, 0.185em -0.077em white,
+        0.1em 0 white, 0.071em 0.071em white, 0 0.1em white, -0.071em 0.071em white,
+        -0.1em 0 white, -0.071em -0.071em white, 0 -0.1em white, 0.071em -0.071em white;
 }
 .obra-anios a:is(:hover, :focus-visible) span { /* el año se acerca y toma el color del trazo */
     color: var(--banda);
