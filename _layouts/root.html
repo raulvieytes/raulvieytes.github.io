@@ -18,7 +18,7 @@
             href="{{ '/assets/css/styles.css' | relative_url }}"
         />
 
-        {% if page.collection %}
+        {% if page.collection == 'posts' or page.collection == 'capitulos' %}
         <!-- Páginas de lectura: cuentos y capítulos. ajustes.js va sin defer: pone la letra y el color elegidos antes de que se vea el texto -->
         <link rel="stylesheet" href="/assets/css/lector.css" />
         <link rel="stylesheet" href="/assets/css/ajustes.css" />

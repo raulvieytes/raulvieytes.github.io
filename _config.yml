@@ -28,11 +28,15 @@ instagram: raul.vieytes
 theme: null # github-pages would add its own theme and publish an unused style.css
 timezone: America/Argentina/Buenos_Aires
 
-# Chapters to read on the site: one file each in _capitulos/<libro>/. See AGENTS.md
+# Books: one page each in _libros/. Their chapters to read on the site: one file each in _capitulos/<libro>/. See AGENTS.md
 collections:
+  libros:
+    output: true
   capitulos:
     output: true
 defaults:
+  - scope: { path: "", type: libros }
+    values: { layout: libro }
   - scope: { path: "", type: capitulos }
     values: { layout: lectura }
 

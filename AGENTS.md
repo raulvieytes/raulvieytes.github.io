@@ -42,7 +42,7 @@ The person who asks may not program: talk to them in plain words, in their langu
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, waiting colour, light copies | `_includes/imagen.html`; see "Pictures" |
-| One book's page: comment, chapter list, colours, background | Front matter and text of `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
+| One book's page: comment, chapter list, colours, background | Front matter and text of `_libros/<book>.html` |
 | Layout of all book pages | `_layouts/libro.html`, with the `.obra` styles in `_tailwind.css` |
 | Reading page of the stories and chapters | `_includes/lector.html`, filled by `_layouts/post.html` and `_layouts/lectura.html`; `assets/css/lector.css`, `assets/js/lector.js`. See "Reading pages" |
 | "Aa" panel of the reading pages | `_includes/ajustes.html`, `assets/css/ajustes.css`, `assets/js/ajustes.js` |
@@ -56,6 +56,7 @@ The person who asks may not program: talk to them in plain words, in their langu
 | Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `literata.woff2` and its italic are cut to optical sizes 12 to 72 and weights 400 to 800 (`subset-font` from npm, `variationAxes`): lighter, and almost nothing here is smaller than 12 px. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata`. The name (navbar, `/linktree`) is in Lacquer, `font-lacquer`: shown in lower case with CSS, and the file has only the letters of the name, so for any other text subset it again from the full font |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
+Books and chapters are Jekyll collections (`_libros/`, `_capitulos/`, declared in `_config.yml` with their layouts). Their address is the `permalink` of each file, not its folder.
 **`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
 previous/next. Antágono and Pobreza have placeholder covers
 (`tapa-provisoria-*.webp`): when the real cover arrives, change `tapa` and delete them. `libros.html` only redirects the old address `/libros` to `/`.
@@ -95,7 +96,7 @@ banda: '#d0246f'   # title colour, from the painting; optional
 - Renaming the file of a published story breaks its links. Same-date stories sort by file name.
 
 ### Add a book
-`node script/libro.mjs nuevo` makes `<slug>.html` and its entry in `_data/books.yaml`, before the unfinished books or in place of one with the same title; `agregar` adds the chapters (steps in the
+`node script/libro.mjs nuevo` makes `_libros/<slug>.html` and its entry in `_data/books.yaml`, before the unfinished books or in place of one with the same title; `agregar` adds the chapters (steps in the
 `libros-y-capitulos` skill). The fields of the page are explained in `_layouts/libro.html`; the text below them is the author's comment (may be empty). Never put HTML layout or `<style>` in a book page: change the layout for all of them.
 
 ### Rename a menu item
@@ -178,7 +179,7 @@ the letters, so measure them again if the font or its size changes. The name has
 ## Reading pages
 
 ### The reader
-Stories and chapters share it (`_includes/lector.html`); `root.html` loads its styles and scripts only there (pages with `page.collection`).
+Stories and chapters share it (`_includes/lector.html`); `root.html` loads its styles and scripts only there (collections `posts` and `capitulos`).
 
 - **Header:** coloured, with the title and, up to the right edge, the painting (stories) or the book's cover (chapters), cropped to fill the height.
   On phones the picture goes below the title, full width; the cover there is a strip a third of the screen high, and `foco` in `_data/books.yaml` says which part of it shows.

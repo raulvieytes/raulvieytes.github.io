@@ -146,10 +146,10 @@ const tareas = {
     if (!titulo || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(libro ?? ""))
       throw Error("usage: libro.mjs nuevo <libro, in lower case, no accents> --titulo T --tapa photo --resena blurb.txt");
     const url = `/${libro}/`;
-    if (existsSync(`${libro}.html`) || existsSync(libro) || existsSync(`assets/pdf/${libro}`))
+    if (existsSync(`_libros/${libro}.html`) || existsSync(libro) || existsSync(`assets/pdf/${libro}`))
       throw Error(`${libro} exists: choose another name`);
     if (
-      readdirSync(".").some(
+      [...readdirSync("."), ...readdirSync("_libros").map((f) => `_libros/${f}`)].some(
         (f) =>
           /\.(html|md)$/.test(f) &&
           campo(readFileSync(f, "utf8").split(/^---\s*$/m)[1] ?? "", "permalink")?.replace(/\/$/, "") === `/${libro}`,
@@ -186,11 +186,11 @@ const tareas = {
           .join("")
       : "";
     writeFileSync(
-      `${libro}.html`,
-      `---\nlayout: libro\npermalink: ${url}\ntitle: ${comillas(titulo)}\ncarpeta: '${libro}'\nfondo: '${o.fondo?.[0] ?? "#fbf6df"}'\nacento: '${o.acento?.[0] ?? "#833085"}'\nbanda: '${o.banda?.[0] ?? "#833085"}'\nindice:\n  - titulo: 'Índice de capítulos'\n    capitulos: []\n---\n${parrafos}`,
+      `_libros/${libro}.html`,
+      `---\npermalink: ${url}\ntitle: ${comillas(titulo)}\ncarpeta: '${libro}'\nfondo: '${o.fondo?.[0] ?? "#fbf6df"}'\nacento: '${o.acento?.[0] ?? "#833085"}'\nbanda: '${o.banda?.[0] ?? "#833085"}'\nindice:\n  - titulo: 'Índice de capítulos'\n    capitulos: []\n---\n${parrafos}`,
     );
     console.log(
-      `${libro}.html, _data/books.yaml and ${tapa} are ready. Now add its chapters: node script/libro.mjs agregar ${libro} …`,
+      `_libros/${libro}.html, _data/books.yaml and ${tapa} are ready. Now add its chapters: node script/libro.mjs agregar ${libro} …`,
     );
   },
 

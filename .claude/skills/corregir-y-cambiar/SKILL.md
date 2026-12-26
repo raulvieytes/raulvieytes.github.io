@@ -11,7 +11,7 @@ Change only what was asked, with the exact words given. If you see another mista
 ## Find it
 "Where things are" in AGENTS.md says which file holds each thing. For a phrase, search a few words in a row without quotes, accents or italics in them:
 ```bash
-grep -rniE "words in a row" _posts _capitulos _data ./*.html ./*.md _includes _layouts
+grep -rniE "words in a row" _posts _libros _capitulos _data ./*.html ./*.md _includes _layouts
 ```
 The same text can be in several places (some stories are also chapters of "Historias exquisitas"; a blurb and the comment of its book differ): list them and ask whether to change all. If the person did not say the new words, ask.
 

@@ -18,7 +18,7 @@ It says whether it can be converted, and the first line of each page (`*` = a ch
 
 Then read the PDF itself, to compare it with the page later.
 
-Deduce the title from the PDF, in sentence case and without "Capítulo 3:". The names of the books are in `carpeta:` of each page (`grep -n "^carpeta" *.html`). Ask only what is not clear: which book, or the place if it is not the last one.
+Deduce the title from the PDF, in sentence case and without "Capítulo 3:". The names of the books are in `carpeta:` of each page (`grep -n "^carpeta" _libros/*.html`). Ask only what is not clear: which book, or the place if it is not the last one.
 
 ## 2a. Add a chapter
 Look at the `indice:` of the book's page first, to see its last line, its parts and whether it numbers its chapters.

@@ -12,9 +12,9 @@ export const campo = (y, k) =>
 
 // The index of a book: the page of the root with `carpeta: <libro>`
 export function indice(libro) {
-  const paginas = readdirSync(".")
+  const paginas = readdirSync("_libros")
     .filter((f) => f.endsWith(".html"))
-    .map((f) => ({ archivo: f, y: encabezado(readFileSync(f, "utf8")) }));
+    .map((f) => ({ archivo: `_libros/${f}`, y: encabezado(readFileSync(`_libros/${f}`, "utf8")) }));
   const { archivo, y } = paginas.find(({ y }) => campo(y, "carpeta") === libro) ?? {};
   if (!y)
     throw Error(
