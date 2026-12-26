@@ -1,4 +1,29 @@
 # Lo escribe script/imagenes.mjs: no editar a mano
+"/assets/img/capitulos/anotaciones-2015-1.jpg":
+  ancho: 926
+  alto: 1354
+  color: "#aeaeaf"
+  copias:
+    - { src: /assets/img/chicas/anotaciones-2015-1-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/anotaciones-2015-1-926.webp, ancho: 926 }
+"/assets/img/capitulos/anotaciones-2015-2.jpg":
+  ancho: 1600
+  alto: 1120
+  color: "#8e7e79"
+  copias:
+    - { src: /assets/img/chicas/anotaciones-2015-2-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/anotaciones-2015-2-1400.webp, ancho: 1400 }
+"/assets/img/capitulos/anotaciones-2025-1.webp":
+  ancho: 693
+  alto: 446
+  color: "#ece9df"
+"/assets/img/capitulos/lafinur-14-1.jpg":
+  ancho: 1600
+  alto: 1200
+  color: "#595c4f"
+  copias:
+    - { src: /assets/img/chicas/lafinur-14-1-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/lafinur-14-1-1400.webp, ancho: 1400 }
 "/assets/img/cuadro 15.jpg":
   ancho: 3024
   alto: 4032
