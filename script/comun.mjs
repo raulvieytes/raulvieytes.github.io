@@ -1,6 +1,6 @@
 // Shared by the commands of script/: tools, arguments, names, photos and the final check
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,7 +82,8 @@ export function slug(titulo) {
 export const comillas = (s) => `'${s.replace(/\s+/g, " ").trim().replace(/'/g, "''")}'`;
 
 // Copies a photo to assets/img, turned upright, at most 1600 px, without its hidden data (place, camera). Never overwrites.
-export async function guardarFoto(archivo, nombre) {
+// A new one needs its origin, which goes to _data/origenes.yaml: only free material is published
+export async function guardarFoto(archivo, nombre, origen) {
   const ruta = existsSync(`.${archivo}`) && archivo.startsWith("/assets/img/") ? resolve(`.${archivo}`) : entrada(archivo);
   if (dirname(ruta) === resolve("assets/img")) return `/assets/img/${basename(ruta)}`;
   const n = palabras(nombre ?? basename(ruta).replace(/\.\w+$/, "")).join("-");
@@ -91,6 +92,10 @@ export async function guardarFoto(archivo, nombre) {
   if (tomado)
     throw Error(
       `assets/img/${tomado} exists and is never overwritten. Give the photo another name with script/foto.mjs, and use the address it prints`,
+    );
+  if (!origen?.trim())
+    throw Error(
+      `say where the photo comes from, for example --origen 'Pintura de Raúl Vieytes' or --origen 'Foto de Fulano, licencia CC BY 4.0, https://…'. Only the author's own work or material with a free licence: if you do not know, ask`,
     );
   herramientas();
   const { default: sharp } = await import("sharp");
@@ -106,6 +111,7 @@ export async function guardarFoto(archivo, nombre) {
     throw Error(`${basename(ruta)} cannot be read as a photo (${e.message.split("\n")[0]}): export it as JPG and try again`);
   }
   writeFileSync(`assets/img/${n}.jpg`, datos);
+  appendFileSync("_data/origenes.yaml", `"img/${n}.jpg": ${comillas(origen)}\n`);
   return `/assets/img/${n}.jpg`;
 }
 
@@ -117,6 +123,7 @@ export function revisar(libro, ...pdfs) {
   const pasos = [
     ["pictures", nodo("script/imagenes.mjs")],
     ["backgrounds", nodo("script/fondos.mjs")],
+    ["pictures of shared links", nodo("script/compartir.mjs")],
   ];
   if (libro) pasos.push(["letters against the PDF", nodo("script/lectura/verificar.mjs", libro, ...pdfs)]);
   const r = correr("bundle", "exec", "ruby", "script/check.rb");

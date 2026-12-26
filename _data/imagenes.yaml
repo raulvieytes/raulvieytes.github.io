@@ -129,14 +129,6 @@
     - { src: /assets/img/chicas/mastoraba_tapa-700.webp, ancho: 700 }
     - { src: /assets/img/chicas/mastoraba_tapa-1080.webp, ancho: 1080 }
     - { src: /assets/img/chicas/mastoraba_tapa-1400.webp, ancho: 1400 }
-"/assets/img/no-encontrada.jpg":
-  ancho: 1600
-  alto: 1068
-  previa: data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAATUAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAEAAAAArAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAE9bWRhdBIACgk4FX+ptAQ0GkAypQIawmLk40Q9AUIiAQDa7tT6iKaStIFI9ePbk7a8Q7Ws8lSb1Xvkd8IU0G0Xa1LmM/tfS0uB7Xq8x+qgFAlbShjfI3RHg3/7KtTXAgefXkcyoFYcTIg8Dd8w0m8IylsiYhIMwYEiWmoieAJqZddv2xNs5s5oKju0c+NizHxtFGQxAmRX78T5favbjfOItXeXHOpdkNJnqFnyhj9vmQs2+RL+XvMvpSXNN3aYCxYyVIqUPp8yuuxeg52l7cVhNOlOvQDIqxeTX0uhZxgNFgMGRXHtG46WDOgV7/J/wKgmPn7Dw6W1HV9JePe4gn+rcHyvRR0xYH7+X6TjJlTPkOTatJPG/D9hWjP2cx1msPH/HHlFR6Jh9pgrRonBcUtMq337ETIcs2zxIA==
-  copias:
-    - { src: /assets/img/chicas/no-encontrada-700.webp, ancho: 700 }
-    - { src: /assets/img/chicas/no-encontrada-1080.webp, ancho: 1080 }
-    - { src: /assets/img/chicas/no-encontrada-1400.webp, ancho: 1400 }
 "/assets/img/swapo-volker.jpg":
   ancho: 307
   alto: 459

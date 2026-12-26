@@ -1,0 +1,61 @@
+{%- comment -%}
+  Vista previa de los enlaces compartidos (WhatsApp, Facebook, X, Telegram): imagen, título y comienzo del texto, sin tocarlo.
+  Imagen: `image` del cuento, tapa del libro, o `compartir` del encabezado de la página; la prepara script/compartir.mjs en assets/img/compartir/.
+  Va después del título de la página, que deja listos capitulo y obra (_includes/capitulo.html).
+{%- endcomment -%}
+{%- assign foto = page.compartir -%}{%- assign titulo = site.title -%}{%- assign tipo = 'website' -%}{%- assign crudo = '' -%}{%- assign describe = site.title -%}
+{%- if page.collection == 'posts' -%}
+  {%- assign tipo = 'article' -%}{%- assign titulo = page.title | strip -%}{%- assign foto = page.image -%}{%- assign describe = titulo -%}{%- assign crudo = page.content -%}
+{%- elsif page.collection == 'capitulos' or page.collection == 'libros' -%}
+  {%- if page.collection == 'libros' -%}{%- assign obra = page -%}{%- assign titulo = page.title -%}
+  {%- else -%}{%- assign tipo = 'article' -%}{%- assign crudo = page.content -%}{%- capture titulo -%}{%- if capitulo.numero -%}{{ capitulo.numero }} {% endif -%}{{ capitulo.titulo }} · {{ obra.title }}{%- endcapture -%}{%- endif -%}
+  {%- assign libro = site.data.books | where: 'url', obra.url | first -%}
+  {%- assign foto = libro.tapa -%}{%- assign describe = libro.titulo | prepend: 'Tapa de ' -%}
+  {%- if page.collection == 'libros' -%}{%- assign texto = libro.resena -%}{%- endif -%}
+{%- elsif page.layout == 'about' -%}{%- assign crudo = page.content | markdownify -%}
+{%- elsif page.content contains 'class="frase-' -%}
+  {%- assign texto = page.content | split: 'class="frase-' | last | split: '</div>' | first | split: '>' | last -%}
+{%- endif -%}
+{%- comment -%} Un texto empieza en su primer párrafo: antes puede haber títulos, epígrafes (derecha, verso, centro), datos de la edición (cita) y "Capítulo 1: …" {%- endcomment -%}
+{%- if crudo != '' -%}
+  {%- assign texto = '' -%}
+  {%- assign parrafos = crudo | split: '</p>' -%}
+  {%- for p in parrafos -%}
+    {%- assign trozo = p -%}
+    {%- if texto == '' -%}
+      {%- assign trozo = p | split: '<p' | last -%}{%- assign clases = trozo | split: '>' | first -%}{%- assign trozo = trozo | prepend: '<p' -%}
+      {%- if clases contains 'derecha' or clases contains 'verso' or clases contains 'cita' or clases contains 'centro' or trozo contains '">Capítulo ' -%}{%- continue -%}{%- endif -%}
+    {%- endif -%}
+    {%- assign texto = texto | append: ' ' | append: trozo -%}
+    {%- if texto.size > 1500 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if texto == '' -%}{%- assign texto = crudo -%}{%- endif -%}
+{%- endif -%}
+{%- comment -%} Sin las llamadas de las notas ni etiquetas, en una línea, cortado en una palabra entera {%- endcomment -%}
+{%- assign trozos = texto | split: '<sup class="llamada">' -%}{%- assign texto = trozos | first -%}
+{%- for t in trozos offset: 1 -%}{%- assign nota = t | split: '</sup>' | first | append: '</sup>' -%}{%- assign resto = t | remove_first: nota -%}{%- assign texto = texto | append: resto -%}{%- endfor -%}
+{%- assign texto = texto | replace: '<br', ' <br' | strip_html | replace: '&nbsp;', ' ' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | normalize_whitespace -%}
+{%- if texto.size > 200 -%}
+  {%- assign palabras = texto | slice: 0, 198 | split: ' ' -%}{%- assign ultima = palabras | size | minus: 1 -%}
+  {%- assign texto = palabras | slice: 0, ultima | join: ' ' -%}
+  {%- assign fin = texto | slice: -1 -%}{%- assign cola = texto | slice: -3, 3 -%}{%- assign largo = texto.size | minus: 1 -%}
+  {%- unless cola == '...' or fin == '…' -%}
+    {%- if '.,:;' contains fin -%}{%- assign texto = texto | slice: 0, largo -%}{%- endif -%}
+    {%- assign texto = texto | append: '...' -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- if page.cuadro -%}{%- assign describe = 'Cuadro de Raúl Vieytes' -%}{%- endif -%}
+{%- assign direccion = page.url | absolute_url -%}
+<link rel="canonical" href="{{ direccion }}" />
+        {% if texto != '' and texto %}<meta name="description" content="{{ texto | escape }}" />
+        <meta property="og:description" content="{{ texto | escape }}" />
+        {% endif %}<meta property="og:type" content="{{ tipo }}" />
+        <meta property="og:site_name" content="{{ site.title }}" />
+        <meta property="og:locale" content="es_AR" />
+        <meta property="og:title" content="{{ titulo | escape }}" />
+        <meta property="og:url" content="{{ direccion }}" />
+        {% if foto %}<meta property="og:image" content="{{ foto | split: '/' | last | split: '.' | first | replace: ' ', '-' | prepend: '/assets/img/compartir/' | append: '.jpg' | absolute_url }}" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="{{ describe | escape }}" />
+        {% endif %}<meta name="twitter:card" content="summary_large_image" />

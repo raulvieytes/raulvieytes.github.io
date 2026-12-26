@@ -1,0 +1,40 @@
+# De dónde sale cada imagen, letra y programa del sitio. Solo material libre: obra de Raúl, o ajeno con licencia libre, y cuál.
+# Nada pago, ni bajado de internet sin saber su licencia. Lo que no está acá no se publica (script/licencias.rb).
+# Un archivo por línea, desde assets/ (* vale por cualquier texto). Las copias de img/chicas/ e img/compartir/ no se anotan: son de su original.
+# "A confirmar: …" = ya estaba en el sitio y falta preguntarle a Raúl. No usarlo para material nuevo.
+
+"img/cuadro*": Pinturas de Raúl Vieytes
+"img/sello-rv-*": Sello de Raúl Vieytes
+"img/fondo-anotaciones-*": Hecho para el sitio con pinturas de Raúl Vieytes
+"img/fondo-fritikos-piezas.webp": Hecho para el sitio con pinturas de Raúl Vieytes
+"img/fondo-historias-damero.webp": Hecho para el sitio
+"img/fondo-libros-*": Hecho para el sitio con cuadro-25, de Raúl Vieytes
+"img/fondo-linktree.webp": Pintura de Raúl Vieytes
+"img/fondo-pano-*": Hecho para el sitio con cuadro-9, de Raúl Vieytes
+"img/fondo-rostro-*": Copias livianas de "cuadro 14", de Raúl Vieytes
+"img/tapa-provisoria-*": Hecho para el sitio con pinturas de Raúl Vieytes
+"img/capitulos/belgrano-07-*": Signos dibujados, del PDF del libro
+"img/avatar-raul.svg": "Adaptado de una ilustración de Alvaro Montoro en Unsplash (licencia Unsplash): https://unsplash.com/illustrations/a-cartoon-illustration-of-a-man-with-a-mustache-6LiLBPBYQpM"
+
+"img/foto-raul.jpeg": "A confirmar: quién sacó la foto"
+"img/swapo-volker.jpg": "A confirmar: de dónde sale la foto (tapa de Los fríticos de Krankfurt)"
+"img/mastoraba_tapa*": "A confirmar: de dónde sale la imagen de la tapa"
+"img/fondo-mastoraba.webp": "A confirmar: hecho con la imagen de la tapa"
+"img/kelper_*": "A confirmar: tapa y contratapa de la edición publicada, si se pueden usar"
+"img/fondo-kelper-texto.webp": "A confirmar: hecho con las letras de esa tapa"
+"img/lafinur_retrato.jpg": "A confirmar: de qué retrato sale"
+"img/manuel_belgrano.jpg": "A confirmar: de qué retrato sale"
+"img/capitulos/anotaciones-2015-1.jpg": "A confirmar: quién hizo el dibujo"
+"img/capitulos/anotaciones-2015-2.jpg": "A confirmar: quién sacó la foto"
+"img/capitulos/anotaciones-2025-1.webp": "A confirmar: de qué libro sale el esquema"
+"img/capitulos/lafinur-14-1.jpg": "A confirmar: de qué retratos sale"
+
+"fonts/atkinson*": Atkinson Hyperlegible Next, SIL Open Font License 1.1 (LICENCIA-atkinson.txt)
+"fonts/lacquer.woff2": Lacquer, SIL Open Font License 1.1 (LICENCIA-lacquer.txt)
+"fonts/literata*": Literata, SIL Open Font License 1.1 (LICENCIA-literata.txt)
+"fonts/special-elite*": Special Elite, Apache License 2.0 (LICENCIA-special-elite.txt)
+
+# Los íconos de linktree.html, escritos en la página, son de Lucide (licencia ISC)
+"js/ajustes.js": Hecho para el sitio
+"js/lector.js": Hecho para el sitio
+"js/navegacion.js": Hecho para el sitio

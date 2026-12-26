@@ -1,0 +1,62 @@
+/* Página no encontrada (404.html): un rostro pintado que cubre toda la pantalla, con el texto al pie */
+body .fondo-cuadro { /* el cuadro entero y su copia mínima, en el mismo lugar: los ojos quedan arriba del título */
+  background-size: max(100vw, 86lvh) auto;
+  background-position: 40% 100%;
+}
+@media (min-aspect-ratio: 1/1) {
+  body .fondo-cuadro {
+    background-position: 50% 60%;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  body .fondo-cuadro {
+    background-position: 50% 54%;
+  }
+}
+.fondo-cuadro::after { /* oscurece el pie, para que se lea el texto */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgb(50 20 35 / 0.6) 62%, rgb(50 20 35 / 0.9));
+}
+.perdida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: last baseline; /* las dos últimas líneas apoyan a la misma altura */
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: auto;
+  color: var(--color-papel);
+  font-size: clamp(1rem, 4.7vw, 1.125rem);
+}
+.contenido {
+  padding-bottom: calc(2.5rem + var(--borde));
+}
+.perdida p {
+  max-width: 20rem;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+.perdida h2,
+.perdida a {
+  font-family: var(--font-special-elite);
+  font-weight: 700;
+}
+.perdida h2 {
+  font-size: clamp(2.75rem, min(9vw, 17svh), 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.perdida a {
+  color: var(--color-amarillo);
+  padding-block: 0.5rem; /* más lugar para tocarlos, sin separar los renglones */
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+.perdida a:hover {
+  text-decoration-thickness: 3px;
+}
+.perdida a:focus-visible {
+  outline: 3px solid;
+  outline-offset: 2px;
+}

@@ -13,10 +13,10 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 ```
 
 - `script/check.rb` must end with `0 error(s)`. It finds broken links, images and anchors (also wrong case),
-  stories that are skipped or lack a title or image, incomplete books, chapters that do not match their book's `indice`, and pictures without measures.
-  Two `WARN` lines are expected (Antágono and Pobreza, "Próximamente"): fix any other. If the build fails, the reason is above the `from …` lines.
+  stories that are skipped or lack a title or image, incomplete books, chapters that do not match their book's `indice`, pictures without measures, pages without the preview of shared links, and material without an origin.
+  Three `WARN` lines are expected (Antágono and Pobreza, "Próximamente", and the origins to confirm): fix any other. If the build fails, the reason is above the `from …` lines.
 - A YAML error in a page stops the build (`strict_front_matter` in `_config.yml`), and so does a Tailwind error: the deploy fails and the old site stays up.
-- Two workflows: `jekyll.yml` deploys, and stops only if the build fails or the stylesheet is empty; `control.yml` runs the
+- Two workflows: `jekyll.yml` deploys, and stops only if the build fails, the stylesheet is empty or some material has no origin ("Assets"); `control.yml` runs the
   check on pull requests and on `main`, and shows red without stopping the deploy.
 - `Gemfile.lock` covers macOS (Apple chip), Linux and Windows. On another system, `bundle lock --add-platform <name>`; leave it out of an unrelated commit.
 - The Node commands of `script/` install what they need the first time, in `node_modules` (ignored by git). Never run `npm install` by hand here: it removes packages.
@@ -41,9 +41,10 @@ The person who asks may not program: talk to them in plain words, in their langu
 | Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
 | Phrases at the top of `/` and `/panoramica/` | `index.html`, `panoramica.html` |
 | Styles of one page | `assets/css/<name>.css`, chosen with `estilos:` in its front matter |
-| Backgrounds | `cuadro` (`/`, `/panoramica/`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
+| Backgrounds | `cuadro` (`/`, `/panoramica/`, `404.html`) or `fondo_imagen` (books) in the front matter; see the `diseno` skill |
 | Previous / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
 | Pictures: reserved space, soft copy while loading, light copies | `_includes/imagen.html`; see "Pictures" |
+| Preview of shared links (WhatsApp, Facebook, X): picture, title, opening words | `_includes/compartir.html`, `script/compartir.mjs`; see "Shared links" |
 | One book's page: comment, chapter list, colours, background | Front matter and text of `_libros/<book>.html` |
 | Layout of all book pages | `_layouts/libro.html`, with the `.obra` styles in `_tailwind.css` |
 | Reading page of the stories and chapters | `_includes/lector.html`, filled by `_layouts/post.html` and `_layouts/lectura.html`; `assets/css/lector.css`, `assets/js/lector.js`; see the `diseno` skill |
@@ -74,14 +75,23 @@ The other pages go through `_layouts/root.html` → `default.html` → `post.htm
 3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`, and then do "Pictures" below.
 
 ### Pictures
+Every picture, in short: free and with its origin in `_data/origenes.yaml` ("Assets"); the original is never touched or overwritten; the page serves light copies of it; its space is reserved; a soft, blurred copy written inside the page shows while it loads; and it has an `alt` text in Spanish, or `alt=""` if it only decorates.
+A picture in the page follows the steps below. A painting behind the whole page is a background: see "Add a full-page background" in the `diseno` skill.
+
 Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), shows a tiny soft
 copy while loading (`previa`, written inside the page), and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
-Bring a new photo in with `node script/foto.mjs "photo.png" new-name`: upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.
-After adding or changing a picture, story image or cover, run `node script/revisar.mjs` (it runs `script/imagenes.mjs` and the check). It keeps existing copies: if you replace a file under the
+Bring a new photo in with `node script/foto.mjs "photo.png" new-name --origen 'Pintura de Raúl Vieytes'` (where it comes from, and its licence if it is not the author's; see "Assets"): upright, at most 1600 px, without its hidden data (place, camera), never over another one; it prints the address to use.
+After adding or changing a picture, story image or cover, run `node script/revisar.mjs` (it runs `script/imagenes.mjs`, `script/fondos.mjs`, `script/compartir.mjs` and the check). It keeps existing copies: if you replace a file under the
 same name, delete its copies first. Without it the page still works with the original file, and the check warns.
 The copies are 700, 1080 and up to 1400 px wide (a small picture is copied only if it is heavy). `sizes` must say the width at which the picture is really shown, margins included, or phones download more than they need.
 
 If a style crops a photo, choose the part that shows with `--lugar`, not `object-position`: it places the photo and its soft copy together.
+
+### Shared links
+`_includes/compartir.html` writes the preview tags of every page except `404.html`. The words are always the author's, never written for the preview: the first 200 letters of a story or chapter
+(without headings or epigraph), the blurb of a book, the phrase of `/` and `/panoramica/`. The picture is the story's `image`, the book's `tapa`, or `compartir:` in the front matter of the other pages.
+`script/compartir.mjs`, run by `script/revisar.mjs`, makes its 1200x630 JPG in `assets/img/compartir/`: covers and photos whole, paintings filling it. So a new story, book or cover needs no extra step, and the check fails if the JPG is missing.
+It keeps the ones that exist: if you replace a picture under the same name, delete its JPG first. The apps remember a preview for days: a link already shared may go on showing the old one.
 
 ### Add a story
 `script/cuento.mjs` makes the file from the author's document (steps in the `agregar-cuento` skill). What it writes, in `_posts/YYYY-MM-DD-slug.md`:
@@ -164,5 +174,8 @@ Run the check, then look at each page you touched in a browser at phone and desk
 Merge pull requests into `main` with a squash merge.
 
 ## Assets
-Use only free material: the author's own work, or fonts, images and code under a free licence. Nothing paid, and nothing
-of unknown origin. Not the author's: `avatar-raul.svg` (see `/linktree` in the `diseno` skill) and `no-encontrada.jpg`, the dog of `404.html`, from Unsplash (photo 1583334506575-bd01c6b92e57, Unsplash License).
+**Everything on the site is free material: the author's own work, or pictures, fonts and code under a free licence. Nothing paid, nothing of unknown origin, nothing copied from the internet because it was there.**
+- `_data/origenes.yaml` says where each picture, font and script comes from. A new one without its line, or a page that loads something from another site, is an error in the check **and stops the deploy** (`script/licencias.rb`). Never silence it with an invented origin: ask the person, or use something else.
+- Free means that anyone may use it on a public site without paying or asking: public domain, CC0, CC BY, CC BY-SA, OFL, MIT, Apache, Unsplash. Not CC NC or ND, "free for personal use", trials, press photos or pictures from a search.
+- Fonts and code also keep their licence text beside them (`assets/fonts/LICENCIA-*.txt`).
+- "A confirmar" marks what was already here and the author still has to confirm. Do not use it for anything new.

@@ -1,12 +1,12 @@
 // Adds a story from the author's file, letter for letter: .docx, .pdf (from Google Docs), .txt or .md (pasted text, taken literally).
-//   node script/cuento.mjs --titulo "T" --texto file --imagen photo.jpg [--fecha 2026-05-25] [--banda "#5a55c8"] [--banda-texto "#241a2b"]
+//   node script/cuento.mjs --titulo "T" --texto file --imagen photo.jpg [--origen "Pintura de Raúl Vieytes"] [--fecha 2026-05-25] [--banda "#5a55c8"] [--banda-texto "#241a2b"]
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, extname } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { argumentos, entrada, guardarFoto, palabras, revisar, slug } from "./comun.mjs";
 import { esc, norm } from "./lectura/html.mjs";
 
-const { opciones: o } = argumentos(["titulo", "texto", "imagen", "fecha", "banda", "banda-texto"]);
+const { opciones: o } = argumentos(["titulo", "texto", "imagen", "origen", "fecha", "banda", "banda-texto"]);
 const titulo = o.titulo?.[0].replace(/\s+/g, " ").trim();
 for (const k of ["titulo", "texto", "imagen"]) if (!o[k]) throw Error(`--${k} is missing`);
 const avisos = [];
@@ -176,7 +176,7 @@ if (o.banda) {
   if ((a + 0.05) / (b + 0.05) < 3)
     throw Error(`the title would not read on ${o.banda[0]}: choose a darker colour, or give --banda-texto "#241a2b"`);
 }
-const imagen = await guardarFoto(o.imagen[0]);
+const imagen = await guardarFoto(o.imagen[0], undefined, o.origen?.[0]);
 const salida = `_posts/${fecha}-${s}.md`;
 if (existsSync(salida)) throw Error(`${salida} exists`);
 const extra = (k, v) => (v ? `${k}: '${v[0]}'\n` : "");

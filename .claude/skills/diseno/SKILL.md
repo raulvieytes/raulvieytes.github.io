@@ -9,10 +9,10 @@ Work from the root of the repository, on a branch of its own ("Before you push" 
 
 ## Where styles live
 - `_tailwind.css`: colours, fonts, widths, and what several pages share (navbar, cards, `.obra`, `.fondo-cuadro`). Jekyll builds `assets/css/styles.css` from it.
-- `assets/css/<name>.css`: one page's own styles. The page asks for it with `estilos: <name>` in its front matter (`inicio`, `panoramica`, `linktree`, `acerca`). These files do not go through Tailwind: plain CSS, no `@apply`.
+- `assets/css/<name>.css`: one page's own styles. The page asks for it with `estilos: <name>` in its front matter (`inicio`, `panoramica`, `linktree`, `acerca`, `no-encontrada`). These files do not go through Tailwind: plain CSS, no `@apply`.
 - `assets/css/lector.css`, `ajustes.css`: the reading pages.
 - `<style>` inside a layout only for values that come from the front matter (`libro.html`, `lector.html`, `fondo-cuadro.html`). Keep it before the content, or the page jumps while loading.
-- `assets/js/navegacion.js`, on every page: previous/next without reloading, and backgrounds asked for in advance.
+- `assets/js/navegacion.js`, on every page: previous/next without reloading and with the ← → keys (any link with `rel="prev"` or `rel="next"` in `.libro-nav` or `.lector-nav`), and backgrounds asked for in advance.
 
 ## Fonts
 Files and licences are in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `literata.woff2` and its italic are cut to optical sizes 12 to 72 and weights 400 to 800 (`subset-font` from npm, `variationAxes`): lighter, and almost nothing here is smaller than 12 px. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata`. The name (navbar, `/linktree`) is in Lacquer, `font-lacquer`: shown in lower case with CSS, and the file has only the letters of the name, so for any other text subset it again from the full font.
@@ -24,11 +24,19 @@ them, from `cuadro` and `cuadro_color` in the front matter of the page. They are
 the painting was enlarged and cleaned, and 600 rows of texture from its own top strip were added above, so that the painted symbols fall **below** the phrase instead of behind it. The original `cuadro-*` files are untouched.
 
 - `.fondo-cuadro` in `_tailwind.css` places the image; its numbers (892, 1076, 3079 x 3080, at the scale of the original painting) are the position of the symbols in it.
+- `404.html` uses the same include with `cuadro: rostro`, the whole painting, and places it in `assets/css/no-encontrada.css`.
 - Each page sets `--simbolos` (`assets/css/inicio.css`, `panoramica.css`), the height where the symbols start. If a phrase, its size or the navbar changes, adjust it.
 - `.bajo-simbolos` leaves the gap for the symbols above the first card.
 - For a new image: AVIF with 4:4:4 colour, quality 50 to 60 (WebP and ordinary JPEG smear the purple lettering), under about
   1 MB. The names come from `cuadro` in the front matter (`fondo-<cuadro>-ancho-hd` and `-alto-hd`, each `.avif` and `.webp`). For a new name: change `cuadro` and `cuadro_color` (its main colour), rename the entry in `script/fondos.mjs`, run it with that name and delete the old files. `sips` cannot make AVIF 4:4:4; use
   `sharp` or `avifenc`. Then look at the header, the menu and the phrases, which sit directly on the painting.
+
+## Add a full-page background
+For a painting that covers the screen as it is, like the face of `404.html`:
+1. Add its name and original to `ENTEROS` in `script/fondos.mjs` and run `node script/fondos.mjs <name>`. It writes `fondo-<name>-ancho-hd` (2400 px wide), `-alto-hd` (1800, upright screens) and `-movil` (1300, phones), each in AVIF and WebP, and the soft copy in `_data/fondos.yaml`. Each AVIF should stay under about 1 MB.
+2. Add `"img/fondo-<name>-*"` to `_data/origenes.yaml`.
+3. In the page: `cuadro: <name>`, `cuadro_color` (its average colour, seen before anything loads) and `<div class="fondo-cuadro"></div>`.
+4. In the page's stylesheet, set `background-size` and `background-position` on `body .fondo-cuadro`, one value each, so the painting and its soft copy fall in the same place. If there is text on top, darken that part with `.fondo-cuadro::after`: 4.5:1 for text, 3:1 for big titles.
 
 ## Fast backgrounds
 They all show at once a tiny copy written inside the page (`_data/fondos.yaml`), until the real one covers it. On `/`, `/panoramica/` and Anotaciones, phones get a lighter file (`-movil`, `fondo_movil` in a book), never narrower than their screen: the painting would grow.
@@ -43,7 +51,7 @@ Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lect
 padding to its outer block.
 The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
 of their own. `--aire-pie` is 5rem below 64rem, between the last card and the end of the page or the navigation bar, and 3rem above that.
-The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book pages (1.5rem above from 64rem up; below that width `.contenido` also leaves room for the navigation bar) and the reading pages (no gaps). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book pages (1.5rem above from 64rem up; below that width `.contenido` also leaves room for the navigation bar) and the reading pages (no gaps). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/`, `/panoramica/` and `404.html` by the same amount.
 
 ## Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so

@@ -48,5 +48,12 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     pasar(a.href, true);
 });
+// Las flechas ← y → del teclado hacen lo mismo que esos botones. No si se usan para otra cosa: en un control, con Aa o el índice abiertos, con otra tecla o con la página agrandada
+document.addEventListener("keydown", (e) => {
+    const rel = { ArrowLeft: "prev", ArrowRight: "next" }[e.key];
+    if (!rel || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest?.("input, select, textarea, [contenteditable]") || document.querySelector(":popover-open") || visualViewport?.scale > 1) return;
+    document.querySelector(`:is(.libro-nav, .lector-nav) [rel="${rel}"]`)?.click();
+});
 // Si ya se ve esa página, solo se cancela el pedido que esté en camino
 addEventListener("popstate", (e) => (location.pathname === visible ? pedido++ : pasar(location.href, false, e.state?.y)));
