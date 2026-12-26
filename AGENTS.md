@@ -40,7 +40,8 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
 **`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
-previous/next. `libros.html` only redirects the old address `/libros` to `/`; its older versions of some blurbs are in the git history.
+previous/next. Antágono and Pobreza have placeholder covers
+(`tapa-provisoria-*.webp`): when the real cover arrives, change `tapa` and delete them. `libros.html` only redirects the old address `/libros` to `/`; its older versions of some blurbs are in the git history.
 Everything else goes through `_layouts/root.html` → `default.html` → `post.html`, `libro.html` or `about.html`.
 
 ## Recipes
