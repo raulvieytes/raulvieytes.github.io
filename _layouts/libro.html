@@ -16,7 +16,7 @@ layout: default
   }
 </style>
 {% if page.fondo_imagen %}<div class="obra-fondo" style="background: {{ page.fondo_lugar | default: 'center' }} / {{ page.mosaico | default: 'cover' }} url('{{ page.fondo_imagen }}')"></div>{% endif %}
-{% assign comentario = content | strip %}{% assign primero = page.indice.first %}
+{% assign comentario = content | strip %}
 <article class="obra"{% if page.ancho_numero %} style="--num: {{ page.ancho_numero }}"{% endif %}>
   <div class="obra-lado">
     <section class="obra-ficha">
@@ -25,7 +25,7 @@ layout: default
       {% if comentario != '' %}<div class="obra-comentario"{% if comentario.size > 500 %} tabindex="0" role="region" aria-label="Comentario"{% endif %}>{{ comentario }}</div>{% endif %}
     </section>
   </div>
-  <section class="obra-cuerpo" aria-label="{{ primero.titulo | default: page.title }}">
+  <section class="obra-cuerpo" aria-label="Índice">
     {% for parte in page.indice %}
     {% if parte.titulo %}<h2 class="obra-banda">{{ parte.titulo }}</h2>{% endif %}
     <ul class="obra-lista">

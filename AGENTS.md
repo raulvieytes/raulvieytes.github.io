@@ -155,6 +155,8 @@ the letters, which these fonts draw off-centre.
 Books and stories share one design (`.obra`): title in a coloured band. From 64rem up the page fits the screen and does not scroll (`--alto`): title and
 comment (or painting) on the left, chapters (or text) on the right with previous/next under them, and long content scrolls inside its card.
 Below 64rem everything is stacked and the page scrolls.
+Same labels in every book: chapters are numbered `1.` (never "Capítulo 1:"; introductions, epilogues and bibliographies have no number), and the index opens with a
+heading in sentence case, without a colon (`Índice de capítulos`). Headings and titles taken from the book keep its own capitals.
 Text is justified and hyphenated; stories fill the width on phones and their painting is never cropped. Chapter PDFs open in the same tab.
 A book's cover fills the whole page behind the cards (`fondo_imagen`): repeated if it is a small portrait (`mosaico`), or a `fondo-*.webp`
 made from the cover (Kelper: only the lettering; Anotaciones: the part without lettering). There the navbar gets a stronger background.

@@ -468,7 +468,7 @@ h1.obra-banda {
     grid-area: 1 / 2;
     display: block;
     height: auto;
-    padding-inline: 0.25rem;
+    padding: 1rem 0.25rem 0.8rem; /* alto para el dedo */
     text-align: center;
 }
 @media (width < 64rem) {
@@ -567,6 +567,10 @@ h1.obra-banda {
     }
     .obra-cuerpo {
         grid-area: 1 / 2;
+        scroll-padding-block: 4.5rem 3rem; /* con el teclado, el capítulo elegido no queda debajo del título ni del desvanecido */
+    }
+    .obra-lista:last-of-type li:last-child { /* si el índice es corto, la lista también termina con una línea */
+        border-bottom: 1px solid rgb(36 26 43 / 0.12);
     }
     .obra-cuadro { /* centrado en lo que queda de la tarjeta, como en un marco */
         max-width: calc(100% - 2rem);
@@ -628,7 +632,7 @@ h1.obra-banda {
     }
     .libro-nav a {
         justify-content: start;
-        padding: 0.8rem 1.5rem 0.4rem;
+        padding: 0.8rem 1.75rem 0.4rem;
         font-size: 0.9375rem;
     }
     .libro-nav small {
@@ -640,7 +644,7 @@ h1.obra-banda {
     }
     .libro-nav .libro-nav-catalogo {
         grid-area: 2 / 1 / 3 / 3;
-        padding: 0.75rem 1.5rem 0.55rem;
+        padding: 0.75rem 1.75rem 0.55rem;
         font-size: 0.9375rem;
         border-top: 1px solid rgb(36 26 43 / 0.12);
     }
