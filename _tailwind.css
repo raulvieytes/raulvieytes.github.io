@@ -6,7 +6,7 @@
     font-family: "Yuji Boku";
     font-style: normal;
     font-weight: 400;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/yuji-boku.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -15,7 +15,7 @@
     font-family: "Special Elite";
     font-style: normal;
     font-weight: 400;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/special-elite-latin-ext.woff2") format("woff2");
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -24,7 +24,7 @@
     font-family: "Special Elite";
     font-style: normal;
     font-weight: 400;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/special-elite.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -33,7 +33,7 @@
     font-family: "Literata";
     font-style: italic;
     font-weight: 400 800;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/literata-cursiva-greek.woff2") format("woff2");
     unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
@@ -42,7 +42,7 @@
     font-family: "Literata";
     font-style: italic;
     font-weight: 400 800;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/literata-cursiva-latin-ext.woff2") format("woff2");
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -51,7 +51,7 @@
     font-family: "Literata";
     font-style: italic;
     font-weight: 400 800;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/literata-cursiva.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -60,7 +60,7 @@
     font-family: "Literata";
     font-style: normal;
     font-weight: 400 800;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/literata-greek.woff2") format("woff2");
     unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
@@ -69,7 +69,7 @@
     font-family: "Literata";
     font-style: normal;
     font-weight: 400 800;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/literata-latin-ext.woff2") format("woff2");
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -78,7 +78,7 @@
     font-family: "Literata";
     font-style: normal;
     font-weight: 400 800;
-    font-display: swap;
+    font-display: block;
     src: url("/assets/fonts/literata.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -93,7 +93,7 @@
 /* Colores del sitio. En clases: bg-violeta, text-tinta. En <style>: var(--color-violeta).
    static: se publican todos, porque las páginas los usan desde sus propios <style>. */
 @theme static {
-    --color-tinta: #241a2b; /* menú y pie */
+    --color-tinta: #241a2b; /* textos y menú */
     --color-noche: #3d1440; /* página actual en el menú */
     --color-violeta: #833085; /* tarjetas de libros, página actual en el menú del celular */
     --color-amarillo: #facc15; /* enlaces sobre violeta */
@@ -104,17 +104,18 @@
     --color-barra: #efe8d0; /* menú */
 }
 
-/* Anchos del sitio: uno para todo (menú, contenido y pie) y uno para leer. Ver AGENTS.md */
+/* Anchos del sitio: uno para todo (menú y contenido) y uno para leer. Ver AGENTS.md */
 :root {
     --ancho: 72rem; /* columna de todas las páginas, con sus márgenes */
     --margen: 1.5rem; /* margen a cada costado */
     --aire-menu: 2rem; /* entre el menú y el contenido; más en escritorio */
-    --aire-pie: 3rem; /* entre el contenido y el pie, igual en todas las páginas */
+    --aire-pie: 1.5rem; /* debajo del contenido, igual en todas las páginas; más en escritorio */
     --lectura: 48rem; /* tarjetas de texto largo: unas 70 letras por renglón */
 }
 @media (width >= 48rem) {
     :root {
         --aire-menu: 3rem;
+        --aire-pie: 3rem;
     }
 }
 .columna {
@@ -179,12 +180,6 @@ html {
     padding: 1rem var(--margen);
     color: var(--color-tinta);
     white-space: nowrap;
-}
-.pie {
-    padding-block: 1.9rem; /* en escritorio queda del mismo alto que la barra */
-}
-.pie p {
-    transform: translateY(2.25px); /* centra las letras: Special Elite deja más aire abajo */
 }
 .barra::before {
     content: "";
@@ -261,7 +256,7 @@ html {
     }
 }
 
-/* Cuadro de fondo de /, /libros y /panoramica/. Los símbolos pintados quedan siempre a la altura --simbolos
+/* Cuadro de fondo de / y /panoramica/. Los símbolos pintados quedan siempre a la altura --simbolos
    (cada página la fija justo debajo de su frase) y el cuadro cubre toda la pantalla.
    Las cifras salen de la imagen: 3079 x 3080, símbolos entre las filas 892 y 1076.
    Fijo con position: fixed; background-attachment: fixed falla en iPhone. */
@@ -287,4 +282,379 @@ html {
 }
 .bajo-simbolos {
   margin-top: calc(var(--simbolos-alto) + 0.75rem); /* deja ver los símbolos entre la frase y las tarjetas */
+}
+
+/* Fotos: mientras cargan, su lugar late con el color de cada una. Ver _includes/imagen.html */
+.carga {
+    background-color: var(--tono, var(--color-arena));
+    animation: carga 0.9s ease-in-out infinite alternate;
+}
+.carga.cargada {
+    animation: none;
+}
+@keyframes carga {
+    to {
+        background-color: color-mix(in srgb, var(--tono, var(--color-arena)) 65%, white);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .carga {
+        animation: none;
+    }
+}
+
+/* Páginas de una obra: los libros (_layouts/libro.html) y los cuentos (_layouts/post.html).
+   A la izquierda (.obra-lado) título y comentario, o título y cuadro; a la derecha (.obra-cuerpo) el índice o el texto.
+   Colores, en cada página: --fondo, --acento (enlaces), --banda y --banda-texto (títulos). */
+body:has(.obra) {
+    background-color: var(--fondo);
+    color: var(--color-tinta);
+}
+.obra-fondo {
+    position: fixed; /* background-attachment: fixed falla en iPhone */
+    inset: 0;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+}
+/* Sobre un fondo ilustrado, el menú necesita más color detrás para leerse */
+body:has(.obra-fondo) .barra:not(:has([aria-expanded="true"]))::before {
+    background: color-mix(in srgb, var(--color-barra) 70%, transparent);
+}
+.obra {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: var(--lectura);
+    margin-inline: auto;
+}
+.obra a:focus-visible {
+    outline: 3px solid var(--color-violeta);
+    outline-offset: -3px;
+}
+.obra-ficha,
+.obra-cuerpo {
+    overflow: hidden;
+    border-radius: 4px;
+    background: white;
+    box-shadow: 0 4px 20px rgb(36 26 43 / 0.15);
+}
+.obra-cuerpo {
+    min-width: 0;
+    scroll-margin-top: 6rem;
+}
+.obra-banda {
+    padding: 1.5rem 1.25rem 1.2rem; /* Special Elite deja más aire abajo */
+    background: var(--banda);
+    color: var(--banda-texto);
+    font-family: var(--font-special-elite);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+h1.obra-banda {
+    padding-block: 1.4rem 1.05rem; /* con un renglón, del mismo alto que la banda del índice */
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+.obra-autor {
+    padding: 1rem 1.25rem 0;
+    font-style: italic;
+}
+.obra-comentario {
+    padding: 1rem 1.25rem 1.25rem;
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.65;
+    text-align: justify;
+    hyphens: auto;
+}
+.obra-comentario img {
+    width: 100%;
+    margin-top: 1.25rem;
+    border-radius: 2px;
+}
+
+/* Índice: un renglón por capítulo, de borde a borde, y se toca el renglón entero */
+.obra-lista li:not(:last-child) {
+    border-bottom: 1px solid rgb(36 26 43 / 0.12);
+}
+.obra-lista a {
+    display: grid;
+    grid-template-columns: var(--num, 0) minmax(0, 1fr);
+    align-items: baseline;
+    padding: 0.7rem 1.25rem;
+    color: var(--acento);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+.obra-lista a:hover {
+    background: color-mix(in srgb, var(--acento) 12%, transparent);
+}
+.obra-lista span:last-child {
+    grid-column: 2;
+}
+.obra-num {
+    color: #5d5563;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Cuentos: el cuadro siempre entero */
+.obra-cuadro {
+    width: min(100%, var(--cuadro-alto) * var(--proporcion, 1));
+    height: auto;
+    margin-inline: auto;
+}
+.obra-cuento {
+    --cuadro-alto: 65svh;
+}
+.obra-texto {
+    padding: 1.5rem var(--margen) 2rem;
+    font-size: 1.125rem;
+    text-align: justify;
+    hyphens: auto;
+}
+.obra-texto p {
+    margin-bottom: 0 !important;
+    line-height: 1.7 !important;
+    text-indent: 2.5em !important;
+}
+.obra-texto div {
+    hyphens: none; /* el epígrafe trae sus propios cortes de renglón */
+}
+
+/* Anterior, volver y siguiente, siempre en el mismo lugar: abajo de la pantalla en el celular (sin los títulos),
+   abajo de la columna derecha en escritorio. Ver _includes/libro-nav.html */
+.libro-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 3.25rem;
+    margin-inline: calc(-1 * var(--margen));
+    background: white;
+    box-shadow: 0 -2px 12px rgb(36 26 43 / 0.2);
+    font-family: var(--font-special-elite);
+    line-height: 1.3;
+}
+.libro-nav a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 0.2rem 1rem 0;
+    color: var(--color-violeta);
+}
+.libro-nav a:hover {
+    background: color-mix(in srgb, var(--color-violeta) 8%, white);
+}
+.libro-nav small,
+.libro-nav-catalogo {
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+.libro-nav [rel="prev"] {
+    grid-area: 1 / 1;
+}
+.libro-nav [rel="next"] {
+    grid-area: 1 / 3;
+    text-align: right;
+}
+.libro-nav .libro-nav-catalogo {
+    grid-area: 1 / 2;
+    display: block;
+    height: auto;
+    padding-inline: 0.25rem;
+    text-align: center;
+}
+@media (width < 64rem) {
+    :root:has(.obra) {
+        --aire-pie: 0rem; /* la navegación llega hasta abajo */
+    }
+    .obra {
+        flex: 1;
+        grid-template-rows: auto 1fr auto;
+    }
+    .obra-cuerpo {
+        align-self: start;
+    }
+    .libro-nav-titulo,
+    .libro-nav-catalogo span { /* solo para lectores de pantalla */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .libro-nav-catalogo::first-letter {
+        text-transform: uppercase;
+    }
+}
+
+@media (width < 40rem) {
+    /* Cuentos en el celular: de borde a borde, como Acerca de mí */
+    :root:has(.obra-cuento) {
+        --aire-menu: 0rem;
+    }
+    .obra-cuento {
+        row-gap: 0;
+    }
+    .obra-cuento :is(.obra-ficha, .obra-cuerpo) {
+        margin-inline: calc(-1 * var(--margen));
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+@media (width >= 40rem) {
+    .obra-banda,
+    .obra-autor,
+    .obra-comentario,
+    .obra-lista a {
+        padding-inline: 1.75rem;
+    }
+    .obra-comentario {
+        padding-block: 1.5rem 1.75rem;
+    }
+    .obra-autor + .obra-comentario {
+        padding-top: 0.75rem;
+    }
+    .obra-texto {
+        padding: 2.5rem;
+    }
+}
+/* Escritorio: la página entra en la pantalla y no se desplaza; el comentario, el índice y el texto pasan
+   adentro de su tarjeta. La navegación queda siempre a la vista, debajo de la tarjeta derecha */
+@media (width >= 64rem) {
+    :root:has(.obra) {
+        --aire-menu: 1.5rem;
+        --aire-pie: 1.5rem;
+    }
+    .obra {
+        --alto: max(26rem, 100dvh - 8.3rem); /* la pantalla menos el menú y el aire */
+        grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) 7.6rem; /* 7.6rem: la navegación, siempre del mismo alto */
+        gap: 1.5rem 2rem;
+        height: var(--alto);
+        max-width: none;
+    }
+    .obra-cuento {
+        --cuadro-alto: calc(var(--alto) - 8.2rem); /* 8.2rem: título de dos renglones y margen del cuadro */
+    }
+    .obra-lado {
+        grid-area: 1 / 1 / 3 / 2;
+        min-height: 0;
+    }
+    .obra-ficha {
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* las dos columnas terminan a la misma altura */
+    }
+    .obra-ficha > * {
+        flex: none;
+    }
+    .obra-ficha > .obra-comentario {
+        flex: 0 1 auto;
+        min-height: 0;
+        padding-bottom: 0;
+    }
+    .obra-cuerpo {
+        grid-area: 1 / 2;
+    }
+    .obra-cuadro { /* centrado en lo que queda de la tarjeta, como en un marco */
+        max-width: calc(100% - 2rem);
+        margin-block: auto;
+    }
+    .obra-comentario,
+    .obra-cuerpo {
+        overflow-y: auto;
+        scrollbar-color: var(--acento) transparent;
+        scrollbar-width: thin;
+    }
+    .obra-cuerpo .obra-banda { /* el título de cada parte queda arriba mientras pasan sus capítulos */
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+    .obra-texto {
+        padding-bottom: 0;
+    }
+    /* El texto se desvanece abajo mientras quede por leer; al final, esta franja es el margen de la tarjeta */
+    .obra-comentario::after,
+    .obra-texto::after {
+        content: "";
+        display: block;
+        position: sticky;
+        bottom: 0;
+        height: 1.75rem;
+        background: linear-gradient(rgb(255 255 255 / 0), white 85%);
+        pointer-events: none;
+    }
+    /* En el índice no hay margen: el mismo desvanecido va encima de la lista y se va al llegar al último capítulo */
+    .obra-cuerpo:not(.obra-texto)::after {
+        content: "";
+        display: block;
+        position: sticky;
+        bottom: 0;
+        height: 3rem;
+        margin-top: -3rem;
+        background: linear-gradient(rgb(255 255 255 / 0), white 90%);
+        opacity: 0;
+        pointer-events: none;
+        animation: queda-indice linear;
+        animation-timeline: scroll();
+    }
+    :is(.obra-comentario, .obra-cuerpo):focus-visible {
+        outline: 3px solid var(--color-violeta);
+        outline-offset: -3px;
+    }
+    .obra .libro-nav {
+        position: static;
+        grid-area: 2 / 2;
+        grid-template: 1fr auto / 1fr 1fr;
+        align-items: stretch;
+        height: auto;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 4px;
+        box-shadow: 0 4px 20px rgb(36 26 43 / 0.15);
+    }
+    .libro-nav a {
+        justify-content: start;
+        padding: 0.8rem 1.5rem 0.4rem;
+        font-size: 0.9375rem;
+    }
+    .libro-nav small {
+        color: #5d5563;
+        font-size: 0.8rem;
+    }
+    .libro-nav [rel="next"] {
+        grid-area: 1 / 2;
+    }
+    .libro-nav .libro-nav-catalogo {
+        grid-area: 2 / 1 / 3 / 3;
+        padding: 0.75rem 1.5rem 0.55rem;
+        font-size: 0.9375rem;
+        border-top: 1px solid rgb(36 26 43 / 0.12);
+    }
+    .libro-nav-titulo {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        text-wrap: balance;
+    }
+}
+@keyframes queda-indice {
+    0%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@media (width < 22.5rem) {
+    .libro-nav a {
+        padding-inline: 0.7rem;
+    }
 }

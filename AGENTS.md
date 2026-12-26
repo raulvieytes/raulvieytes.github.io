@@ -13,7 +13,7 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 ```
 
 - `script/check.rb` must end with `0 error(s)`. It finds broken links, images and anchors (also wrong case),
-  stories that are skipped or lack a title or image, and differences between the two book lists.
+  stories that are skipped or lack a title or image, incomplete books, and pictures without measures.
   Its `WARN` lines are known problems. If the build fails, the reason is above the `from …` lines.
 - `jekyll build` without `--strict_front_matter` hides YAML errors: exit code 0, and the story is published
   with no title and today's date. CI builds with it, so a YAML error stops the deploy and the old site stays up.
@@ -26,32 +26,38 @@ bundle exec ruby script/check.rb        # strict build in a temp dir + checks; r
 
 | To change | Edit |
 | --- | --- |
-| Book list: blurbs, covers, order, links | `index.html` (`/`) **and** `libros.html` (`/libros`) |
-| One book's page and its chapter list | `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
+| Book list: blurbs, covers, order, links | `_data/books.yaml`; `index.html` generates the list |
+| Previous / catalogue / next at the foot of a book | `_includes/libro-nav.html`; the order comes from `_data/books.yaml` |
+| Pictures: reserved space, waiting colour, light copies | `_includes/imagen.html`; see "Pictures" |
+| One book's page: comment, chapter list, colours, background | Front matter and text of `kelper.html`, `belgrano.html`, `lafinur.html`, `hotel-mastoraba.html`, `historias.html`, `anotaciones.html`, `fritikos.html` |
+| Layout of all book pages; of all story pages | `_layouts/libro.html`; `_layouts/post.html`. Both use the `.obra` styles in `_tailwind.css` |
 | Chapter PDFs | `assets/pdf/<book>/` |
 | Stories, and their grid at `/panoramica/` | `_posts/YYYY-MM-DD-slug.md`; `panoramica.html` generates the grid |
 | About page | `about.md` (text), `_layouts/about.html` (photo, styles) |
-| Navbar, phone menu, footer | `_includes/header.html`, `navigation.html`, `footer.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
+| Navbar, phone menu (the site has no footer) | `_includes/header.html`, `navigation.html`; styles in `_tailwind.css`; links in `_data/navigation.yaml` |
 | Colours | `@theme static` in `_tailwind.css`; see "Colours" |
-| Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the three main ones. Pages use the classes `font-special-elite`, `font-literata` |
+| Fonts | Files and licences in `assets/fonts/`; `@font-face` and names in `_tailwind.css`; `_layouts/root.html` preloads the main ones. `font-display: block`, so that text never shows first in another font. Pages use the classes `font-special-elite`, `font-literata` |
 | Icons | `favicon.ico`, `apple-touch-icon.png`, both made from `assets/img/sello-rv-alpha.png` (2.9 MB: pages use `sello-rv-chico.png`) |
 
-**`index.html` and `libros.html` are two hand-written copies of the book list**, with the same books in the same order.
-`index.html` is the current one; `libros.html` has older text for some books and one older cover. Put every change in both.
-Do not copy text from `libros.html` to `index.html`. Their background and card styles are shared: `_includes/catalogo-estilos.html`.
-
-**`_data/books.yaml` is not used by any page**: editing it changes nothing on the site.
-Everything else goes through `_layouts/root.html` → `default.html` → `post.html` or `about.html`.
+**`_data/books.yaml` is the only list of books.** A book without `url` shows "Próximamente" instead of a link and is skipped by
+previous/next. `libros.html` only redirects the old address `/libros` to `/`; its older versions of some blurbs are in the git history.
+Everything else goes through `_layouts/root.html` → `default.html` → `post.html`, `libro.html` or `about.html`.
 
 ## Recipes
 
 ### Change a blurb or replace a cover
-1. `grep -n "Book title" index.html libros.html` and edit the block in both files. The old text may differ
-   between them. The book's own page has a separate, longer text: leave it unless asked.
+1. Edit the book in `_data/books.yaml` (single quotes; write `'` inside as `''`). The book's own page has a separate, longer
+   text: leave it unless asked.
 2. Never overwrite a `cuadro…` image: they are paintings shared by stories, covers and backgrounds. Add a new
    file and change the references. To see who uses one: `grep -rn --exclude-dir=.git --exclude-dir=_site "name.jpg" .`
-3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`. Cover `<img>` tags carry `width` and `height` (the
-   file's own pixel size) and, from the third book on, `loading="lazy"`: update the numbers with the file.
+3. Use `/assets/img/…` paths, never `raw.githubusercontent.com`, and then do "Pictures" below.
+
+### Pictures
+Show every photo with `{% include imagen.html src="/assets/img/x.jpg" alt="…" sizes="…" %}`. It reserves the space (no jumps), pulses in the
+picture's average colour while loading, and serves WebP copies from `assets/img/chicas/`. All that comes from `_data/imagenes.yaml`.
+After adding or changing a picture, story image or cover, run (Node needed only here):
+`npm install --no-save --no-package-lock sharp && node script/imagenes.mjs`. It keeps existing copies: if you replace a file under the
+same name, delete its copies first. Without it the page still works with the original file, and the check warns.
 
 ### Add a story
 1. Create `_posts/YYYY-MM-DD-slug.md`, lower case, no accents, not a future date:
@@ -61,6 +67,7 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
    layout: post
    author: Raúl Vieytes
    image: /assets/img/nombre.jpg
+   banda: '#d0246f'   # title colour, from the painting; optional
    ---
    ```
 2. Quote the title (a `:` breaks YAML otherwise). `image` is required. The first paragraph is the grid card's text.
@@ -70,17 +77,16 @@ Everything else goes through `_layouts/root.html` → `default.html` → `post.h
 
 ### Add a book
 1. PDFs in `assets/pdf/<slug>/`, cover (portrait) in `assets/img/`.
-2. Copy `anotaciones.html` to `<slug>.html`. Change `permalink: /<slug>/`, `title`, the `secciones` list
-   (`titulo` + `pdf`), the PDF folder in the link, the `<h1>` and the text.
-3. In `index.html` **and** `libros.html`, copy the Lafinur block, from its `<!-- Fila limpia del libro` comment to
-   the next one (keep that comment: the check uses it). Change title, blurb, `href`, `src` and `alt`. Same position
-   in both; if you were not told where, put it before Antágono, the first of the two unfinished books.
+2. Copy `anotaciones.html` to `<slug>.html` and change its front matter (fields explained in `_layouts/libro.html`) and the text below it,
+   which is the author's comment (may be empty). Never put HTML layout or `<style>` in a book page: change the layout for all of them.
+3. Add the book to `_data/books.yaml`, with `url` equal to the permalink. If you were not told where, put it before Antágono, the
+   first of the two unfinished books. Then do "Pictures" for the cover.
 
 ### Rename a menu item
 `_data/navigation.yaml`, and the `title:` of the page itself. The current page is marked by comparing `page.url` with `url:`
 in `_includes/navigation.html`, so keep both equal. `linktree.html` has its own labels.
 
-### Change the backgrounds of `/`, `/libros` and `/panoramica/`
+### Change the backgrounds of `/` and `/panoramica/`
 Files: `fondo-libros-*` (from `cuadro-25.jpg`) and `fondo-pano-*` (from `cuadro-9.jpg`), each as `ancho-hd` (3840 px wide) and `alto-hd`
 (1860 px wide, the middle 60% of the width, for screens of 3:4 or narrower), in AVIF with a WebP fallback. They are not plain crops:
 the painted part (rows 0 to 2480) was cleaned with Real-ESRGAN (halved first, then x4, which removes the blur of the original), and 600 rows of texture taken from the painting's own top strip were
@@ -99,7 +105,7 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
 
 | Name | Value | Used for | Text that reads well on it |
 | --- | --- | --- | --- |
-| `tinta` | `#241a2b` | menu and footer text | `papel`, `crema` |
+| `tinta` | `#241a2b` | text and menu | `papel`, `crema` |
 | `noche` | `#3d1440` | current page in the menu | `papel`, `amarillo` |
 | `violeta` | `#833085` | book cards; current page in the phone menu | white, `papel`, `amarillo` |
 | `amarillo` | `#facc15` | links on `violeta` | `tinta`, `noche` |
@@ -112,14 +118,14 @@ Defined once, in `@theme static` in `_tailwind.css`. Use them as classes (`bg-vi
 - Reuse one of these before adding a colour. Never put `amarillo` or `crema` on a light background, nor grey text on a painting.
 - **The author chose the colours of the content; do not "improve" them**, even where contrast is low: the white and yellow
   phrases on `/`, the colour-changing words (`.texto-colores`), and each book page's own palette (teal in Fríticos and
-  Mastoraba, light blue in Belgrano, the rainbow in Lafinur). Those stay as literal values in their page.
+  Mastoraba, light blue in Belgrano, the rainbow in Lafinur). Those stay as literal values in the front matter of their page.
 
 ### Widths
-Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content, footer) and `--lectura` (48rem: cards with long text, class
+Two only, set in `_tailwind.css`: `--ancho` (72rem: navbar, content) and `--lectura` (48rem: cards with long text, class
 `lectura`). `default.html` already gives the column and its side margin, so a page never adds `container`, `max-w-…` or side
 padding to its outer block. For a background from edge to edge, put `a-sangre` on that block.
-The gaps between navbar, content and footer are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
-of their own. The one exception is Acerca de mí on phones, which sets both to 0 so photo and card touch navbar and footer. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
+The gaps above and below the content are `--aire-menu` and `--aire-pie` on every page: pages add no top or bottom padding
+of their own. The exceptions: Acerca de mí (0 on phones; from tablet up 1.5rem above, the usual 3rem below) and the book and story pages (1.5rem from 64rem up; stories, no top gap on phones). Their `--alto` depends on it. If `--aire-menu` changes, adjust `--simbolos` on `/` and `/panoramica/` by the same amount.
 
 ### Cards of Libros and Panorámica
 Title, text and link share the classes `ficha-titulo`, `ficha-texto` and `ficha-enlace` (`_tailwind.css`); change them there so
@@ -139,16 +145,22 @@ the letters, which these fonts draw off-centre.
 `about.md` (twice on one line) and `email:` in `_config.yml`, which feeds `/linktree` and is still a placeholder.
 
 ## Traps
-- **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. `/libros/` works locally and is a
-  404 live: link to `/libros`. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
+- **GitHub Pages is stricter than `jekyll serve`.** File names are case-sensitive there. Book pages take the final slash (`/lafinur/`; Kelper and Belgrano are under `/libros/`).
 - Any new file in the root is published unless it starts with `_` or `.`, or is in `exclude:` in `_config.yml`. That list
   replaces Jekyll's defaults, so keep `Gemfile`, `Gemfile.lock`, `node_modules` and `vendor` in it.
 - Git keeps every version of an image or PDF for ever. Shrink images over 1600 px first (macOS):
   `sips -Z 1600 -s formatOptions 75 in.jpg --out assets/img/nombre.jpg`. No spaces or capitals in new names.
 
 ## Reading pages
-Story text (`.cuerpo-del-cuento`) is justified and hyphenated, 18 px on phones, where the white card fills the width. The rules
-are repeated in `_layouts/post.html`, `historias.html` and `anotaciones.html`. Chapter PDFs open in the same tab.
+Books and stories share one design (`.obra`): title in a coloured band. From 64rem up the page fits the screen and does not scroll (`--alto`): title and
+comment (or painting) on the left, chapters (or text) on the right with previous/next under them, and long content scrolls inside its card.
+Below 64rem everything is stacked and the page scrolls.
+Text is justified and hyphenated; stories fill the width on phones and their painting is never cropped. Chapter PDFs open in the same tab.
+A book's cover fills the whole page behind the cards (`fondo_imagen`): repeated if it is a small portrait (`mosaico`), or a `fondo-*.webp`
+made from the cover (Kelper: only the lettering; Anotaciones: the part without lettering). There the navbar gets a stronger background.
+Previous, catalogue and next (`.libro-nav`) always sit in the same place: a bar at the bottom of the screen below 64rem, the bottom of the right
+column above that, with a fixed height. Each story's title colour is `banda` (and `banda_texto` if white does not read on it) in its front matter,
+taken from its painting; without it, `violeta`. No shadows to hint at scrolling: use the white fade.
 
 Keep a page's `<style>` before its content, and fonts on the site itself (not Google Fonts): either one moved makes the text
 jump while loading.
@@ -160,7 +172,7 @@ jump while loading.
   a suspected typo instead of fixing it, and ask for a missing blurb instead of writing one.
 
 ## Before you push
-Run the check, then look at each page you touched in a browser at phone and desktop width, and at both `/` and `/libros`.
+Run the check, then look at each page you touched in a browser at phone and desktop width, and follow the previous/next links if you touched a book.
 Merge pull requests into `main` with a squash merge.
 
 ## Assets

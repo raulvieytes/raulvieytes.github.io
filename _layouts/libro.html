@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% comment %}
+  Página de un libro. Todo sale del encabezado de cada página:
+  title (o titulo, si se escribe distinto), autor, carpeta (de los PDF), ancho_numero,
+  indice (lista de titulo + capitulos: numero, titulo, pdf) y colores: fondo; fondo_imagen, si lleva (con mosaico, si se repite), fondo_lugar,
+  acento, banda, banda_texto. El comentario es el texto de la página. Los estilos .obra están en _tailwind.css.
+{% endcomment %}
+<style>
+  :root {
+    --fondo: {{ page.fondo }};
+    --acento: {{ page.acento }};
+    --banda: {{ page.banda }};
+    --banda-texto: {{ page.banda_texto | default: 'white' }};
+  }
+</style>
+{% if page.fondo_imagen %}<div class="obra-fondo" style="background: {{ page.fondo_lugar | default: 'center' }} / {{ page.mosaico | default: 'cover' }} url('{{ page.fondo_imagen }}')"></div>{% endif %}
+{% assign comentario = content | strip %}{% assign primero = page.indice.first %}
+<article class="obra"{% if page.ancho_numero %} style="--num: {{ page.ancho_numero }}"{% endif %}>
+  <div class="obra-lado">
+    <section class="obra-ficha">
+      <h1 class="obra-banda">{{ page.titulo | default: page.title }}</h1>
+      {% if page.autor %}<p class="obra-autor">{{ page.autor }}</p>{% endif %}
+      {% if comentario != '' %}<div class="obra-comentario"{% if comentario.size > 500 %} tabindex="0" role="region" aria-label="Comentario"{% endif %}>{{ comentario }}</div>{% endif %}
+    </section>
+  </div>
+  <section class="obra-cuerpo" aria-label="{{ primero.titulo | default: page.title }}">
+    {% for parte in page.indice %}
+    {% if parte.titulo %}<h2 class="obra-banda">{{ parte.titulo }}</h2>{% endif %}
+    <ul class="obra-lista">
+      {% for c in parte.capitulos %}
+      <li><a href="/assets/pdf/{{ page.carpeta }}/{{ c.pdf }}">{% if c.numero %}<span class="obra-num">{{ c.numero }}</span> {% endif %}<span>{{ c.titulo }}</span></a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </section>
+  {% include libro-nav.html %}
+</article>

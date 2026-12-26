@@ -3,6 +3,7 @@ title: Sambayón, triunvirato y nostalgia
 layout: post
 author: Raúl Vieytes
 image: /assets/img/cuadro-20.jpg
+banda: '#7a2fb5'
 ---
 
 Era un amor que había que mirar a todas partes para verlo completo, como si armaras un rompecabezas. Y para interpretarlo se podía usar alguna actividad cuyo nombre terminara en “-logía”, sin importar mucho cuál, existente o inventada en este momento para la ocasión. Y si te interesaba medirlo, usabas alguna forma terminada en “-nomía” para calcular sus cantidades. Por ejemplo, "agapenomía".

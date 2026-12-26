@@ -1,0 +1,97 @@
+# Lo escribe script/imagenes.mjs: no editar a mano
+"/assets/img/cuadro 15.jpg":
+  ancho: 3024
+  alto: 4032
+  color: "#897869"
+  copias:
+    - { src: /assets/img/chicas/cuadro-15-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-15-1400.webp, ancho: 1400 }
+"/assets/img/cuadro 18.jpg":
+  ancho: 1187
+  alto: 1183
+  color: "#baa89e"
+  copias:
+    - { src: /assets/img/chicas/cuadro-18-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-18-1187.webp, ancho: 1187 }
+"/assets/img/cuadro 19.jpg":
+  ancho: 1121
+  alto: 1570
+  color: "#9d827e"
+  copias:
+    - { src: /assets/img/chicas/cuadro-19-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-19-1121.webp, ancho: 1121 }
+"/assets/img/cuadro-20.jpg":
+  ancho: 1351
+  alto: 2401
+  color: "#af827c"
+  copias:
+    - { src: /assets/img/chicas/cuadro-20-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-20-1351.webp, ancho: 1351 }
+"/assets/img/cuadro-21.jpg":
+  ancho: 1173
+  alto: 1173
+  color: "#62ab9c"
+  copias:
+    - { src: /assets/img/chicas/cuadro-21-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-21-1173.webp, ancho: 1173 }
+"/assets/img/cuadro-22.jpg":
+  ancho: 1775
+  alto: 2367
+  color: "#aa9888"
+  copias:
+    - { src: /assets/img/chicas/cuadro-22-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-22-1400.webp, ancho: 1400 }
+"/assets/img/cuadro-23.jpg":
+  ancho: 2401
+  alto: 3157
+  color: "#a99b9c"
+  copias:
+    - { src: /assets/img/chicas/cuadro-23-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-23-1400.webp, ancho: 1400 }
+"/assets/img/cuadro-24.jpg":
+  ancho: 1240
+  alto: 1860
+  color: "#9f7f52"
+  copias:
+    - { src: /assets/img/chicas/cuadro-24-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/cuadro-24-1240.webp, ancho: 1240 }
+"/assets/img/foto-raul.jpeg":
+  ancho: 1104
+  alto: 1472
+  color: "#807874"
+  copias:
+    - { src: /assets/img/chicas/foto-raul-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/foto-raul-1104.webp, ancho: 1104 }
+"/assets/img/kelper_contratapa.jpg":
+  ancho: 3052
+  alto: 1589
+  color: "#efc091"
+  copias:
+    - { src: /assets/img/chicas/kelper_contratapa-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/kelper_contratapa-1400.webp, ancho: 1400 }
+"/assets/img/kelper_tapita.jpg":
+  ancho: 350
+  alto: 568
+  color: "#f09887"
+"/assets/img/lafinur_retrato.jpg":
+  ancho: 1181
+  alto: 1760
+  color: "#fa9fd4"
+  copias:
+    - { src: /assets/img/chicas/lafinur_retrato-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/lafinur_retrato-1181.webp, ancho: 1181 }
+"/assets/img/manuel_belgrano.jpg":
+  ancho: 555
+  alto: 827
+  color: "#eb97b3"
+"/assets/img/mastoraba_tapa.jpg":
+  ancho: 1536
+  alto: 2303
+  color: "#8b8684"
+  copias:
+    - { src: /assets/img/chicas/mastoraba_tapa-700.webp, ancho: 700 }
+    - { src: /assets/img/chicas/mastoraba_tapa-1400.webp, ancho: 1400 }
+"/assets/img/swapo-volker.jpg":
+  ancho: 307
+  alto: 459
+  color: "#533f2e"

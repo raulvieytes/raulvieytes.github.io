@@ -52,7 +52,7 @@ layout: default
   }
   /* Celular: la foto y la tarjeta van de borde a borde, y el texto pasa con la página */
   @media (width < 48rem) {
-    :root { /* pegadas al menú y al pie */
+    :root { /* de arriba a abajo */
       --aire-menu: 0rem;
       --aire-pie: 0rem;
     }
@@ -63,14 +63,18 @@ layout: default
       width: 100%;
     }
     .acerca-texto {
-      padding: 2rem var(--margen);
+      padding: 2rem var(--margen) 3.5rem;
       border-radius: 0;
     }
   }
   /* Desde tablet: foto y tarjeta quietas, del mismo alto en escritorio; el texto pasa adentro de la tarjeta */
   @media (width >= 48rem) {
+    :root { /* menos aire arriba que en las otras páginas, para que foto y texto sean más grandes */
+      --aire-menu: 1.5rem;
+      --aire-pie: 3rem;
+    }
     .acerca {
-      --alto: clamp(24rem, 100dvh - 16.8rem, 41.6875rem); /* el tope es el alto de la foto entera */
+      --alto: clamp(24rem, 100dvh - 9.8rem, 48rem); /* la pantalla menos el menú y el aire */
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
       gap: 2rem;
@@ -105,7 +109,7 @@ layout: default
   }
   @media (width >= 64rem) {
     .acerca {
-      grid-template-columns: min(31.25rem, var(--alto) * 0.75) minmax(0, 1fr);
+      grid-template-columns: min(36rem, var(--alto) * 0.75) minmax(0, 1fr);
     }
     .acerca-texto {
       padding: 2.5rem 2.5rem 0;
@@ -117,7 +121,7 @@ layout: default
 </style>
 
 <div class="acerca">
-  <img class="acerca-foto" src="/assets/img/foto-raul.jpeg" width="1104" height="1472" alt="Raúl Vieytes" />
+  {% include imagen.html src="/assets/img/foto-raul.jpeg" alt="Raúl Vieytes" clase="acerca-foto" sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 46vw, 100vw" %}
   <!-- tabindex: para bajar el texto también con el teclado -->
   <div class="acerca-texto" tabindex="0" role="region" aria-label="Acerca de mí">
     {{ content }}

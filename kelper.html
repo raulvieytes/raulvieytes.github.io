@@ -1,84 +1,46 @@
 ---
-layout: default
+layout: libro
 permalink: /libros/kelper/
-capitulos:
-  - "Conocí a Andrew Catcher"
-  - "El asesino vuelve al lugar del crimen"
-  - "Junio en Londres"
-  - "Los enemigos de la alegría"
-  - "Lillith"
-  - "¿Qué debe hacer un hombre?"
-  - "Paz y amor"
-  - "La reducción del cosmos"
-  - "El auxilio del hijo de Catcher"
-  - "Si es barato, llevo dos"
-  - "Nadie es perfecto"
-  - "Un bonito romance"
-  - "El cielo estaba limpio"
-  - "La visita del príncipe"
-  - "Adiós al amigo"
-  - "A ver, explícamelo"
-  - "El eslabón perdido"
-  - "Música en la radio"
-  - "Cuando no tienes nada que hacer"
-  - "Las horas de reposo"
-  - "Retrato familiar"
-  - "Mejor estábamos antes"
-  - "Hombre y espacio"
-  - "¿Cómo que no había un detective?"
-  - "Apuntes de un caballero inglés"
-  - "Todos los caminos conducen a casa"
-  - "Donde te falten cinco peniques"
-  - "Hasta la última cucharilla"
-  - "Somos la memoria"
-  - "Vivir y morir en esta isla"
+title: 'Kelper'
+carpeta: 'kelper'
+fondo: 'var(--color-papel)'
+fondo_imagen: '/assets/img/fondo-kelper.webp'
+acento: '#c91c08'
+banda: '#e02410'
+ancho_numero: '6.6rem'
+indice:
+  - titulo: 'Índice de capítulos'
+    capitulos:
+      - { numero: 'Capítulo 1:', titulo: 'Conocí a Andrew Catcher', pdf: 'capitulo-1.pdf' }
+      - { numero: 'Capítulo 2:', titulo: 'El asesino vuelve al lugar del crimen', pdf: 'capitulo-2.pdf' }
+      - { numero: 'Capítulo 3:', titulo: 'Junio en Londres', pdf: 'capitulo-3.pdf' }
+      - { numero: 'Capítulo 4:', titulo: 'Los enemigos de la alegría', pdf: 'capitulo-4.pdf' }
+      - { numero: 'Capítulo 5:', titulo: 'Lillith', pdf: 'capitulo-5.pdf' }
+      - { numero: 'Capítulo 6:', titulo: '¿Qué debe hacer un hombre?', pdf: 'capitulo-6.pdf' }
+      - { numero: 'Capítulo 7:', titulo: 'Paz y amor', pdf: 'capitulo-7.pdf' }
+      - { numero: 'Capítulo 8:', titulo: 'La reducción del cosmos', pdf: 'capitulo-8.pdf' }
+      - { numero: 'Capítulo 9:', titulo: 'El auxilio del hijo de Catcher', pdf: 'capitulo-9.pdf' }
+      - { numero: 'Capítulo 10:', titulo: 'Si es barato, llevo dos', pdf: 'capitulo-10.pdf' }
+      - { numero: 'Capítulo 11:', titulo: 'Nadie es perfecto', pdf: 'capitulo-11.pdf' }
+      - { numero: 'Capítulo 12:', titulo: 'Un bonito romance', pdf: 'capitulo-12.pdf' }
+      - { numero: 'Capítulo 13:', titulo: 'El cielo estaba limpio', pdf: 'capitulo-13.pdf' }
+      - { numero: 'Capítulo 14:', titulo: 'La visita del príncipe', pdf: 'capitulo-14.pdf' }
+      - { numero: 'Capítulo 15:', titulo: 'Adiós al amigo', pdf: 'capitulo-15.pdf' }
+      - { numero: 'Capítulo 16:', titulo: 'A ver, explícamelo', pdf: 'capitulo-16.pdf' }
+      - { numero: 'Capítulo 17:', titulo: 'El eslabón perdido', pdf: 'capitulo-17.pdf' }
+      - { numero: 'Capítulo 18:', titulo: 'Música en la radio', pdf: 'capitulo-18.pdf' }
+      - { numero: 'Capítulo 19:', titulo: 'Cuando no tienes nada que hacer', pdf: 'capitulo-19.pdf' }
+      - { numero: 'Capítulo 20:', titulo: 'Las horas de reposo', pdf: 'capitulo-20.pdf' }
+      - { numero: 'Capítulo 21:', titulo: 'Retrato familiar', pdf: 'capitulo-21.pdf' }
+      - { numero: 'Capítulo 22:', titulo: 'Mejor estábamos antes', pdf: 'capitulo-22.pdf' }
+      - { numero: 'Capítulo 23:', titulo: 'Hombre y espacio', pdf: 'capitulo-23.pdf' }
+      - { numero: 'Capítulo 24:', titulo: '¿Cómo que no había un detective?', pdf: 'capitulo-24.pdf' }
+      - { numero: 'Capítulo 25:', titulo: 'Apuntes de un caballero inglés', pdf: 'capitulo-25.pdf' }
+      - { numero: 'Capítulo 26:', titulo: 'Todos los caminos conducen a casa', pdf: 'capitulo-26.pdf' }
+      - { numero: 'Capítulo 27:', titulo: 'Donde te falten cinco peniques', pdf: 'capitulo-27.pdf' }
+      - { numero: 'Capítulo 28:', titulo: 'Hasta la última cucharilla', pdf: 'capitulo-28.pdf' }
+      - { numero: 'Capítulo 29:', titulo: 'Somos la memoria', pdf: 'capitulo-29.pdf' }
+      - { numero: 'Capítulo 30:', titulo: 'Vivir y morir en esta isla', pdf: 'capitulo-30.pdf' }
 ---
-<style>
-    /* Pinta los costados vacíos de la pantalla */
-    body {
-        background-color: var(--color-papel) !important;
-    }
-</style>
-
-
-<!-- Estructura base limpia: la imagen vuelve a cubrir el fondo normalmente -->
-<div class="a-sangre min-h-screen bg-cover bg-top bg-no-repeat bg-fixed" style="background-image: url('/assets/img/kelper_tapa.jpg') !important;">
-    
-    <div class="lectura space-y-8">
-
-  <!-- La caja se queda quieta y la imagen se agranda hasta lamer los bordes -->
-<div class="bg-white p-0 rounded-sm shadow-md text-center overflow-hidden">
-    <img src="/assets/img/kelper_contratapa.jpg" alt="Kelper" class="w-full h-auto block">
-</div>
-
-        <!-- Tu Comentario Personal -->
-        <div class="bg-white p-6 sm:p-8 rounded-sm shadow-md border-l-4 border-amber-800 text-justify text-base md:text-lg text-gray-800 italic leading-relaxed">
-            La novela policial es un género literario menor, como lo son las literaturas de terror, ciencia ficción, espionaje, guerra, western y aventuras, las novelitas de amor, los cuentos de hadas y los libros infantiles. Ahora bien, las traducciones mediopelo al español (neutro o no) de novelas policiales (siempre baratas) escritas en inglés, más que un género menor encarnan verdaderos adefesios lingüísticos. Entre los años ‘80 y ‘90 devoré docenas de esas bazofias, hasta poder usar de manera fluida dicho léxico espantoso en mi vocabulario narrativo. "Kelper" tiene entonces la extraña característica de parecer un texto originalmente redactado en inglés por una autor de baja estofa, luego traducido por un contratado barato al español falopa. Quizás gracias a esto fue premiado, vaya uno a saber. En este sitio lo podrán leer, descargar, copiar y pegar, incluso atribuirse la autoría si se les da la gana. Se presentan aquí los capítulos separados, por si no tienen ganas de leerlo todo. Recomiendo empezar por el capítulo 30, es el que a mí más me gusta, tiene un buen crescendo en el último tramo, un remate fuera de serie y el que yo creo es el mejor final de novela que haya leído (a cierta altura, uno ya es más lector de su libro que autor).
-        </div>
-
-        <!-- Índice de Capítulos -->
-        <div class="bg-white p-6 sm:p-8 rounded-sm shadow-md space-y-6">
-            <h2 class="font-special-elite text-2xl font-bold text-gray-900 border-b border-gray-200 pb-2 text-center">
-                Índice de capítulos
-            </h2>
-            
-            <div class="grid grid-cols-1 gap-y-1 font-sans text-center">
-                {% for nombre in page.capitulos %}
-                <div class="py-2 border-b border-gray-100 border-dashed hover:bg-amber-50/50 px-2 rounded-sm transition-colors">
-                    <a href="/assets/pdf/kelper/capitulo-{{ forloop.index }}.pdf" class="block text-amber-900 hover:text-amber-700 hover:underline font-medium">
-                        Capítulo {{ forloop.index }}: {{ nombre }}
-                    </a>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- Botón para volver al catálogo general -->
-        <div class="text-center">
-            <a href="/libros" class="inline-block bg-white/90 backdrop-blur-xs px-4 py-2 rounded-sm shadow-xs font-special-elite text-sm text-gray-700 hover:text-amber-900 hover:underline">
-                ← Volver al catálogo de libros
-            </a>
-        </div>
-
-    </div>
-</div>
+<p>La novela policial es un género literario menor, como lo son las literaturas de terror, ciencia ficción, espionaje, guerra, western y aventuras, las novelitas de amor, los cuentos de hadas y los libros infantiles. Ahora bien, las traducciones mediopelo al español (neutro o no) de novelas policiales (siempre baratas) escritas en inglés, más que un género menor encarnan verdaderos adefesios lingüísticos. Entre los años ‘80 y ‘90 devoré docenas de esas bazofias, hasta poder usar de manera fluida dicho léxico espantoso en mi vocabulario narrativo. "Kelper" tiene entonces la extraña característica de parecer un texto originalmente redactado en inglés por una autor de baja estofa, luego traducido por un contratado barato al español falopa. Quizás gracias a esto fue premiado, vaya uno a saber. En este sitio lo podrán leer, descargar, copiar y pegar, incluso atribuirse la autoría si se les da la gana. Se presentan aquí los capítulos separados, por si no tienen ganas de leerlo todo. Recomiendo empezar por el capítulo 30, es el que a mí más me gusta, tiene un buen crescendo en el último tramo, un remate fuera de serie y el que yo creo es el mejor final de novela que haya leído (a cierta altura, uno ya es más lector de su libro que autor).</p>
+{% include imagen.html src="/assets/img/kelper_contratapa.jpg" alt="Kelper" sizes="(min-width: 48rem) 27rem, 100vw" %}

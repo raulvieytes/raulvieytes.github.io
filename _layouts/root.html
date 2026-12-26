@@ -10,11 +10,18 @@
         <link rel="preload" href="{{ '/assets/fonts/literata.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="{{ '/assets/fonts/special-elite.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="{{ '/assets/fonts/yuji-boku.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+        {% if page.layout == 'libro' or page.url == '/' %}<link rel="preload" href="{{ '/assets/fonts/literata-cursiva.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />{% endif %}
 
         <link
             rel="stylesheet"
             href="{{ '/assets/css/styles.css' | relative_url }}"
         />
+
+        <!-- Apaga la espera de cada foto cuando termina de cargar (o falla) -->
+        <script>
+            for (const fin of ["load", "error"])
+                document.addEventListener(fin, (e) => e.target.classList?.contains("carga") && e.target.classList.add("cargada"), true);
+        </script>
     </head>
 
     <body class="columna min-h-dvh flex flex-col font-literata">

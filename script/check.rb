@@ -79,20 +79,20 @@ Dir.mktmpdir do |out|
     errors << "#{post}: not published (future date?)" unless files["/#{y}/#{m}/#{d}/#{slug}.html"]
   end
 
-  # index.html and libros.html are hand-made copies: same books, same order
-  strip = ->(s) { CGI.unescapeHTML(s.gsub(/<[^>]+>/, "")).split.join(" ") }
-  books = %w[index.html libros.html].map do |f|
-    text = File.read(f)
-    list = text.split("<!-- Fila limpia del libro").drop(1).map do |b|
-      "#{strip.(b[%r{<h2\b.*?</h2>}m].to_s)} (#{b[/<a\b[^>]*href="([^"]*)"/m, 1]})"
-    end
-    errors << "#{f}: no book found; were the \"Fila limpia del libro\" comments removed?" if list.empty?
-    list
+  # _data/books.yaml feeds the list on / and the previous/next links of each book page
+  books = YAML.safe_load(File.read("_data/books.yaml"))
+  books.each do |b|
+    %w[titulo tapa resena].each { |k| errors << "books.yaml: #{b['titulo'] || 'a book'} has no #{k}" if b[k].to_s.strip.empty? }
+    next warnings << "books.yaml: \"#{b['titulo']}\" has no url, shown as \"Próximamente\"" unless b["url"]
+
+    page = html["#{b['url']}index.html"]
+    errors << "books.yaml: the page #{b['url']} does not include libro-nav.html" if page && !page.include?('class="libro-nav"')
   end
-  if books.uniq.size > 1
-    diff = (books[0] - books[1]) | (books[1] - books[0])
-    errors << "index.html and libros.html differ in books or links: #{diff.empty? ? 'the order' : diff.join(', ')}"
-  end
+
+  # Pictures without measures make the page jump while loading
+  photos = YAML.safe_load(File.read("_data/imagenes.yaml"))
+  used = books.map { |b| b["tapa"] } + Dir.glob("_posts/*.md").map { |f| File.read(f)[/^image: *["']?(.+?)["']?\s*$/, 1] }
+  used.compact.uniq.reject { |p| photos[p] }.each { |p| warnings << "#{p}: not in imagenes.yaml, run script/imagenes.mjs" }
 end
 
 warnings.each { |w| puts "WARN  #{w}" }
