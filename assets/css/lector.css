@@ -1,0 +1,645 @@
+/* Página de lectura, igual para los cuentos (_layouts/post.html) y los capítulos (_layouts/lectura.html). Solo la cargan esas páginas (root.html), después de styles.css.
+   Clases que trae el texto de los capítulos: ver AGENTS.md. Lo común a cuentos y capítulos (texto, notas, barra de abajo). Colores de cada lectura: --fondo --acento --banda --banda-texto.
+   Los ajustes de lectura cambian, en .lector o en :root: --papel-lectura --tinta-lectura --enlace-lectura --letra-lectura --cuerpo-lectura
+   --interlinea-lectura --medida-lectura. Sin ellos vale lo que está acá.
+   --cola y --borde: la barra de gestos del teléfono; la de abajo sigue por detrás de ella, igual que .libro-nav */
+:root {
+    --costado: max(1.5rem, 50vw - 34.5rem); /* del borde al título y a la tapa, en la cabecera */
+    --cola: env(safe-area-max-inset-bottom, 36px);
+    --borde: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(var(--nav-alto) + var(--borde));
+    --barra-alto: 4.6875rem;
+    --nav-alto: 3.25rem;
+    --hoja: color-mix(in srgb, var(--acento) 5%, #fffdf8);
+    --gris: #5d5563;
+}
+@media (width>=48rem) {
+    :root {
+        --barra-alto: 5.3rem;
+    }
+}
+@media (width>=64rem) {
+    :root {
+        --nav-alto: 3.5rem;
+    }
+}
+.contenido:has(.lector) {
+    padding: 0;
+}
+@media (width<64rem) {
+    :root:has(.lector) {
+        background: var(--orilla);
+    }
+} /* con este color pinta el navegador lo que queda fuera de la página */
+body:has(.lector) {
+    background: var(--papel-lectura, var(--hoja));
+    color: var(--color-tinta);
+}
+body:has(.lector) .barra:not(:has([aria-expanded="true"]))::before {
+    background: color-mix(in srgb, var(--color-barra) 70%, transparent);
+}
+.lector {
+    margin-inline: calc(50% - 50vw);
+    flex: 1;
+    padding-bottom: calc(var(--nav-alto) + var(--borde));
+}
+.lector h1,
+.lector-sigue b {
+    font-family: var(--font-special-elite);
+    font-weight: 700;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+}
+.lector-titulo a,
+.lector-datos a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+.lector-titulo a:hover,
+.lector-datos button:hover {
+    text-decoration-thickness: 3px;
+}
+.lector-de,
+.lector-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    font-family: var(--font-special-elite);
+}
+.lector :is(a, button):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -4px;
+}
+.lector button {
+    cursor: pointer;
+}
+
+/* Texto */
+.lector-texto {
+    color: var(--tinta-lectura, inherit);
+    font-family: var(--letra-lectura, inherit);
+    font-size: var(--cuerpo-lectura, 1.125rem);
+    line-height: var(--interlinea-lectura, 1.7);
+    text-align: justify;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+@media (width>=48rem) {
+    .lector-texto {
+        font-size: var(--cuerpo-lectura, 1.1875rem);
+        line-height: var(--interlinea-lectura, 1.75);
+    }
+}
+.lector-texto p {
+    margin: 0 !important;
+    line-height: inherit !important;
+    text-indent: 1.75em !important;
+    scroll-margin-top: 7rem;
+}
+.lector-texto > :first-child,
+.lector-texto > :first-child p {
+    margin-top: 0 !important;
+}
+.lector-texto > div {
+    hyphens: none;
+    font-size: 0.88em !important;
+}
+.lector-texto .aire {
+    margin-top: 1.5em !important;
+}
+.lector-texto > p:first-child {
+    text-indent: 0 !important;
+}
+.lector-texto :is(.sin-sangria, .centro, .derecha, .verso, .cita) {
+    text-indent: 0 !important;
+}
+.lector-texto .cita {
+    margin-left: 1.75em !important;
+    font-size: 0.95em;
+}
+.lector-texto .cita.sangrada {
+    text-indent: 1.75em !important;
+}
+.lector-texto u {
+    text-underline-offset: 0.15em;
+}
+.lector-texto :is(.centro, .derecha, .verso, h2) {
+    hyphens: none;
+    text-wrap: pretty;
+}
+.lector-texto .centro {
+    text-align: center;
+}
+.lector-texto .derecha {
+    padding-left: 15%;
+    text-align: right;
+}
+.lector-texto .verso {
+    margin-left: min(var(--x, 0%), 8vw) !important;
+    padding-left: 1.5em;
+    text-align: left;
+    text-indent: -1.5em !important;
+}
+.lector-texto .francesa {
+    padding-left: 1.75em;
+    text-indent: -1.75em !important;
+}
+.lector-texto h2 {
+    font-weight: 700;
+    text-align: left;
+}
+.lector-texto h2.centro {
+    text-align: center;
+}
+.lector-texto h2.grande {
+    font-family: var(--font-special-elite);
+    font-size: 1.3em;
+}
+.lector-texto a,
+.notas a {
+    color: var(--enlace-lectura, var(--acento));
+    overflow-wrap: anywhere;
+}
+.versalita {
+    font-size: 0.84em;
+    letter-spacing: 0.02em;
+}
+.lector :is(sup, sub) {
+    font-size: 0.72em;
+    line-height: 0;
+}
+.lector-texto figure {
+    margin-block: 1.75rem;
+}
+.lector-texto figure img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 80svh;
+    margin-inline: auto;
+}
+.lector-texto .signo {
+    display: inline-block;
+    width: auto;
+    height: 1.4em;
+    vertical-align: -0.3em;
+}
+.llamada a {
+    padding: 0.7em 0.35em;
+    margin-inline: -0.2em;
+    font-weight: 600;
+}
+.notas {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--acento);
+    color: var(--tinta-lectura, inherit);
+    font-family: var(--letra-lectura, inherit);
+    font-size: calc(var(--cuerpo-lectura, 1.125rem) * 5 / 6);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.notas h2 {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-special-elite);
+    font-size: 1.2em;
+    font-weight: 700;
+}
+.notas ol {
+    padding-left: 2.25rem;
+    list-style: decimal;
+}
+.notas li {
+    margin-bottom: 0.6rem;
+    scroll-margin-top: 7rem;
+}
+.notas .centro {
+    text-align: center;
+}
+.notas li::marker {
+    color: var(--gris);
+    font-variant-numeric: tabular-nums;
+}
+.volver {
+    padding: 0.4em;
+}
+.nota-suelta {
+    position: fixed;
+    inset: auto 0 calc(env(safe-area-inset-bottom, 0px) - var(--cola));
+    width: min(100%, 46rem);
+    max-height: 55dvh;
+    margin: 0 auto calc(var(--nav-alto) + var(--cola));
+    padding: 1.25rem 1.5rem;
+    overflow-y: auto;
+    background: var(--papel-lectura, white);
+    border-top: 5px solid var(--acento);
+    box-shadow: 0 -4px 30px rgb(36 26 43/0.3);
+    color: var(--tinta-lectura, var(--color-tinta));
+    font-family: var(--letra-lectura, inherit);
+    font-size: calc(var(--cuerpo-lectura, 1.125rem) * 8 / 9);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.nota-suelta :is(a, b) {
+    color: var(--acento);
+}
+
+/* Barra de abajo: siempre igual y quieta. Una línea fina avanza a medida que se lee. En la cuenta de bottom,
+   exacta, Chrome para Android la acompaña sin saltos cuando mueve sus barras */
+.lector-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(env(safe-area-inset-bottom, 0px) - var(--cola));
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    height: calc(var(--nav-alto) + var(--cola));
+    padding: 0 env(safe-area-inset-right, 0px) var(--cola) env(safe-area-inset-left, 0px);
+    background: var(--banda);
+    color: var(--banda-texto);
+    font-family: var(--font-special-elite);
+    font-size: 1rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.lector-nav::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--banda-texto);
+    transform: scaleX(var(--avance, 0));
+    transform-origin: left;
+    pointer-events: none;
+}
+.lector-nav a,
+.lector-nav button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 0 1rem;
+    min-width: 0;
+}
+.lector-nav [rel="prev"] {
+    grid-column: 1;
+}
+.lector-nav [rel="next"] {
+    grid-column: 3;
+    justify-content: flex-end;
+}
+.lector-medio {
+    position: relative;
+    grid-column: 2;
+    display: flex;
+}
+.lector-medio > * {
+    padding-inline: 0.75rem !important;
+}
+.lector-ajustes-abrir {
+    font-size: 1.125em;
+}
+.lector-nav .flecha {
+    flex: none;
+    font-family: var(--font-literata);
+}
+.lector-nav .nombre {
+    display: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-block: 0.45em;
+}
+.lector-nav :is(a, button):hover {
+    background: var(--color-tinta);
+    color: white;
+}
+@media (hover: none) {
+    .lector-nav :is(a, button):hover {
+        background: none;
+        color: inherit;
+    }
+}
+@media (width<26rem) {
+    .lector-nav {
+        font-size: 0.9375rem;
+    }
+    .lector-nav a,
+    .lector-nav button {
+        padding-inline: 0.8rem;
+    }
+    .lector-medio > * {
+        padding-inline: 0.5rem !important;
+    }
+    .lector-nav .flecha {
+        display: none;
+    }
+}
+@media (width<23rem) {
+    .lector-nav .corto {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+    .lector-nav .flecha {
+        display: inline;
+        font-size: 1.375rem;
+    }
+}
+@media (width>=64rem) {
+    .lector-nav {
+        font-size: 1.0625rem;
+    }
+    .lector-nav a,
+    .lector-nav button {
+        padding-inline: 1.5rem;
+    }
+    .lector-nav .nombre {
+        display: block;
+    }
+    .lector-nav .corto {
+        display: none;
+    }
+    .lector-medio > * {
+        padding-inline: 1.25rem !important;
+    }
+}
+
+/* Special Elite deja .297em abajo del renglón y nada arriba de las mayúsculas, por eso se ve subida. En la barra, los botones y el afiche del
+   final la caja de cada letrero se recorta a la tinta. (Arriba es "text" y no "cap": la fuente declara mal el alto de sus mayúsculas.)
+   Firefox no tiene text-box: el mismo recorte, con márgenes */
+:is(.lector-nav, .lector-volver) span:not(.flecha),
+.lector-sigue :is(small, b),
+.lector-indice-libro {
+    text-box: trim-both text alphabetic;
+}
+@supports not (text-box: trim-both text alphabetic) {
+    :is(.lector-nav, .lector-volver) span:not(.flecha),
+    .lector-sigue :is(small, b) {
+        margin-block: calc((1em - 1lh) / 2) calc((1em - 1lh) / 2 - 0.297em);
+    }
+    .lector-indice-libro {
+        padding-bottom: 1.1rem;
+    }
+}
+.lector-volver {
+    padding: 1.75rem 1.5rem 2rem;
+    text-align: center;
+    font-family: var(--font-special-elite);
+}
+.lector-volver a {
+    display: inline-block;
+    padding: 0.85rem 1.25rem;
+    border: 2px solid;
+    color: var(--enlace-lectura, var(--acento));
+}
+.lector-volver span {
+    display: block;
+}
+.lector-volver a:hover {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: white;
+}
+
+/* Índice del libro, a mano desde la barra */
+.lector-indice {
+    color: var(--color-tinta);
+    font-family: var(--font-literata);
+}
+.lector-indice:popover-open {
+    position: fixed;
+    inset: auto 0 calc(env(safe-area-inset-bottom, 0px) - var(--cola));
+    width: min(100%, 30rem);
+    max-height: min(70dvh, 40rem);
+    margin: 0 auto calc(var(--nav-alto) + var(--cola));
+    overflow-y: auto;
+    background: white;
+    box-shadow: 0 -4px 30px rgb(36 26 43/0.3);
+}
+.lector-indice-libro {
+    position: sticky;
+    top: 0;
+    display: block;
+    padding: 1.4rem 1.5rem;
+    background: var(--banda);
+    color: var(--banda-texto);
+    font-family: var(--font-special-elite);
+    font-size: 1.25rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+.lector-indice li a {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem 1.5rem;
+    border-bottom: 1px solid rgb(36 26 43/0.12);
+    color: var(--acento);
+    font-weight: 500;
+    line-height: 1.45;
+}
+.lector-indice li span {
+    min-width: 1.6rem;
+    color: var(--gris);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+.lector-indice li a:hover {
+    background: color-mix(in srgb, var(--acento) 12%, white);
+}
+.lector-indice li a[aria-current] {
+    background: var(--acento);
+    color: white;
+}
+.lector-indice li a[aria-current] span {
+    color: white;
+}
+
+/* El afiche: arriba, el título enorme sobre el color de la lectura y el cuadro entero; abajo, papel y texto; al final, el afiche de la que sigue */
+.lector-portada,
+.lector-sigue {
+    display: flex;
+    flex-direction: column;
+    background: var(--banda);
+    color: var(--banda-texto);
+}
+.lector-titulo,
+.lector-sigue-letra {
+    padding: 1.5rem 1.5rem 1.1rem;
+}
+.lector-portada h1,
+.lector-sigue b {
+    display: block;
+    margin-block: 0.6rem 0.3rem;
+    font-size: min(2.75rem, 12vw);
+    line-height: 1.05;
+}
+:is(.lector-portada h1, .lector-sigue b).largo {
+    font-size: min(2.25rem, 10vw);
+}
+:is(.lector-portada h1, .lector-sigue b).muy-largo {
+    font-size: 1.625rem;
+    line-height: 1.15;
+}
+.lector-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 76svh;
+    object-fit: cover;
+}
+.lector-imagen:empty {
+    height: 8.5rem;
+}
+.lector-cuerpo {
+    max-width: calc(var(--medida-lectura, 40rem) + 3rem);
+    margin-inline: auto;
+    padding: 2.25rem 1.5rem 4rem;
+}
+.lector-sigue small {
+    font-family: var(--font-special-elite);
+    font-size: 1rem;
+}
+.lector-sigue .lector-imagen img {
+    max-height: 16rem;
+}
+.lector-sigue:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.14em;
+}
+@media (width>=48rem) {
+    .lector-portada,
+    .lector-sigue {
+        flex-direction: row;
+        height: var(--afiche);
+    }
+    .lector-portada {
+        --afiche: clamp(22rem, 100dvh - var(--barra-alto) - var(--nav-alto) - 7rem, 46rem);
+    }
+    .lector-capitulo .lector-portada,
+    .lector-sigue {
+        --afiche: clamp(18rem, 44dvh, 26rem);
+    }
+    .lector-titulo,
+    .lector-sigue-letra {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 2rem 2.5rem 1.6rem var(--costado);
+    }
+    .lector-de {
+        margin-bottom: auto;
+    }
+    .lector-sigue small {
+        font-size: 1.125rem;
+    }
+    .lector-de,
+    .lector-datos {
+        font-size: 1.125rem;
+    }
+    .lector-portada h1,
+    .lector-sigue b {
+        font-size: clamp(3.25rem, 6.6vw, 7rem);
+        line-height: 0.98;
+        margin-block: 1rem 0.8rem;
+    }
+    :is(.lector-portada h1, .lector-sigue b).largo {
+        font-size: clamp(2.75rem, 4.6vw, 5rem);
+        line-height: 1.02;
+    }
+    :is(.lector-portada h1, .lector-sigue b).muy-largo {
+        font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+        line-height: 1.12;
+    }
+    .lector-capitulo :is(.lector-portada h1, .lector-sigue b):not(.muy-largo),
+    .lector-sigue b:not(.muy-largo) {
+        font-size: clamp(2.5rem, 4.4vw, 4.5rem);
+    }
+    .lector-imagen {
+        flex: none;
+    }
+    .lector-imagen img,
+    .lector-sigue .lector-imagen img {
+        height: 100%;
+        width: auto;
+        max-width: 54vw;
+        max-height: none;
+    }
+    .lector-imagen:empty {
+        width: 42vw;
+        height: auto;
+    }
+    .lector-cuerpo {
+        padding-block: 4rem 6rem;
+    }
+}
+/* En los libros, la tapa ocupa todo el alto de la cabecera, contra la orilla, como el cuadro en los cuentos */
+@media (width<48rem) {
+    .lector-capitulo .lector-portada {
+        flex-direction: row;
+    }
+    .lector-capitulo .lector-titulo {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 1.25rem 0.75rem 1.1rem var(--costado);
+    }
+    .lector-capitulo .lector-de {
+        margin-bottom: auto;
+    }
+    .lector-capitulo .lector-portada h1 {
+        font-size: min(1.625rem, 6.2vw);
+        overflow-wrap: break-word;
+    }
+    .lector-capitulo .lector-portada h1.largo {
+        font-size: min(1.4375rem, 5.8vw);
+    }
+    .lector-capitulo .lector-portada h1.muy-largo {
+        font-size: min(1.1875rem, 4.9vw);
+    }
+    .lector-tapa {
+        flex: none;
+        width: 36vw;
+    }
+    /* Si el título pide más alto que la tapa, se recorta un poco a los costados */
+    .lector-portada .lector-tapa img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: cover;
+    }
+}
+.lector-tapa {
+    margin-right: var(--costado); /* la tapa queda tan lejos de la derecha como el título de la izquierda */
+}
+/* El afiche del final: "Siguiente" y el título, un solo grupo, abajo */
+.lector-sigue-letra {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding-block: 2.25rem;
+}
+@supports (text-box: trim-both text alphabetic) {
+    .lector .lector-sigue b {
+        margin-block: 0;
+    }
+}
+@supports not (text-box: trim-both text alphabetic) {
+    .lector .lector-sigue b {
+        margin-block: calc((1em - 1lh) / 2) calc((1em - 1lh) / 2 - 0.297em);
+    }
+}
+@media (width>=48rem) {
+    .lector-sigue-letra {
+        justify-content: flex-end;
+        gap: 1.4rem;
+        padding-block: 2rem 2.75rem;
+    }
+}

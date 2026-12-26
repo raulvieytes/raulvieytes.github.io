@@ -4,7 +4,7 @@
         <meta charset="utf-8" />
         <!-- cover: la página llega siempre hasta el borde de la pantalla, también detrás de la barra de gestos. Ver .libro-nav -->
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>{% if page.collection == 'capitulos' %}{% include capitulo.html %}{% if capitulo.numero %}{{ capitulo.numero }} {% endif %}{{ capitulo.titulo | escape }} · {{ obra.title | escape }} · {% endif %}{{ site.title }}</title>
+        <title>{% if page.collection == 'capitulos' %}{% include capitulo.html %}{% if capitulo.numero %}{{ capitulo.numero }} {% endif %}{{ capitulo.titulo | escape }} · {{ obra.title | escape }} · {% elsif page.collection == 'posts' %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
         <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" />
 
         <!-- Las fuentes se piden junto con los estilos, no después: así el texto no parpadea -->
@@ -17,6 +17,14 @@
             rel="stylesheet"
             href="{{ '/assets/css/styles.css' | relative_url }}"
         />
+
+        {% if page.collection %}
+        <!-- Páginas de lectura: cuentos y capítulos. ajustes.js va sin defer: pone la letra y el color elegidos antes de que se vea el texto -->
+        <link rel="stylesheet" href="/assets/css/lector.css" />
+        <link rel="stylesheet" href="/assets/css/ajustes.css" />
+        <script src="/assets/js/ajustes.js" data-fuentes="/assets/fonts/"></script>
+        <script src="/assets/js/lector.js" defer></script>
+        {% endif %}
 
         <!-- Apaga la espera de cada foto cuando termina de cargar (o falla) -->
         <script>
@@ -34,18 +42,19 @@
                     if (!r.ok) throw r.status;
                     const pagina = new DOMParser().parseFromString(await r.text(), "text/html");
                     if (este !== pedido) return;
-                    const boton = document.activeElement.closest(".libro-nav [rel]")?.rel;
+                    const boton = document.activeElement.closest(":is(.libro-nav, .lector-nav) [rel]")?.rel;
                     if (nueva) history.pushState(null, "", url);
                     visible = location.pathname;
+                    document.title = pagina.title;
                     document.body.replaceWith(pagina.body);
                     scrollTo(0, 0);
-                    if (boton) document.querySelector(`.libro-nav [rel="${boton}"]`)?.focus({ focusVisible: false });
+                    if (boton) document.querySelector(`:is(.libro-nav, .lector-nav) [rel="${boton}"]`)?.focus({ focusVisible: false });
                 } catch {
                     location.href = url;
                 }
             }
             document.addEventListener("click", (e) => {
-                const a = e.target.closest(".libro-nav:not([data-recarga]) [rel]"); // los capítulos se abren desde arriba
+                const a = e.target.closest(":is(.libro-nav, .lector-nav) [rel]");
                 if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                 if (!matchMedia("(hover: hover) and (width >= 64rem)").matches) return;
                 e.preventDefault();

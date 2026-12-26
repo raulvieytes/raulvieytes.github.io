@@ -1,0 +1,50 @@
+<!-- Ajustes de lectura: lo abre <button class="lector-ajustes-abrir">. Colores y medidas en ajustes.css, conducta en ajustes.js -->
+<div class="lector-ajustes" id="ajustes" popover role="dialog" aria-label="Ajustes de lectura">
+  <fieldset class="aj-fila aj-fuente">
+   <legend class="aj-sr">Letra</legend>
+   <label><input type="radio" name="aj-fuente" value="literata" checked><span class="aj-op aj-fuente-literata">Serif</span></label>
+   <label><input type="radio" name="aj-fuente" value="atkinson"><span class="aj-op aj-fuente-atkinson">Sans<span class="aj-sr"> serif</span></span></label>
+   <label><input type="radio" name="aj-fuente" value="maquina"><span class="aj-op aj-fuente-maquina">Máquina<span class="aj-sr"> de escribir</span></span></label>
+  </fieldset>
+  <fieldset class="aj-fila aj-cuerpo">
+   <legend class="aj-sr">Tamaño</legend>
+   <label title="Tamaño 80 %"><input type="radio" name="aj-cuerpo" value="0"><span class="aj-op aj-cuerpo-0"><b aria-hidden="true">A</b><span class="aj-sr">80 %</span></span></label>
+   <label title="Tamaño 90 %"><input type="radio" name="aj-cuerpo" value="1"><span class="aj-op aj-cuerpo-1"><b aria-hidden="true">A</b><span class="aj-sr">90 %</span></span></label>
+   <label title="Tamaño 100 %"><input type="radio" name="aj-cuerpo" value="2" checked><span class="aj-op aj-cuerpo-2"><b aria-hidden="true">A</b><span class="aj-sr">100 %</span></span></label>
+   <label title="Tamaño 120 %"><input type="radio" name="aj-cuerpo" value="3"><span class="aj-op aj-cuerpo-3"><b aria-hidden="true">A</b><span class="aj-sr">120 %</span></span></label>
+   <label title="Tamaño 150 %"><input type="radio" name="aj-cuerpo" value="4"><span class="aj-op aj-cuerpo-4"><b aria-hidden="true">A</b><span class="aj-sr">150 %</span></span></label>
+   <label title="Tamaño 200 %"><input type="radio" name="aj-cuerpo" value="5"><span class="aj-op aj-cuerpo-5"><b aria-hidden="true">A</b><span class="aj-sr">200 %</span></span></label>
+   <label title="Tamaño 275 %"><input type="radio" name="aj-cuerpo" value="6"><span class="aj-op aj-cuerpo-6"><b aria-hidden="true">A</b><span class="aj-sr">275 %</span></span></label>
+  </fieldset>
+  <fieldset class="aj-fila aj-papel">
+   <legend class="aj-sr">Color</legend>
+   <label title="Original"><input type="radio" name="aj-papel" value="original" checked><span class="aj-op aj-papel-original"><b aria-hidden="true">a</b><span class="aj-sr">Original</span></span></label>
+   <label title="Arena"><input type="radio" name="aj-papel" value="arena"><span class="aj-op aj-papel-arena"><b aria-hidden="true">a</b><span class="aj-sr">Arena</span></span></label>
+   <label title="Verde"><input type="radio" name="aj-papel" value="verde"><span class="aj-op aj-papel-verde"><b aria-hidden="true">a</b><span class="aj-sr">Verde</span></span></label>
+   <label title="Gris"><input type="radio" name="aj-papel" value="gris"><span class="aj-op aj-papel-gris"><b aria-hidden="true">a</b><span class="aj-sr">Gris</span></span></label>
+   <label title="Violeta"><input type="radio" name="aj-papel" value="violeta"><span class="aj-op aj-papel-violeta"><b aria-hidden="true">a</b><span class="aj-sr">Violeta</span></span></label>
+   <label title="Noche"><input type="radio" name="aj-papel" value="noche"><span class="aj-op aj-papel-noche"><b aria-hidden="true">a</b><span class="aj-sr">Noche</span></span></label>
+  </fieldset>
+  <fieldset class="aj-fila aj-renglon">
+   <legend class="aj-sr">Espacio entre renglones</legend>
+   <label title="Renglones juntos"><input type="radio" name="aj-renglon" value="juntos"><span class="aj-op aj-renglon-juntos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5V16.5M2 10l2.5-2.5 2.5 2.5M2 14l2.5 2.5 2.5-2.5M11 7.5h11M11 12h11M11 16.5h11"/></svg><span class="aj-sr">Chico</span></span></label>
+   <label title="Renglones a distancia media"><input type="radio" name="aj-renglon" value="normal" checked><span class="aj-op aj-renglon-normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5V19M2 7.5l2.5-2.5 2.5 2.5M2 16.5l2.5 2.5 2.5-2.5M11 5h11M11 12h11M11 19h11"/></svg><span class="aj-sr">Mediano</span></span></label>
+   <label title="Renglones separados"><input type="radio" name="aj-renglon" value="sueltos"><span class="aj-op aj-renglon-sueltos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 2.5V21.5M2 5l2.5-2.5 2.5 2.5M2 19l2.5 2.5 2.5-2.5M11 2.5h11M11 12h11M11 21.5h11"/></svg><span class="aj-sr">Grande</span></span></label>
+  </fieldset>
+  <fieldset class="aj-fila aj-borde">
+   <legend class="aj-sr">Alineación</legend>
+   <label title="Texto justificado"><input type="radio" name="aj-borde" value="parejo" checked><span class="aj-op aj-borde-parejo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 9.66h18M3 14.33h18M3 19h18"/></svg><span class="aj-sr">Justificado</span></span></label>
+   <label title="Texto a la izquierda"><input type="radio" name="aj-borde" value="izquierda"><span class="aj-op aj-borde-izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 9.66h11M3 14.33h16M3 19h8"/></svg><span class="aj-sr">A la izquierda</span></span></label>
+  </fieldset>
+  <fieldset class="aj-fila aj-margen">
+   <legend class="aj-sr">Márgenes</legend>
+   <label title="Márgenes anchos"><input type="radio" name="aj-margen" value="anchos"><span class="aj-op aj-margen-anchos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 2h17v20h-17zM10 7H14M10 10.33H14M10 13.66H14M10 17H14"/></svg><span class="aj-sr">Anchos</span></span></label>
+   <label title="Márgenes medianos"><input type="radio" name="aj-margen" value="normal" checked><span class="aj-op aj-margen-normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 2h17v20h-17zM8.25 7H15.75M8.25 10.33H15.75M8.25 13.66H15.75M8.25 17H15.75"/></svg><span class="aj-sr">Medianos</span></span></label>
+   <label title="Márgenes finos"><input type="radio" name="aj-margen" value="finos"><span class="aj-op aj-margen-finos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 2h17v20h-17zM6.5 7H17.5M6.5 10.33H17.5M6.5 13.66H17.5M6.5 17H17.5"/></svg><span class="aj-sr">Finos</span></span></label>
+  </fieldset>
+  <div class="aj-pie">
+   <button type="button" data-ajustes="normal">Valores predeterminados</button>
+   <button type="button" popovertarget="ajustes" popovertargetaction="hide">Listo</button>
+  </div>
+  <p class="aj-sr" role="status" data-aviso></p>
+</div>
